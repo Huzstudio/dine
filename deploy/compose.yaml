@@ -1,6 +1,6 @@
 name: dine-candidate
 services:
-  dine:
+  dine-unified:
     image: ${DINE_IMAGE:?An immutable Dine image is required}
     env_file:
       - path: ${DINE_API_ENV_FILE:?Set the operator-managed Dine API environment path}
@@ -10,6 +10,8 @@ services:
     ports:
       - '127.0.0.1:${DINE_HOST_WEB_PORT:-13031}:3003'
       - '127.0.0.1:${DINE_HOST_API_PORT:-18445}:8443'
+    extra_hosts:
+      api.huzstudio.com: ${DINE_PUBLIC_API_ADDRESS:?Set the address of the public HTTPS API gateway}
     volumes:
       - '${DINE_API_PRIVATE_DIR:?Set the backend TLS and private configuration directory}:/private:ro'
       - '${DINE_BILLING_KEYS_DIR:?Set the existing billing key directory}:/private/keys/polar:rw'
