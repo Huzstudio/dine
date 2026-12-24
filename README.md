@@ -18,3 +18,5 @@ docker build --platform linux/amd64 --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY -
 ```
 
 The image runs both application processes under separate Unix users. If either exits, the supervisor stops the other. PostgreSQL stays external. See the [cutover runbook](docs/cutover.md) before routing customer traffic to the new image.
+
+The API uses pinned NuGet packages built from the [Platform Building Blocks source](https://github.com/Huzstudio/huzstudio-platform/tree/main/building-blocks). The local feed and its manifest are under `api/vendor/`.

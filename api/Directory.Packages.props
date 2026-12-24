@@ -1,7 +1,7 @@
 <Project><PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally><CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled></PropertyGroup><ItemGroup>
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-<PackageVersion Include="Huzstudio.AspNetCore" Version="0.3.0" />
-<PackageVersion Include="Huzstudio.Observability" Version="0.1.0" />
+<PackageVersion Include="Huzstudio.AspNetCore" Version="0.3.1" />
+<PackageVersion Include="Huzstudio.Observability" Version="0.1.1" />
 <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.13" />
 <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
 <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.13" />

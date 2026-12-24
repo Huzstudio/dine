@@ -19,15 +19,15 @@
       },
       "Huzstudio.AspNetCore": {
         "type": "Direct",
-        "requested": "[0.3.0, )",
-        "resolved": "0.3.0",
-        "contentHash": "Q/dj/ppBSg35paNLphyHDhdnx06d4qVntXB9Cq9p0T6fh8Zb5mYhoCOhViE0KqGDd6gzvkds8xA6b8qfrT2xyw=="
+        "requested": "[0.3.1, )",
+        "resolved": "0.3.1",
+        "contentHash": "8ALfz8Qb2OwbI05a5fwjhvnh2N18IrKZmgcsvhs3Y06J0HfvDTZoU3AoFRUYxTRFQ2GD5FaYn5eDDl8U4pFSEg=="
       },
       "Huzstudio.Observability": {
         "type": "Direct",
-        "requested": "[0.1.0, )",
-        "resolved": "0.1.0",
-        "contentHash": "ensUk8IrjWD1WrAqtKtx+ZttRX74zVhuLZ6FzlqVe6Zs5385LB/GLkxxGh3wLGpOSC9WEMsddj9hr9qwKpytwg==",
+        "requested": "[0.1.1, )",
+        "resolved": "0.1.1",
+        "contentHash": "xZgr/fzz1UkBjCBph3fnjwgzxs8kjFs0NZgqZLN1LkYZMHCd8DQ6B63GOCRQ88j0xAKcR/ra7MYP6PYYC9/uXw==",
         "dependencies": {
           "OpenTelemetry.Extensions.Hosting": "1.20.1"
         }
