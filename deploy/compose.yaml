@@ -16,8 +16,10 @@ services:
       - '${DINE_API_PRIVATE_DIR:?Set the backend TLS and private configuration directory}:/private:ro'
       - '${DINE_BILLING_KEYS_DIR:?Set the existing billing key directory}:/private/keys/polar:rw'
     networks:
-      - database
-      - services
+      database:
+      services:
+      management:
+        aliases: [dine.backend.huzstudio.com]
     read_only: true
     tmpfs:
       - /tmp:size=128m,noexec,nosuid
@@ -36,3 +38,6 @@ networks:
   services:
     external: true
     name: ${DINE_SERVICE_NETWORK:-huzstudio-backend_services}
+  management:
+    external: true
+    name: ${DINE_MANAGEMENT_NETWORK:-huzstudio-backend_dine-management}
