@@ -1,0 +1,202 @@
+.control {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 7px 16px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-control-radius);
+  background: var(--ui-surface-default);
+  color: var(--color-gray-dark);
+  font-size: var(--ui-control-font-size);
+  font-weight: 400;
+  line-height: var(--ui-control-line-height);
+}
+.control:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 3px;
+}
+.control[aria-invalid='true'] {
+  border-color: var(--ui-border-error);
+}
+.textarea {
+  height: auto;
+  min-height: 112px;
+  padding-block: 12px;
+  border-radius: var(--ui-control-radius);
+  line-height: var(--ui-control-line-height);
+  resize: vertical;
+}
+.control::placeholder {
+  color: var(--ui-text-placeholder);
+  opacity: 1;
+}
+.control:disabled {
+  background: var(--ui-surface-disabled);
+  color: var(--ui-text-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.control[data-status='success'] {
+  border-color: var(--ui-border-success);
+}
+.control[data-status='error'] {
+  border-color: var(--ui-border-error);
+}
+.shell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-control-radius);
+  padding: 0 16px;
+  color: var(--color-gray-dark);
+}
+.shell:focus-within {
+  outline: 2px solid var(--color-black);
+  outline-offset: 3px;
+}
+.shell:has([aria-invalid='true']) {
+  border-color: var(--ui-border-error);
+}
+.shell:has([data-status='success']) {
+  border-color: var(--ui-border-success);
+}
+.shell:has(:disabled) {
+  background: var(--ui-surface-disabled);
+}
+.shell .control {
+  border: 0;
+  padding-inline: 0;
+  height: 38px;
+  outline: 0;
+  background: transparent;
+}
+.content {
+  flex: 1;
+  min-width: 0;
+}
+.floatingShell {
+  padding-block: 6px;
+  min-height: 56px;
+}
+.shell .floatingControl {
+  display: block;
+  height: 24px;
+  padding: 0;
+}
+.floatingLabel {
+  display: block;
+  font-size: var(--text-tiny-size);
+  line-height: 18px;
+  color: var(--color-gray-medium-dark);
+}
+.shell:has([data-status='error']) > :global(.ui-icon):last-child {
+  color: var(--color-red);
+}
+.shell:has([data-status='success']) > :global(.ui-icon):last-child {
+  color: var(--color-green);
+}
+
+/* Existing 48px customer search, explicitly approved as a reusable size. */
+.large {
+  font-size: var(--text-p-size);
+  line-height: var(--ui-control-line-height);
+  height: 48px;
+  border-radius: 14px;
+}
+.shell:has(.large) .control {
+  height: 46px;
+}
+.customer:where(:not(:disabled)) {
+  color: var(--public-text, var(--color-gray-dark));
+  background: var(--public-surface, var(--ui-surface-default));
+}
+.bounded {
+  min-height: 128px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* Border and focus belong to the composed outer frame. */
+.embedded {
+  border: 0;
+  padding-block: 6px;
+}
+.embedded:focus-visible {
+  outline: none;
+}
+.adorned {
+  display: block;
+  position: relative;
+}
+.adornedControl {
+  padding-right: 48px;
+}
+.adornment {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gray-medium-dark);
+  pointer-events: none;
+}
+
+.adornment > * {
+  display: block;
+}
+
+/* Native controls retain their previous common contract; visual widgets own their overrides. */
+
+.nativeControl:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 3px;
+}
+.nativeControl {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 7px 16px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: var(--ui-control-radius);
+  background: var(--ui-surface-default);
+  color: var(--color-gray-dark);
+  font-size: var(--ui-control-font-size);
+  font-weight: 400;
+  line-height: var(--ui-control-line-height);
+}
+.nativeControl[aria-invalid='true'] {
+  border-color: var(--ui-border-error);
+}
+.nativeControl::placeholder {
+  color: var(--ui-text-placeholder);
+  opacity: 1;
+}
+.nativeControl:disabled {
+  background: var(--ui-surface-disabled);
+  color: var(--ui-text-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.nativeControl[data-status='success'] {
+  border-color: var(--ui-border-success);
+}
+.nativeControl[data-status='error'] {
+  border-color: var(--ui-border-error);
+}
+
+.shell:has(.large) {
+  border-radius: 14px;
+}
+.floatingShell {
+  border-radius: 16px;
+}
+
+/* Customer menu identity keeps its existing reading size and rounded search frame. */
+.control.customer {
+  font-size: var(--text-p-size);
+  line-height: var(--text-p-line-height);
+  border-radius: 16px;
+}
+.shell.customer {
+  border-radius: 16px;
+}

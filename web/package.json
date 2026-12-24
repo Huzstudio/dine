@@ -1,0 +1,57 @@
+{
+  "name": "huzstudio-dine-web",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "icons:generate": "node scripts/generate-icon-types.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "style:check": "node scripts/design-system/check.mjs && node --test tests/ui/css-colors.test.mjs tests/ui/input-ownership.test.mjs tests/ui/css-cleanup.test.mjs",
+    "dev": "next dev --hostname 127.0.0.1 --port 3003",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3003",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --experimental-strip-types --test lib/api/*.test.ts lib/auth/*.test.ts lib/menu/*.test.ts lib/storage/*.test.ts lib/qr/*.test.ts lib/dashboard/*.test.ts lib/billing/*.test.ts tests/ui/*.test.mjs tests/deployment.test.mjs",
+    "test:design-system": "playwright test --config=playwright.design-system.config.ts",
+    "preview:design-system": "node scripts/design-system/preview.mjs",
+    "style:report": "node scripts/design-system/report.mjs",
+    "test:design-system:routes": "playwright test --config=playwright.design-system-routes.config.ts",
+    "i18n:check": "node scripts/i18n/check.mjs",
+    "test:staging": "playwright test --config=playwright.staging.config.ts",
+    "verify:deployment": "node scripts/verify-deployment.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/fontkit": "2.0.9",
+    "@types/node": "24.19.2",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "jsqr": "1.4.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "@huzstudio/i18n": "file:vendor/npm/huzstudio-i18n-0.2.0.tgz",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.3",
+    "fontkit": "2.0.4",
+    "iron-session": "9.0.1",
+    "next": "16.5.3",
+    "openid-client": "6.8.4",
+    "pdf-lib": "1.17.1",
+    "qrcode": "1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "0.0.1",
+    "sharp": "0.35.5",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "type": "module"
+}

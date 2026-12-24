@@ -1,0 +1,112 @@
+.onboarding-assets-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px;
+}
+.onboarding-asset-field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.onboarding-asset-heading:global(.ui-text) {
+  font-size: 16px;
+  font-weight: 600;
+}
+.onboarding-file-input:global(.ui-input) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.onboarding-asset-box {
+  position: relative;
+  height: 160px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  border: 1px solid var(--ui-border-default);
+  border-radius: 16px;
+  background: var(--ui-surface-default);
+}
+.onboarding-asset-box.onboarding-asset-box--logo {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+.onboarding-asset-placeholder {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+.onboarding-asset-placeholder :global(.ui-text--default) {
+  color: var(--color-black);
+  font-size: 12px;
+  font-weight: 600;
+}
+.onboarding-asset-image {
+  object-fit: cover;
+}
+.onboarding-asset-remove:global(.ui-button) {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+@media (max-width: 420px) {
+  .onboarding-assets-grid {
+    gap: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .onboarding-asset-box {
+    height: 140px;
+  }
+}
+.onboarding-asset-box.onboarding-asset-box--product {
+  height: auto;
+  aspect-ratio: 1;
+}
+:global(.dashboard-restaurant-form) .onboarding-assets-grid {
+  grid-template-columns: 128px minmax(0, 392px);
+  gap: 16px;
+}
+:global(.dashboard-restaurant-form) .onboarding-asset-box {
+  height: 128px;
+}
+@media (max-width: 480px) {
+  :global(.dashboard-restaurant-form) .onboarding-assets-grid {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  :global(.dashboard-restaurant-form) .onboarding-asset-box {
+    height: 96px;
+  }
+}
+:global(.product-editor-page) .onboarding-asset-box--product {
+  min-height: 200px;
+}
+
+:global(.dashboard-restaurant-form) .onboarding-asset-placeholder--compact {
+  justify-items: center;
+  gap: 6px;
+}
+:global(.dashboard-restaurant-form) .onboarding-asset-placeholder--compact :global(.ui-icon) {
+  margin-bottom: 3px;
+  color: var(--color-gray-medium);
+}
+:global(.dashboard-restaurant-form) .onboarding-asset-placeholder--compact :global(.ui-text) {
+  font-size: 11px;
+  font-weight: 400;
+}
+:global(.dashboard-restaurant-form)
+  .onboarding-asset-placeholder--compact
+  :global(.ui-text--caption) {
+  font-size: 10px;
+}

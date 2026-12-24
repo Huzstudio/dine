@@ -1,0 +1,11 @@
+.badge {
+  display: inline-block;
+  border-radius: 24px;
+  padding: 6px 14px;
+  background: var(--color-sidebar);
+  color: var(--color-white);
+  font-size: 12px;
+}
+.badge[data-plan='pro'] {
+  background: var(--color-blue);
+}

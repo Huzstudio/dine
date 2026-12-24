@@ -1,0 +1,17 @@
+.onboarding-finish-setup {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  margin-top: 14px;
+  text-align: center;
+}
+.onboarding-finish-setup :global(.ui-text--description) {
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.onboarding-finish-setup :global(.ui-button) {
+  width: min(320px, 100%);
+}

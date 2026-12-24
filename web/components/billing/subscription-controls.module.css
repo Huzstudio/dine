@@ -1,0 +1,19 @@
+.controls {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  margin-top: 20px;
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+}
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--color-gray-medium-dark);
+}
+.consent > input {
+  flex-shrink: 0;
+  margin-top: 2px;
+}

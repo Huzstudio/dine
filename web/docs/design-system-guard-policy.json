@@ -1,0 +1,1160 @@
+{
+  "version": 1,
+  "featureCompositions": [
+    {
+      "file": "components/billing/plan-upgrade-dialog.module.css",
+      "selector": ".dialog:global(.ui-dialog.ui-dialog)",
+      "conditions": [],
+      "declarations": ["padding:38px 30px 24px", "border-radius:20px"],
+      "reason": "C/D: Existing membership quota dialog composition, distinct from NotificationDialog. Stage 5 small-mobile reference exists; full plan/state acceptance remains limited.",
+      "reviewWhen": "Review exact selector/conditions/declarations and owning component API before changing; remove when the dependency is resolved. Never auto-regenerate this ledger."
+    },
+    {
+      "file": "components/billing/plan-upgrade-dialog.module.css",
+      "selector": ".dialog:global(.ui-dialog.ui-dialog)",
+      "conditions": ["@media (max-width: 480px)"],
+      "declarations": ["padding:38px 22px 22px"],
+      "reason": "C/D: Existing membership quota dialog composition, distinct from NotificationDialog. Stage 5 small-mobile reference exists; full plan/state acceptance remains limited.",
+      "reviewWhen": "Review exact selector/conditions/declarations and owning component API before changing; remove when the dependency is resolved. Never auto-regenerate this ledger."
+    },
+    {
+      "file": "components/menu/sortable.module.css",
+      "selector": ".menu-order-controls :global(.ui-button)[data-tooltip]::after",
+      "conditions": [],
+      "declarations": [
+        "padding:7px 10px",
+        "border-radius:8px",
+        "background:var(--color-gray-dark)",
+        "box-shadow:0 4px 16px color-mix(in srgb, var(--color-black) 18%, transparent)",
+        "color:var(--color-white)",
+        "font-size:12px",
+        "font-weight:400",
+        "line-height:18px",
+        "opacity:0"
+      ],
+      "reason": "C: Existing order/drag control and tooltip surface owned by sortable feature; interaction and keyboard behavior remain unchanged.",
+      "reviewWhen": "Review exact selector/conditions/declarations and owning component API before changing; remove when the dependency is resolved. Never auto-regenerate this ledger."
+    },
+    {
+      "file": "components/menu/sortable.module.css",
+      "selector": ".menu-order-controls :global(.ui-button)[data-tooltip]:hover::after, .menu-order-controls :global(.ui-button)[data-tooltip]:focus-visible::after",
+      "conditions": [],
+      "declarations": ["opacity:1"],
+      "reason": "C: Existing order/drag control and tooltip surface owned by sortable feature; interaction and keyboard behavior remain unchanged.",
+      "reviewWhen": "Review exact selector/conditions/declarations and owning component API before changing; remove when the dependency is resolved. Never auto-regenerate this ledger."
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".menu-create-dialog, .currency-info-dialog",
+      "conditions": [],
+      "declarations": ["border:0", "border-radius:16px", "outline:none"],
+      "reason": "D-design debt: Existing menu-create/currency dialog composition includes the known 360px/540px frame conflict. Preserve pending explicit design decision.",
+      "reviewWhen": "Review exact selector/conditions/declarations and owning component API before changing; remove when the dependency is resolved. Never auto-regenerate this ledger."
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".menu-create-dialog",
+      "conditions": [],
+      "declarations": ["padding:48px", "max-height:calc(100dvh - 32px)"],
+      "reason": "D-design debt: Existing menu-create/currency dialog composition includes the known 360px/540px frame conflict. Preserve pending explicit design decision.",
+      "reviewWhen": "Review exact selector/conditions/declarations and owning component API before changing; remove when the dependency is resolved. Never auto-regenerate this ledger."
+    }
+  ],
+  "review": "Accepted Stage 5 working tree. Exact existing dynamic/compat contracts; changes require a documented design/ownership review, never auto-update to pass CI.",
+  "runtimeNames": [
+    "--font-manrope",
+    "--setup-progress",
+    "--icon-url",
+    "--spark-x",
+    "--spark-y",
+    "--spark-turn"
+  ],
+  "literalTokens": [
+    "--color-black",
+    "--color-white",
+    "--color-gray-1-light",
+    "--color-gray-1-dark",
+    "--color-gray-1-contrast-light",
+    "--color-gray-1-contrast-dark",
+    "--color-gray-2-light",
+    "--color-gray-2-dark",
+    "--color-gray-2-contrast-light",
+    "--color-gray-2-contrast-dark",
+    "--color-gray-3-light",
+    "--color-gray-3-dark",
+    "--color-gray-3-contrast-light",
+    "--color-gray-3-contrast-dark",
+    "--color-gray-4-light",
+    "--color-gray-4-dark",
+    "--color-gray-4-contrast-light",
+    "--color-gray-4-contrast-dark",
+    "--color-gray-5-light",
+    "--color-gray-5-dark",
+    "--color-gray-5-contrast-light",
+    "--color-gray-5-contrast-dark",
+    "--color-gray-6-light",
+    "--color-gray-6-dark",
+    "--color-gray-6-contrast-light",
+    "--color-gray-6-contrast-dark",
+    "--color-red-light",
+    "--color-red-dark",
+    "--color-red-contrast-light",
+    "--color-red-contrast-dark",
+    "--color-orange-light",
+    "--color-orange-dark",
+    "--color-orange-contrast-light",
+    "--color-orange-contrast-dark",
+    "--color-yellow-light",
+    "--color-yellow-dark",
+    "--color-yellow-contrast-light",
+    "--color-yellow-contrast-dark",
+    "--color-green-light",
+    "--color-green-dark",
+    "--color-green-contrast-light",
+    "--color-green-contrast-dark",
+    "--color-mint-light",
+    "--color-mint-dark",
+    "--color-mint-contrast-light",
+    "--color-mint-contrast-dark",
+    "--color-teal-light",
+    "--color-teal-dark",
+    "--color-teal-contrast-light",
+    "--color-teal-contrast-dark",
+    "--color-cyan-light",
+    "--color-cyan-dark",
+    "--color-cyan-contrast-light",
+    "--color-cyan-contrast-dark",
+    "--color-blue-light",
+    "--color-blue-dark",
+    "--color-blue-contrast-light",
+    "--color-blue-contrast-dark",
+    "--color-indigo-light",
+    "--color-indigo-dark",
+    "--color-indigo-contrast-light",
+    "--color-indigo-contrast-dark",
+    "--color-purple-light",
+    "--color-purple-dark",
+    "--color-purple-contrast-light",
+    "--color-purple-contrast-dark",
+    "--color-pink-light",
+    "--color-pink-dark",
+    "--color-pink-contrast-light",
+    "--color-pink-contrast-dark",
+    "--color-brown-light",
+    "--color-brown-dark",
+    "--color-brown-contrast-light",
+    "--color-brown-contrast-dark",
+    "--customer-globals-public-logo-border",
+    "--customer-menu-templates-menu-template-option-is-selected-border",
+    "--customer-menu-templates-menu-template-sample-cover-background",
+    "--customer-menu-templates-menu-template-sample-row-i-background",
+    "--customer-menu-templates-menu-template-sample-row-span-background",
+    "--customer-menu-templates-menu-template-sample-row-b-background",
+    "--customer-menu-templates-menu-template-sample--bahce-menu-template-sample-cover-",
+    "--customer-menu-templates-menu-template-sample--bahce-menu-template-sample-title-",
+    "--customer-bahce-cyan",
+    "--customer-menu-templates-bahce-cover--photo-after-background",
+    "--customer-menu-templates-bahce-language-button-focus-visible-outline",
+    "--customer-menu-templates-public-template--bahce-public-product-summary-p-color",
+    "--customer-menu-templates-public-template--bahce-bahce-category-nth-of-type-even-",
+    "--customer-menu-templates-public-product-dialog-public-template--bahce-public-opt",
+    "--customer-editorial-paper",
+    "--customer-editorial-ink",
+    "--customer-editorial-muted",
+    "--customer-editorial-rule",
+    "--customer-bistro-paper",
+    "--customer-bistro-ink",
+    "--customer-bistro-rule",
+    "--customer-garden-paper",
+    "--customer-garden-ink",
+    "--customer-garden-muted",
+    "--customer-garden-paper-muted",
+    "--customer-garden-yellow",
+    "--customer-garden-pink",
+    "--color-red-pressed",
+    "--color-orange-pressed",
+    "--color-yellow-pressed",
+    "--color-green-pressed",
+    "--color-mint-pressed",
+    "--color-teal-pressed",
+    "--color-cyan-pressed",
+    "--color-blue-pressed",
+    "--color-indigo-pressed",
+    "--color-purple-pressed",
+    "--color-pink-pressed",
+    "--color-brown-pressed",
+    "--customer-bahce-muted"
+  ],
+  "globalFiles": [
+    "styles/application.css",
+    "styles/customer.css",
+    "styles/marketing.css",
+    "app/dashboard-design.css",
+    "app/dashboard-polish.css",
+    "app/design-system.css",
+    "app/dine/dashboard/settings/operations/operations.css",
+    "app/globals.css",
+    "app/menu-templates.css",
+    "styles/base.css",
+    "styles/compat/global-before-text.css",
+    "styles/reset.css",
+    "styles/tokens.css",
+    "styles/typography.css"
+  ],
+  "localProperties": [
+    {
+      "file": "app/design-system.css",
+      "selector": ".dashboard-shell",
+      "conditions": [],
+      "property": "--rail-duration",
+      "value": "240ms",
+      "important": false
+    },
+    {
+      "file": "app/design-system.css",
+      "selector": ".dashboard-shell",
+      "conditions": [],
+      "property": "--rail-easing",
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".dashboard-shell",
+      "conditions": [],
+      "property": "--dashboard-border-color",
+      "value": "var(--ui-option-hover)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-menu-page:not(:where(:has([data-menu-catalog])))",
+      "conditions": [],
+      "property": "--public-muted",
+      "value": "var(--color-gray-medium-dark)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-filters button[aria-pressed='true']",
+      "conditions": [],
+      "property": "--ui-button-hover-background",
+      "value": "var(--color-gray-dark)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience:not(:where(:has([data-menu-catalog])))",
+      "conditions": [],
+      "property": "--public-surface",
+      "value": "var(--color-white)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience:not(:where(:has([data-menu-catalog])))",
+      "conditions": [],
+      "property": "--public-text",
+      "value": "var(--color-sidebar)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience:not(:where(:has([data-menu-catalog])))",
+      "conditions": [],
+      "property": "--public-muted",
+      "value": "var(--color-gray-medium-dark)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience:not(:where(:has([data-menu-catalog])))",
+      "conditions": [],
+      "property": "--public-border",
+      "value": "var(--color-option-hover)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience--dark",
+      "conditions": [],
+      "property": "--public-surface",
+      "value": "var(--color-sidebar)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience--dark",
+      "conditions": [],
+      "property": "--public-text",
+      "value": "var(--color-gray-light)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience--dark",
+      "conditions": [],
+      "property": "--public-muted",
+      "value": "var(--color-gray-light-medium)",
+      "important": false
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-experience--dark",
+      "conditions": [],
+      "property": "--public-border",
+      "value": "var(--color-gray-medium-dark)",
+      "important": false
+    },
+    {
+      "file": "app/menu-templates.css",
+      "selector": ".public-menu-page.public-template--bahce",
+      "conditions": [],
+      "property": "--bahce-ink",
+      "value": "var(--customer-menu-templates-menu-template-option-is-selected-border)",
+      "important": false
+    },
+    {
+      "file": "app/menu-templates.css",
+      "selector": ".public-menu-page.public-template--bahce",
+      "conditions": [],
+      "property": "--bahce-paper",
+      "value": "var(\n    --customer-menu-templates-menu-template-sample--bahce-menu-template-sample-cover-\n  )",
+      "important": false
+    },
+    {
+      "file": "app/menu-templates.css",
+      "selector": ".public-menu-page.public-template--bahce",
+      "conditions": [],
+      "property": "--bahce-yellow",
+      "value": "var(\n    --customer-menu-templates-menu-template-sample--bahce-menu-template-sample-title-\n  )",
+      "important": false
+    },
+    {
+      "file": "app/menu-templates.css",
+      "selector": ".public-menu-page.public-template--bahce",
+      "conditions": [],
+      "property": "--bahce-cyan",
+      "value": "var(--customer-menu-templates-bahce-language-button-focus-visible-outline)",
+      "important": false
+    },
+    {
+      "file": "app/menu-templates.css",
+      "selector": ".public-menu-page.public-template--bahce",
+      "conditions": [],
+      "property": "--bahce-yellow-text",
+      "value": "var(--bahce-ink)",
+      "important": false
+    },
+    {
+      "file": "app/menu-templates.css",
+      "selector": ".public-menu-page.public-template--bahce",
+      "conditions": [],
+      "property": "--bahce-cyan-text",
+      "value": "var(--color-white)",
+      "important": false
+    },
+    {
+      "file": "app/menu-templates.css",
+      "selector": ".public-product-dialog.public-template--bahce",
+      "conditions": [],
+      "property": "--public-muted",
+      "value": "var(\n    --customer-menu-templates-public-template--bahce-public-product-summary-p-color\n  )",
+      "important": false
+    },
+    {
+      "file": "components/dashboard/home-cards.module.css",
+      "selector": ".dashboard-home-card:focus-visible .dashboard-home-card-action",
+      "conditions": [],
+      "property": "--ui-text-primary",
+      "value": "var(--color-white)",
+      "important": false
+    },
+    {
+      "file": "components/dashboard/home-cards.module.css",
+      "selector": ".dashboard-home-card:hover .dashboard-home-card-action",
+      "conditions": ["@media (hover: hover) and (pointer: fine)"],
+      "property": "--ui-text-primary",
+      "value": "var(--color-white)",
+      "important": false
+    }
+  ],
+  "bindings": [
+    {
+      "file": "app/dine/dashboard/page.tsx",
+      "name": "--setup-progress",
+      "expression": "`${progress}%`"
+    },
+    {
+      "file": "components/onboarding/success-animation.tsx",
+      "name": "--spark-x",
+      "expression": "`${x}px`"
+    },
+    {
+      "file": "components/onboarding/success-animation.tsx",
+      "name": "--spark-y",
+      "expression": "`${y}px`"
+    },
+    {
+      "file": "components/onboarding/success-animation.tsx",
+      "name": "--spark-turn",
+      "expression": "`${index % 2 ? 18 : -18}deg`"
+    },
+    {
+      "file": "components/public-menu/menu-browser.tsx",
+      "name": "--public-brand",
+      "expression": "experience.brand_color"
+    },
+    {
+      "file": "components/public-menu/menu-browser.tsx",
+      "name": "--public-brand-text",
+      "expression": "brandForeground(experience.brand_color)"
+    },
+    {
+      "file": "components/public-menu/shell.tsx",
+      "name": "--public-brand",
+      "expression": "experience.brand_color"
+    },
+    {
+      "file": "components/public-menu/shell.tsx",
+      "name": "--public-brand-text",
+      "expression": "brandForeground(experience.brand_color)"
+    },
+    {
+      "file": "components/ui/icon.tsx",
+      "name": "--icon-url",
+      "expression": "`url(\"/icons/${encodeURIComponent(asset)}.svg\")`"
+    },
+    {
+      "file": "lib/menu/customer-experience.ts",
+      "name": "--bahce-yellow",
+      "expression": "experience.bahce.accent_primary"
+    },
+    {
+      "file": "lib/menu/customer-experience.ts",
+      "name": "--bahce-cyan",
+      "expression": "experience.bahce.accent_secondary"
+    },
+    {
+      "file": "lib/menu/customer-experience.ts",
+      "name": "--bahce-yellow-text",
+      "expression": "experience.bahce.accent_primary.toLowerCase() === '#fefe02'\n        ? 'var(--customer-menu-templates-menu-template-option-is-selected-border)'\n        : brandForeground(experience.bahce.accent_primary)"
+    },
+    {
+      "file": "lib/menu/customer-experience.ts",
+      "name": "--bahce-cyan-text",
+      "expression": "experience.bahce.accent_secondary.toLowerCase() === '#ff00a8'\n        ? 'var(--color-white)'\n        : brandForeground(experience.bahce.accent_secondary)"
+    }
+  ],
+  "inlineStyles": [
+    {
+      "file": "app/dine/dashboard/membership/page.tsx",
+      "tag": "i",
+      "expression": "{{ width: `${Math.min(100, (usage.used / usage.limit) * 100)}%` }}"
+    },
+    {
+      "file": "app/dine/dashboard/page.tsx",
+      "tag": "div",
+      "expression": "{{ '--setup-progress': `${progress}%` } as CSSProperties}"
+    },
+    {
+      "file": "app/(welcome)/page.tsx",
+      "tag": "main",
+      "expression": "{{ minHeight: '100dvh', backgroundColor: 'var(--ui-surface-default)' }}"
+    },
+    {
+      "file": "components/billing/plan-limit-note.tsx",
+      "tag": "i",
+      "expression": "{{ width: `${Math.min(100, (usage.used / usage.limit) * 100)}%` }}"
+    },
+    {
+      "file": "components/menu/detail-table.tsx",
+      "tag": "div",
+      "expression": "{{\n          gridTemplateColumns: categoryTable\n            ? '40px repeat(4, minmax(0, 1fr)) 40px'\n            : productTable\n              ? '24px 40px 104px minmax(240px, 2fr) minmax(130px, 1fr) 110px minmax(180px, 1.2fr) auto'\n              : `repeat(${columns.length}, minmax(0, 1fr))`,\n        }}"
+    },
+    {
+      "file": "components/onboarding/success-animation.tsx",
+      "tag": "g",
+      "expression": "{\n                    {\n                      '--spark-x': `${x}px`,\n                      '--spark-y': `${y}px`,\n                      '--spark-turn': `${index % 2 ? 18 : -18}deg`,\n                      animationDelay: `${180 + (index % 4) * 25}ms`,\n                    } as CSSProperties\n                  }"
+    },
+    {
+      "file": "components/onboarding/success-animation.tsx",
+      "tag": "g",
+      "expression": "{{ animationDuration: `${1800 + (index % 5) * 180}ms` }}"
+    },
+    {
+      "file": "components/public-menu/menu-browser.tsx",
+      "tag": "section",
+      "expression": "{\n          {\n            '--public-brand': experience.brand_color,\n            '--public-brand-text': brandForeground(experience.brand_color),\n            ...bahceAccentStyles(experience),\n          } as CSSProperties\n        }"
+    },
+    {
+      "file": "components/public-menu/shell.tsx",
+      "tag": "main",
+      "expression": "{\n        {\n          '--public-brand': experience.brand_color,\n          '--public-brand-text': brandForeground(experience.brand_color),\n          ...bahceAccentStyles(experience),\n        } as CSSProperties\n      }"
+    },
+    {
+      "file": "components/qr/qr-editor.tsx",
+      "tag": "span",
+      "expression": "{{ background: options.color }}"
+    },
+    {
+      "file": "components/qr/qr-editor.tsx",
+      "tag": "span",
+      "expression": "{{ background: options.background }}"
+    },
+    {
+      "file": "components/ui/icon.tsx",
+      "tag": "span",
+      "expression": "{iconStyle}"
+    },
+    {
+      "file": "components/ui/image-editor-dialog.tsx",
+      "tag": "div",
+      "expression": "{{ aspectRatio: ratio }}"
+    },
+    {
+      "file": "components/ui/image-editor-dialog.tsx",
+      "tag": "canvas",
+      "expression": "{{ width: '100%', height: '100%' }}"
+    }
+  ],
+  "nativeControls": [
+    {
+      "file": "components/auth/auth-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"captchaToken\" value={token} />"
+    },
+    {
+      "file": "components/menu/bulk-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"menu_id\" value={menuId} />"
+    },
+    {
+      "file": "components/menu/bulk-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"ids\" value={JSON.stringify(ids)} />"
+    },
+    {
+      "file": "components/menu/category-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"menu_id\" value={menuId} />"
+    },
+    {
+      "file": "components/menu/category-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"category_id\" value={category.id} />"
+    },
+    {
+      "file": "components/menu/category-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"updated_at\" value={category.updated_at} />"
+    },
+    {
+      "file": "components/menu/category-picker.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"category_id\" value={value.id} />"
+    },
+    {
+      "file": "components/menu/entity-actions.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"menu_id\" value={menuId} />"
+    },
+    {
+      "file": "components/menu/entity-actions.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"kind\" value={kind} />"
+    },
+    {
+      "file": "components/menu/entity-actions.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"id\" value={id} />"
+    },
+    {
+      "file": "components/menu/entity-actions.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"updated_at\" value={updatedAt} />"
+    },
+    {
+      "file": "components/menu/entity-actions.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"confirmed\" value=\"yes\" />"
+    },
+    {
+      "file": "components/menu/menu-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"menu_id\" value={menu.id} />"
+    },
+    {
+      "file": "components/menu/menu-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"updated_at\" value={menu.updated_at} />"
+    },
+    {
+      "file": "components/menu/price-input.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name={name} value={value} />"
+    },
+    {
+      "file": "components/menu/product-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"menu_id\" value={menuId} />"
+    },
+    {
+      "file": "components/menu/product-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"product_id\" value={product.id} />"
+    },
+    {
+      "file": "components/menu/product-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"updated_at\" value={product.updated_at} />"
+    },
+    {
+      "file": "components/onboarding/business-information-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"business_revision\" value={state.revision ?? businessRevision} />"
+    },
+    {
+      "file": "components/onboarding/domain-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"expected_subdomain\" value={initialSubdomain} />"
+    },
+    {
+      "file": "components/onboarding/domain-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"subdomain\" value={subdomain} />"
+    },
+    {
+      "file": "components/onboarding/images-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"logo_key\" value={assets.logo.key} />"
+    },
+    {
+      "file": "components/onboarding/images-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"cover_key\" value={assets.cover.key} />"
+    },
+    {
+      "file": "components/onboarding/social-links-fields.tsx",
+      "tag": "input",
+      "markup": "<input\n          type=\"hidden\"\n          name=\"social_links\"\n          value={JSON.stringify(\n            rows\n              .filter((row) => row.url.trim())\n              .map(({ platform, url }) => ({ platform, url: url.trim() })),\n          )}\n        />"
+    },
+    {
+      "file": "components/public-menu/product-card.tsx",
+      "tag": "button",
+      "markup": "<button\n      type=\"button\"\n      className=\"public-product-card\"\n      onClick={() => onOpen(product)}\n      aria-label={`${product.name} ${labels.details}`}\n    >"
+    },
+    {
+      "file": "components/settings/business-settings-fields.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"opening_hours\" value={JSON.stringify(enabled ? days : [])} />"
+    },
+    {
+      "file": "components/settings/business-settings-fields.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"special_closures\" value={JSON.stringify(closures)} />"
+    },
+    {
+      "file": "components/settings/disconnect-domain.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"expected_domain\" value={domain} />"
+    },
+    {
+      "file": "components/settings/security-form.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name=\"captchaToken\" value={token} />"
+    },
+    {
+      "file": "components/ui/button.tsx",
+      "tag": "button",
+      "markup": "<button\n      {...props}\n      data-ui-surface={variant === 'light' ? 'light' : 'dark'}\n      type={type}\n      disabled={disabled || loading}\n      aria-busy={loading || undefined}\n      className={componentClasses(\n        styles,\n        `ui-button ui-button--${variant} ${fullWidth ? 'ui-button--full' : ''} ${iconOnly ? 'ui-button--icon-only' : ''} ${className}`,\n      )}\n    >"
+    },
+    {
+      "file": "components/ui/input.tsx",
+      "tag": "input",
+      "markup": "<input\n      {...props}\n      aria-invalid={invalid || props['aria-invalid']}\n      className={`ui-input ${nativeControl ? styles.nativeControl : `${styles.control} ${controlSize === 'large' && !floatingLabel ? styles.large : ''} ${surface === 'customer' ? styles.customer : ''} ${appearance === 'embedded' ? styles.embedded : ''} ${standaloneAdornment ? styles.adornedControl : ''}`}  ${floatingLabel ? `ui-input--floating ${styles.floatingControl}` : ''} ${className}`}\n      data-status={invalid ? 'error' : status}\n    />"
+    },
+    {
+      "file": "components/ui/select.tsx",
+      "tag": "button",
+      "markup": "<button\n      {...props}\n      type=\"button\"\n      role=\"option\"\n      aria-selected={selected}\n      tabIndex={-1}\n      className={componentClasses(styles, 'ui-select-option')}\n      data-active={active || undefined}\n    >"
+    },
+    {
+      "file": "components/ui/select.tsx",
+      "tag": "input",
+      "markup": "<input type=\"hidden\" name={name} value={selected} disabled={disabled} />"
+    },
+    {
+      "file": "components/ui/select.tsx",
+      "tag": "button",
+      "markup": "<button\n        {...props}\n        ref={trigger}\n        type=\"button\"\n        role=\"combobox\"\n        disabled={disabled || loading}\n        data-size={appearance === 'filter' ? 'default' : controlSize}\n        data-appearance={appearance}\n        aria-busy={loading || undefined}\n        aria-expanded={open}\n        aria-haspopup=\"listbox\"\n        aria-controls={open ? `${id}-list` : undefined}\n        aria-activedescendant={open ? `${id}-option-${active}` : undefined}\n        className={componentClasses(styles, `ui-input ui-select-trigger ${className}`)}\n        onClick={() => (open ? setOpen(false) : show())}\n        onBlur={(event) => {\n          if (!root.current?.contains(event.relatedTarget as Node)) setOpen(false);\n          onBlur?.(event);\n        }}\n        onKeyDown={(event) => {\n          onKeyDown?.(event);\n          if (event.defaultPrevented || disabled || !enabled.length) return;\n          if (['ArrowDown', 'ArrowUp'].includes(event.key)) {\n            event.preventDefault();\n            if (!open) {\n              show();\n              return;\n            }\n            const position = enabled.indexOf(active);\n            const next =\n              (position + (event.key === 'ArrowDown' ? 1 : -1) + enabled.length) % enabled.length;\n            setActive(enabled[next]);\n          } else if (event.key === 'Home' || event.key === 'End') {\n            event.preventDefault();\n            if (!open) show();\n            setActive(event.key === 'Home' ? enabled[0] : enabled[enabled.length - 1]);\n          } else if (event.key === 'Enter' || event.key === ' ') {\n            event.preventDefault();\n            if (open) choose(active);\n            else show();\n          } else if (event.key === 'Escape') {\n            event.preventDefault();\n            setOpen(false);\n          } else if (event.key === 'Tab') setOpen(false);\n          else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {\n            const now = Date.now();\n            search.current.text =\n              now - search.current.time > 600 ? event.key : search.current.text + event.key;\n            search.current.time = now;\n            const match = options.findIndex(\n              (option) =>\n                !option.disabled &&\n                option.label\n                  .toLocaleLowerCase('tr')\n                  .startsWith(search.current.text.toLocaleLowerCase('tr')),\n            );\n            if (match >= 0) {\n              if (!open) show();\n              setActive(match);\n            }\n          }\n        }}\n      >"
+    },
+    {
+      "file": "components/ui/textarea.tsx",
+      "tag": "textarea",
+      "markup": "<textarea\n      {...props}\n      aria-invalid={invalid || props['aria-invalid']}\n      data-status={invalid ? 'error' : status}\n      className={`ui-input ui-textarea ${styles.control} ${styles.textarea} ${heightMode === 'bounded' ? styles.bounded : ''} ${className}`}\n    />"
+    },
+    {
+      "file": "components/menu/experience/template-picker.tsx",
+      "tag": "input",
+      "markup": "<input\n                type=\"radio\"\n                name=\"menu-template\"\n                value={item.id}\n                checked={value === item.id}\n                disabled={item.tier === 'paid' && !paid}\n                onClick={onActivate}\n                onChange={() => onChange(item.id)}\n              />"
+    },
+    {
+      "file": "components/public-menu/catalog-template.tsx",
+      "tag": "button",
+      "markup": "<button\n              type=\"button\"\n              className={styles.product}\n              onClick={() => onOpen(product)}\n              aria-label={`${product.name} ${labels.details}`}\n            >"
+    },
+    {
+      "file": "components/public-menu/catalog-template.tsx",
+      "tag": "button",
+      "markup": "<button\n          type=\"button\"\n          className={styles.more}\n          onClick={() => setLimit((n) => n + PUBLIC_PAGE_SIZE)}\n        >"
+    }
+  ],
+  "important": [
+    {
+      "file": "app/globals.css",
+      "selector": ".public-unavailable",
+      "conditions": [],
+      "property": "color",
+      "value": "var(--ui-text-error)",
+      "important": true
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-unavailable",
+      "conditions": [],
+      "property": "background",
+      "value": "var(--color-gray-light)",
+      "important": true
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-featured",
+      "conditions": [],
+      "property": "color",
+      "value": "var(--color-yellow)",
+      "important": true
+    },
+    {
+      "file": "app/globals.css",
+      "selector": ".public-featured",
+      "conditions": [],
+      "property": "background",
+      "value": "var(--color-gray-light)",
+      "important": true
+    }
+  ],
+  "compat": {
+    "styles/compat/global-before-text.css": [
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": "h1",
+        "conditions": [],
+        "declarations": [
+          "font-size:clamp(32px, 6vw, 56px)",
+          "line-height:1.1",
+          "margin-bottom:20px"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-form fieldset",
+        "conditions": [],
+        "declarations": [
+          "border:0",
+          "padding:0",
+          "margin:0",
+          "display:grid",
+          "gap:20px",
+          "min-width:0"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".form-field",
+        "conditions": [],
+        "declarations": ["display:grid", "gap:8px", "min-width:0"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".name-row",
+        "conditions": [],
+        "declarations": ["display:grid", "grid-template-columns:1fr 1fr", "gap:16px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".form-hint",
+        "conditions": [],
+        "declarations": ["font-size:13px", "color:var(--ui-text-description-fallback)"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".form-error",
+        "conditions": [],
+        "declarations": ["font-size:14px", "line-height:1.5", "color:var(--ui-text-error)"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".form-success",
+        "conditions": [],
+        "declarations": ["font-size:14px", "line-height:1.5", "color:var(--ui-text-success)"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-links",
+        "conditions": [],
+        "declarations": [
+          "display:flex",
+          "flex-wrap:wrap",
+          "gap:16px",
+          "margin-top:24px",
+          "font-size:14px"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-links a",
+        "conditions": [],
+        "declarations": ["color:inherit", "text-underline-offset:4px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".name-row",
+        "conditions": ["@media (max-width: 420px)"],
+        "declarations": ["grid-template-columns:1fr"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split",
+        "conditions": [],
+        "declarations": [
+          "display:grid",
+          "grid-template-columns:40% minmax(0, 1fr)",
+          "background:var(--color-white)"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-visual",
+        "conditions": [],
+        "declarations": [
+          "background:linear-gradient(var(--ui-auth-image-overlay), var(--ui-auth-image-overlay)),\n    url('/images/auth-landscape.webp') center / cover no-repeat",
+          "position:relative",
+          "color:var(--color-white)"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-content",
+        "conditions": [],
+        "declarations": [
+          "display:flex",
+          "align-items:center",
+          "justify-content:center",
+          "padding:48px clamp(32px, 5vw, 96px)",
+          "min-width:0"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-content-inner",
+        "conditions": [],
+        "declarations": ["width:100%", "max-width:512px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-heading",
+        "conditions": [],
+        "declarations": ["text-align:center"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split h1",
+        "conditions": [],
+        "declarations": ["margin:0 0 18px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-account-switch",
+        "conditions": [],
+        "declarations": ["font-size:15px", "line-height:1.6", "color:var(--color-sidebar)"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-account-switch a,\n.auth-forgot",
+        "conditions": [],
+        "declarations": ["color:var(--color-gray-medium-dark)", "text-underline-offset:3px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-form fieldset",
+        "conditions": [],
+        "declarations": ["gap:24px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .name-row",
+        "conditions": [],
+        "declarations": ["gap:24px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-form button[type='submit']:disabled",
+        "conditions": [],
+        "declarations": ["opacity:0.45", "cursor:not-allowed"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .form-hint",
+        "conditions": [],
+        "declarations": ["margin-top:-14px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-forgot",
+        "conditions": [],
+        "declarations": ["justify-self:end", "font-size:14px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-links",
+        "conditions": [],
+        "declarations": [
+          "justify-content:center",
+          "text-align:center",
+          "color:var(--color-gray-medium-dark)",
+          "margin-top:24px",
+          "line-height:1.6"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split",
+        "conditions": ["@media (max-width: 800px)"],
+        "declarations": ["grid-template-columns:1fr"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-visual",
+        "conditions": ["@media (max-width: 800px)"],
+        "declarations": ["display:none"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-content",
+        "conditions": ["@media (max-width: 800px)"],
+        "declarations": ["padding:48px 24px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .name-row",
+        "conditions": ["@media (max-width: 420px)"],
+        "declarations": ["grid-template-columns:1fr"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-heading",
+        "conditions": ["@media (max-width: 420px)"],
+        "declarations": ["margin-bottom:32px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-content",
+        "conditions": ["@media (max-width: 420px)"],
+        "declarations": ["padding:36px 20px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split",
+        "conditions": [],
+        "declarations": ["height:100dvh", "min-height:0", "overflow:hidden"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-visual",
+        "conditions": [],
+        "declarations": ["min-height:0"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-content",
+        "conditions": [],
+        "declarations": ["min-height:0", "overflow-y:auto", "padding-block:clamp(12px, 3vh, 32px)"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-content-inner",
+        "conditions": [],
+        "declarations": ["margin-block:auto"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-heading",
+        "conditions": [],
+        "declarations": ["margin-bottom:clamp(16px, 3vh, 28px)"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split h1",
+        "conditions": [],
+        "declarations": ["margin-bottom:12px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-form fieldset",
+        "conditions": [],
+        "declarations": ["gap:clamp(16px, 3vh, 28px)"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .form-field",
+        "conditions": [],
+        "declarations": ["gap:6px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .form-hint",
+        "conditions": [],
+        "declarations": ["margin:-4px 0 0"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .auth-links",
+        "conditions": [],
+        "declarations": ["margin-top:16px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-turnstile",
+        "conditions": [],
+        "declarations": ["width:100%", "min-width:300px", "min-height:65px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .name-row",
+        "conditions": ["@media (max-width: 420px)"],
+        "declarations": ["grid-template-columns:1fr 1fr", "gap:12px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-content",
+        "conditions": ["@media (max-width: 420px)"],
+        "declarations": ["padding-inline:16px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".form-label-row",
+        "conditions": [],
+        "declarations": [
+          "display:flex",
+          "align-items:baseline",
+          "justify-content:space-between",
+          "gap:12px"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".password-rule-error",
+        "conditions": [],
+        "declarations": [
+          "color:var(--ui-text-error)",
+          "text-align:right",
+          "font-size:12px",
+          "line-height:1.4"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split--signup .auth-links:empty",
+        "conditions": [],
+        "declarations": ["display:none"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-split .form-error",
+        "conditions": [],
+        "declarations": ["margin:0"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-visual-logo",
+        "conditions": [],
+        "declarations": [
+          "position:absolute",
+          "top:clamp(32px, 6vh, 64px)",
+          "left:clamp(28px, 4vw, 80px)"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".app-logo",
+        "conditions": [],
+        "declarations": ["display:block", "width:48px", "height:48px"]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-visual-copy",
+        "conditions": [],
+        "declarations": [
+          "position:absolute",
+          "top:50%",
+          "transform:translateY(-50%)",
+          "left:clamp(28px, 4vw, 80px)",
+          "right:clamp(28px, 4vw, 80px)"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-visual-copy h2",
+        "conditions": [],
+        "declarations": [
+          "margin:0 0 24px",
+          "font-size:clamp(30px, 3.1vw, 56px)",
+          "font-weight:700",
+          "line-height:1.15",
+          "letter-spacing:-0.035em",
+          "color:var(--color-white)"
+        ]
+      },
+      {
+        "file": "styles/compat/global-before-text.css",
+        "selector": ".auth-visual-copy p",
+        "conditions": [],
+        "declarations": [
+          "margin:0",
+          "font-size:clamp(17px, 1.6vw, 28px)",
+          "line-height:1.65",
+          "color:var(--color-white)"
+        ]
+      }
+    ]
+  },
+  "artwork": {
+    "public/brand": {
+      "count": 4,
+      "sha256": "5dbf2955a1e97bb36ead0b71fb78b4bd8ca90825c6efae63eeb7ab27b303e372"
+    },
+    "other artwork": {
+      "count": 6,
+      "sha256": "ea7aa2e70bd4c843d15581f091929077163e7cf94f45127a601751339fdc82ca"
+    },
+    "public/icons": {
+      "count": 471,
+      "sha256": "9ae26568dc1cf12da3a340fef4ffaa3b4907f1dd96100efdf90f65d363c93a42"
+    }
+  },
+  "specificityDebt": [
+    {
+      "file": "components/billing/plan-upgrade-dialog.module.css",
+      "selector": ".dialog:global(.ui-dialog.ui-dialog)",
+      "conditions": [],
+      "reason": "Existing accepted selector; no new ID/repeated-class escalation permitted."
+    },
+    {
+      "file": "components/billing/plan-upgrade-dialog.module.css",
+      "selector": ".dialog:global(.ui-dialog.ui-dialog)",
+      "conditions": ["@media (max-width: 480px)"],
+      "reason": "Existing accepted selector; no new ID/repeated-class escalation permitted."
+    }
+  ]
+}

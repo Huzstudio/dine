@@ -1,0 +1,22 @@
+.group {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.description {
+  margin-top: -8px;
+}
+
+.defaultLanguage {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+.choices {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}

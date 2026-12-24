@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "baselinePolicy": "Accepted Stage 5 appearance. Explicit review only; never auto-update snapshots to pass tests.",
+  "isolated": {
+    "url": "http://127.0.0.1:3014",
+    "viewports": [1440, 768, 390, 320],
+    "states": [
+      "normal/floating/adorned/embedded",
+      "error wins success",
+      "disabled",
+      "customer light/dark",
+      "bounded textarea",
+      "button loading",
+      "select keyboard/disabled",
+      "notification Escape",
+      "checkbox/card/badge"
+    ],
+    "limitations": "Actual components and source CSS with test-only module scoping, translation/Link stubs. Does not establish production route, Next routing, account, media or customer-host acceptance."
+  },
+  "readOnlyRoutes": [
+    {
+      "area": "Auth",
+      "path": "/dine/auth/forgot-password",
+      "widths": [768, 320],
+      "access": "existing anonymous context",
+      "exclude": "CAPTCHA iframe pixels and intrinsic widget height; never solve or submit"
+    },
+    {
+      "area": "Dashboard",
+      "path": "/dine/dashboard",
+      "widths": [1440, 320],
+      "access": "existing authorized test session",
+      "exclude": "actual rotating media; do not mask whole controls"
+    },
+    {
+      "area": "Restaurant",
+      "path": "/dine/dashboard/restaurant",
+      "widths": [1440, 390, 320],
+      "access": "existing authorized test session",
+      "assert": "asset 128px desktop,96px <=480px; no upload/save"
+    },
+    {
+      "area": "Menu/category/product",
+      "path": "/dine/dashboard/menu/{existingMenuId}",
+      "widths": [1440, 768, 320],
+      "access": "existing authorized fixture IDs",
+      "assert": "open existing product, focus controls; no save/create/delete"
+    },
+    {
+      "area": "QR",
+      "path": "/dine/dashboard/apps/qr",
+      "widths": [1440, 390],
+      "access": "existing authorized test session",
+      "exclude": "spinner transform only; output export is a separate D acceptance"
+    },
+    {
+      "area": "Settings/operations",
+      "path": "/dine/dashboard/settings/operations",
+      "widths": [768, 320],
+      "access": "existing authorized test session",
+      "assert": "read-only list; no deletion"
+    },
+    {
+      "area": "Membership",
+      "path": "/dine/dashboard/membership",
+      "widths": [1440, 320],
+      "access": "existing authorized test session",
+      "assert": "read-only plan/quota dialog; no plan change"
+    },
+    {
+      "area": "Landing",
+      "path": "/dine",
+      "widths": [1440, 320],
+      "access": "public",
+      "exclude": "asynchronous marketing media raster differences"
+    },
+    {
+      "area": "Public menu",
+      "path": "authorized actual customer hostname",
+      "widths": [1440, 390, 320],
+      "access": "D1 fixture required",
+      "assert": "Classic light/dark search focus/typing; Bahce identity; draft preview is not a public-host substitute"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "D1",
+      "requires": "Existing Classic light/dark published fixture and authorized customer hostname",
+      "steps": "Open both themes; type/reset search; open product and inspect focus/overflow at 1440/390/320. No publish."
+    },
+    {
+      "id": "D2",
+      "requires": "Existing incomplete onboarding account and separate anonymous browser context",
+      "steps": "Inspect completed/incomplete steps, domain suffix, validation and focus at 768/320; never create account or submit."
+    },
+    {
+      "id": "D3",
+      "requires": "Existing authorized Pro fixture with hours/closed days/import/translations and plan boundary data",
+      "steps": "Open existing form tabs; verify size/error/disabled/keyboard; never import, save or upgrade."
+    },
+    {
+      "id": "D4",
+      "requires": "Existing authorized custom-domain fixture",
+      "steps": "Open DNS/method/copy/disconnect dialogs without confirming mutations; inspect exact locked overrides at 1440/320."
+    },
+    {
+      "id": "DATA",
+      "requires": "Existing populated unused-assets, paginated lists, sold-out, network error, real media/crop and QR/PDF outputs",
+      "steps": "Only observe existing records/outputs. Fixture creation, fault injection and exports require a separately authorized safe environment."
+    }
+  ]
+}

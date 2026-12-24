@@ -1,0 +1,34 @@
+name: dine-candidate
+services:
+  dine:
+    image: ${DINE_IMAGE:?An immutable Dine image is required}
+    env_file:
+      - path: ${DINE_API_ENV_FILE:?Set the operator-managed Dine API environment path}
+        format: raw
+      - path: ${DINE_WEB_ENV_FILE:?Set the operator-managed Dine web environment path}
+        format: raw
+    ports:
+      - '127.0.0.1:${DINE_HOST_WEB_PORT:-13031}:3003'
+      - '127.0.0.1:${DINE_HOST_API_PORT:-18445}:8443'
+    volumes:
+      - '${DINE_API_PRIVATE_DIR:?Set the backend TLS and private configuration directory}:/private:ro'
+    networks:
+      - database
+      - services
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,noexec,nosuid
+      - /app/web/.next/cache:size=128m,nosuid,uid=10001,gid=10001,mode=0700
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    stop_grace_period: 25s
+    restart: unless-stopped
+networks:
+  database:
+    external: true
+    name: ${DINE_DATABASE_NETWORK:-huzstudio-backend_database}
+  services:
+    external: true
+    name: ${DINE_SERVICE_NETWORK:-huzstudio-backend_services}

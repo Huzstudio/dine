@@ -1,0 +1,328 @@
+.page {
+  width: 100%;
+  color: var(--ui-page-text);
+}
+.content {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.header h1 {
+  letter-spacing: -0.04em;
+}
+.header > div:first-child > p {
+  margin-top: 10px;
+  color: var(--color-gray-medium-dark);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+}
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+.primary,
+.secondary {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.planCard {
+  overflow: hidden;
+  border: 1px solid var(--color-gray-light-medium);
+  border-radius: 20px;
+  background: var(--ui-surface-default);
+}
+.planHero {
+  padding: 28px 32px 24px;
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--color-sidebar) 92%, transparent),
+      color-mix(in srgb, var(--color-sidebar) 48%, transparent)
+    ),
+    var(--color-sidebar) url('/images/billing/dine-pro-background.webp') center / cover;
+  color: var(--color-white);
+}
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.eyebrow {
+  display: block;
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+.planIdentity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-block: 26px 30px;
+}
+.planIdentity h2 {
+  margin: 0 0 8px;
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: -0.05em;
+  font-weight: 500;
+}
+.planIdentity h2 span {
+  font-weight: 300;
+}
+.planIdentity p {
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+  color: var(--color-gray-light-medium);
+}
+.planEmblem {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--color-white) 20%, transparent);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--color-white) 6%, transparent);
+  transform: rotate(-8deg);
+}
+.heroFoot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 18%, transparent);
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+  color: var(--color-gray-light-medium);
+}
+.heroFoot > span:first-child {
+  flex-shrink: 0;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 26px 32px;
+  margin: 0;
+}
+.details dt {
+  margin-bottom: 9px;
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+  color: var(--color-gray-medium-dark);
+}
+.details dd {
+  margin: 0;
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.billing {
+  display: flex;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--color-gray-light-medium);
+  border-radius: 20px;
+}
+.sectionIcon,
+.upgradeIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--color-gray-light);
+}
+.sectionBody {
+  min-width: 0;
+}
+.sectionBody p,
+.upgrade > p {
+  margin-top: 10px;
+  font-size: var(--text-label-size);
+  line-height: 24px;
+  color: var(--color-gray-medium-dark);
+}
+.action {
+  margin-top: 20px;
+}
+.upgrade {
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--color-gray-light);
+}
+.upgradeIcon {
+  margin-bottom: 28px;
+  background: var(--color-white);
+  color: var(--color-indigo-contrast-light);
+}
+.upgrade .eyebrow {
+  color: var(--color-gray-medium-dark);
+  margin-bottom: 12px;
+}
+.upgrade h2 {
+  white-space: pre-line;
+  letter-spacing: -0.035em;
+}
+.features {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 28px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+}
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.features li > span {
+  flex-shrink: 0;
+}
+.reassurance {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 10px;
+  color: var(--color-gray-medium-dark);
+}
+.reassurance > span,
+.policy > span {
+  flex-shrink: 0;
+}
+.reassurance strong {
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+  font-weight: 600;
+  color: var(--color-gray-dark);
+}
+.reassurance p {
+  margin-top: 5px;
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+}
+.policy {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-gray-light-medium);
+  color: var(--color-gray-medium-dark);
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+}
+.policy p {
+  max-width: 850px;
+}
+.policy a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--color-gray-dark);
+  text-underline-offset: 4px;
+}
+.notice {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-gray-light-medium);
+  border-radius: 16px;
+  background: var(--color-gray-light);
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+}
+@media (max-width: 1100px) {
+  .headerActions {
+    justify-content: flex-start;
+  }
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 20px;
+  }
+  .planHero,
+  .details,
+  .billing,
+  .upgrade {
+    padding: 24px;
+  }
+  .details {
+    gap: 16px;
+  }
+}
+@media (max-width: 850px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .secondary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: var(--text-h5-size);
+    line-height: var(--text-h5-line-height);
+  }
+  .header {
+    margin-bottom: 24px;
+  }
+  .planHero,
+  .details,
+  .billing,
+  .upgrade {
+    padding: 20px;
+  }
+  .planIdentity h2 {
+    font-size: var(--text-h4-size);
+    line-height: var(--text-h4-line-height);
+  }
+  .planEmblem {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+  }
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .details dt {
+    margin: 0;
+  }
+  .details dd {
+    text-align: right;
+  }
+  .billing {
+    flex-direction: column;
+  }
+}

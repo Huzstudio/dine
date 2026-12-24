@@ -1,0 +1,2723 @@
+<html lang="tr" style="--safe-area-color: #fefe02">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fefe02" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>MMO'S — Menü</title>
+    <link rel="icon" type="image/svg+xml" href="logo_svg.svg" />
+
+    <style>
+      :root {
+        --ink: #171815;
+        --paper: #f0eee7;
+        --muted: #686963;
+        --accent: #fefe02;
+        --pink: #ff00a8;
+        --safe-area-color: #fefe02;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.045), transparent 28%),
+          radial-gradient(circle at 82% 64%, rgba(255, 255, 255, 0.03), transparent 30%), #171815;
+        color: var(--ink);
+        font-family: 'Roboto Condensed', sans-serif;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: env(safe-area-inset-top);
+        background: var(--safe-area-color);
+        z-index: 21;
+        pointer-events: none;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.19;
+        z-index: 20;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+      }
+
+      .paper {
+        background: var(--paper);
+        box-shadow:
+          0 6px 0 rgba(0, 0, 0, 0.35),
+          0 18px 55px rgba(0, 0, 0, 0.18);
+        position: relative;
+      }
+
+      .paper::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.17;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.2'/%3E%3C/svg%3E");
+        mix-blend-mode: multiply;
+      }
+
+      .display {
+        font-family: 'Archivo Black', sans-serif;
+        letter-spacing: -0.065em;
+      }
+
+      .cover {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .cover-card {
+        width: min(88vw, 440px);
+        height: min(82svh, 820px);
+        min-height: 520px;
+        box-shadow: none;
+      }
+
+      .cover-logo {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .menu-wrap {
+        padding: 7vh 18px 0;
+      }
+
+      .menu-paper {
+        width: min(100%, 440px);
+        margin: auto;
+        min-height: 100vh;
+      }
+
+      .menu-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 32px 34px 24px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        background: var(--paper);
+        transition:
+          color 0.3s ease,
+          background 0.3s ease,
+          opacity 0.2s ease;
+      }
+
+      .menu-header.is-dark {
+        color: var(--paper);
+        background: var(--ink);
+      }
+
+      .menu-header.is-contact {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .category-title {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 42px);
+        padding: 0.07em 0.12em 0.11em;
+        white-space: nowrap;
+        box-sizing: border-box;
+        font-size: clamp(2.3rem, 7.4vw, 4.35rem);
+        line-height: 0.85;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--pink);
+      }
+
+      .menu-header.is-dark .category-title {
+        color: var(--ink);
+        background: var(--accent);
+      }
+
+      .brand-mark {
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        writing-mode: vertical-rl;
+      }
+
+      .category-section {
+        min-height: 100svh;
+        padding: 42px 34px 100px;
+        scroll-margin-top: 120px;
+      }
+
+      .category-section:nth-child(odd) {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .category-section:nth-child(even) {
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      .category-section:nth-child(odd) .product-description,
+      .category-section:nth-child(odd) .milk-alternatives-list {
+        color: #b9bab3;
+      }
+
+      .category-section:nth-child(odd) .milk-alternatives {
+        border-color: var(--paper);
+      }
+
+      .section-category-title {
+        display: table;
+        margin: 0 0 42px;
+        padding: 0.08em 0.14em 0.12em;
+        font-family: 'Archivo Black', sans-serif;
+        font-size: clamp(1.6rem, 7.2vw, 2.25rem);
+        line-height: 0.9;
+        letter-spacing: -0.055em;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+        color: #fff;
+        background: var(--pink);
+      }
+
+      .category-section:nth-child(odd) .section-category-title {
+        color: var(--ink);
+        background: var(--accent);
+      }
+
+      .category-section:first-child .section-category-title {
+        display: none;
+      }
+
+      .contact-section {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 24px;
+        padding-top: 72px;
+      }
+
+      .contact-row {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .contact-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .contact-text {
+        font-size: 0.9rem;
+        font-weight: 600;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-row:hover .contact-text {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .contact-row:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 8px;
+      }
+
+      .product {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px 24px;
+        padding: 0 0 34px;
+      }
+
+      .product-name {
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.08;
+      }
+
+      .product-description {
+        color: var(--muted);
+        font-size: 0.91rem;
+        line-height: 1.35;
+        margin-top: 5px;
+        max-width: 520px;
+      }
+
+      .product-price {
+        font-size: 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .milk-alternatives {
+        border-top: 2px solid var(--ink);
+        margin-top: 18px;
+        padding-top: 22px;
+      }
+
+      .milk-alternatives-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .milk-alternatives-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        color: var(--muted);
+        font-size: 0.87rem;
+      }
+
+      .milk-alternatives-list span {
+        white-space: nowrap;
+      }
+
+      .next-hint {
+        color: var(--ink);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .next-hint span {
+        font-size: 1.5rem;
+        animation: bob 1.8s ease-in-out infinite;
+      }
+
+      .back-to-top {
+        position: fixed;
+        right: max(20px, calc((100vw - 440px) / 2 - 68px));
+        bottom: 24px;
+        z-index: 30;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--paper);
+        background: var(--ink);
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
+        cursor: pointer;
+        font-size: 1.55rem;
+        line-height: 1;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(14px);
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease,
+          visibility 0.25s;
+      }
+
+      .back-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .back-to-top:hover {
+        transform: translateY(-3px);
+      }
+
+      .back-to-top:focus-visible {
+        outline: 3px solid var(--paper);
+        outline-offset: 3px;
+      }
+
+      #page-end-sentinel {
+        height: 1px;
+      }
+
+      @keyframes bob {
+        50% {
+          transform: translateY(6px);
+        }
+      }
+
+      @media (min-width: 900px) {
+        .menu-wrap {
+          padding: 9vh 7vw 0;
+        }
+
+        .menu-header,
+        .category-section {
+          padding-left: 48px;
+          padding-right: 48px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .cover-card {
+          height: 80svh;
+        }
+
+        .menu-wrap {
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+
+        .menu-header {
+          padding: 28px 22px 20px;
+        }
+
+        .category-section {
+          padding: 28px 22px 80px;
+        }
+
+        .product {
+          gap: 8px 14px;
+          padding-bottom: 29px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .next-hint span {
+          animation: none;
+        }
+      }
+    </style>
+    <style>
+      *,
+      ::before,
+      ::after {
+        --tw-border-spacing-x: 0;
+        --tw-border-spacing-y: 0;
+        --tw-translate-x: 0;
+        --tw-translate-y: 0;
+        --tw-rotate: 0;
+        --tw-skew-x: 0;
+        --tw-skew-y: 0;
+        --tw-scale-x: 1;
+        --tw-scale-y: 1;
+        --tw-pan-x: ;
+        --tw-pan-y: ;
+        --tw-pinch-zoom: ;
+        --tw-scroll-snap-strictness: proximity;
+        --tw-gradient-from-position: ;
+        --tw-gradient-via-position: ;
+        --tw-gradient-to-position: ;
+        --tw-ordinal: ;
+        --tw-slashed-zero: ;
+        --tw-numeric-figure: ;
+        --tw-numeric-spacing: ;
+        --tw-numeric-fraction: ;
+        --tw-ring-inset: ;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-color: rgb(59 130 246 / 0.5);
+        --tw-ring-offset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-colored: 0 0 #0000;
+        --tw-blur: ;
+        --tw-brightness: ;
+        --tw-contrast: ;
+        --tw-grayscale: ;
+        --tw-hue-rotate: ;
+        --tw-invert: ;
+        --tw-saturate: ;
+        --tw-sepia: ;
+        --tw-drop-shadow: ;
+        --tw-backdrop-blur: ;
+        --tw-backdrop-brightness: ;
+        --tw-backdrop-contrast: ;
+        --tw-backdrop-grayscale: ;
+        --tw-backdrop-hue-rotate: ;
+        --tw-backdrop-invert: ;
+        --tw-backdrop-opacity: ;
+        --tw-backdrop-saturate: ;
+        --tw-backdrop-sepia: ;
+        --tw-contain-size: ;
+        --tw-contain-layout: ;
+        --tw-contain-paint: ;
+        --tw-contain-style: ;
+      }
+      ::backdrop {
+        --tw-border-spacing-x: 0;
+        --tw-border-spacing-y: 0;
+        --tw-translate-x: 0;
+        --tw-translate-y: 0;
+        --tw-rotate: 0;
+        --tw-skew-x: 0;
+        --tw-skew-y: 0;
+        --tw-scale-x: 1;
+        --tw-scale-y: 1;
+        --tw-pan-x: ;
+        --tw-pan-y: ;
+        --tw-pinch-zoom: ;
+        --tw-scroll-snap-strictness: proximity;
+        --tw-gradient-from-position: ;
+        --tw-gradient-via-position: ;
+        --tw-gradient-to-position: ;
+        --tw-ordinal: ;
+        --tw-slashed-zero: ;
+        --tw-numeric-figure: ;
+        --tw-numeric-spacing: ;
+        --tw-numeric-fraction: ;
+        --tw-ring-inset: ;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-color: rgb(59 130 246 / 0.5);
+        --tw-ring-offset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-colored: 0 0 #0000;
+        --tw-blur: ;
+        --tw-brightness: ;
+        --tw-contrast: ;
+        --tw-grayscale: ;
+        --tw-hue-rotate: ;
+        --tw-invert: ;
+        --tw-saturate: ;
+        --tw-sepia: ;
+        --tw-drop-shadow: ;
+        --tw-backdrop-blur: ;
+        --tw-backdrop-brightness: ;
+        --tw-backdrop-contrast: ;
+        --tw-backdrop-grayscale: ;
+        --tw-backdrop-hue-rotate: ;
+        --tw-backdrop-invert: ;
+        --tw-backdrop-opacity: ;
+        --tw-backdrop-saturate: ;
+        --tw-backdrop-sepia: ;
+        --tw-contain-size: ;
+        --tw-contain-layout: ;
+        --tw-contain-paint: ;
+        --tw-contain-style: ;
+      } /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
+      *,
+      ::after,
+      ::before {
+        box-sizing: border-box;
+        border-width: 0;
+        border-style: solid;
+        border-color: #e5e7eb;
+      }
+      ::after,
+      ::before {
+        --tw-content: '';
+      }
+      :host,
+      html {
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+        -moz-tab-size: 4;
+        tab-size: 4;
+        font-family:
+          ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+          'Segoe UI Symbol', 'Noto Color Emoji';
+        font-feature-settings: normal;
+        font-variation-settings: normal;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        line-height: inherit;
+      }
+      hr {
+        height: 0;
+        color: inherit;
+        border-top-width: 1px;
+      }
+      abbr:where([title]) {
+        -webkit-text-decoration: underline dotted;
+        text-decoration: underline dotted;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: inherit;
+      }
+      b,
+      strong {
+        font-weight: bolder;
+      }
+      code,
+      kbd,
+      pre,
+      samp {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+          monospace;
+        font-feature-settings: normal;
+        font-variation-settings: normal;
+        font-size: 1em;
+      }
+      small {
+        font-size: 80%;
+      }
+      sub,
+      sup {
+        font-size: 75%;
+        line-height: 0;
+        position: relative;
+        vertical-align: baseline;
+      }
+      sub {
+        bottom: -0.25em;
+      }
+      sup {
+        top: -0.5em;
+      }
+      table {
+        text-indent: 0;
+        border-color: inherit;
+        border-collapse: collapse;
+      }
+      button,
+      input,
+      optgroup,
+      select,
+      textarea {
+        font-family: inherit;
+        font-feature-settings: inherit;
+        font-variation-settings: inherit;
+        font-size: 100%;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        margin: 0;
+        padding: 0;
+      }
+      button,
+      select {
+        text-transform: none;
+      }
+      button,
+      input:where([type='button']),
+      input:where([type='reset']),
+      input:where([type='submit']) {
+        -webkit-appearance: button;
+        background-color: transparent;
+        background-image: none;
+      }
+      :-moz-focusring {
+        outline: auto;
+      }
+      :-moz-ui-invalid {
+        box-shadow: none;
+      }
+      progress {
+        vertical-align: baseline;
+      }
+      ::-webkit-inner-spin-button,
+      ::-webkit-outer-spin-button {
+        height: auto;
+      }
+      [type='search'] {
+        -webkit-appearance: textfield;
+        outline-offset: -2px;
+      }
+      ::-webkit-search-decoration {
+        -webkit-appearance: none;
+      }
+      ::-webkit-file-upload-button {
+        -webkit-appearance: button;
+        font: inherit;
+      }
+      summary {
+        display: list-item;
+      }
+      blockquote,
+      dd,
+      dl,
+      figure,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      hr,
+      p,
+      pre {
+        margin: 0;
+      }
+      fieldset {
+        margin: 0;
+        padding: 0;
+      }
+      legend {
+        padding: 0;
+      }
+      menu,
+      ol,
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      dialog {
+        padding: 0;
+      }
+      textarea {
+        resize: vertical;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        opacity: 1;
+        color: #9ca3af;
+      }
+      [role='button'],
+      button {
+        cursor: pointer;
+      }
+      :disabled {
+        cursor: default;
+      }
+      audio,
+      canvas,
+      embed,
+      iframe,
+      img,
+      object,
+      svg,
+      video {
+        display: block;
+        vertical-align: middle;
+      }
+      img,
+      video {
+        max-width: 100%;
+        height: auto;
+      }
+      [hidden]:where(:not([hidden='until-found'])) {
+        display: none;
+      }
+      .flex {
+        display: flex;
+      }
+      .items-end {
+        align-items: flex-end;
+      }
+      .p-5 {
+        padding: 1.25rem;
+      }
+      @media (min-width: 640px) {
+        .sm\:p-8 {
+          padding: 2rem;
+        }
+      }
+      @media (min-width: 768px) {
+        .md\:p-10 {
+          padding: 2.5rem;
+        }
+      }
+    </style>
+    <style>
+      @font-face {
+        font-family: 'Archivo Black';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/app/fonts/bahce/ArchivoBlack-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: 'Roboto Condensed';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/app/fonts/bahce/RobotoCondensed-400.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: 'Roboto Condensed';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(/app/fonts/bahce/RobotoCondensed-500.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: 'Roboto Condensed';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/app/fonts/bahce/RobotoCondensed-600.ttf) format('truetype');
+      }
+      @font-face {
+        font-family: 'Roboto Condensed';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/app/fonts/bahce/RobotoCondensed-700.ttf) format('truetype');
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <section class="cover" aria-label="MMO'S menü kapağı">
+        <div class="paper cover-card flex items-end p-5 sm:p-8 md:p-10">
+          <img class="cover-logo" src="/bahce-media/logo" alt="MMO'S" />
+        </div>
+        <a class="next-hint" href="#menu">Menüyü keşfet <span>↓</span></a>
+      </section>
+      <section id="menu" class="menu-wrap">
+        <div class="paper menu-paper">
+          <header class="menu-header is-dark">
+            <h2
+              id="active-category"
+              class="display category-title"
+              aria-live="polite"
+              style="font-size: 32.007258px"
+            >
+              SICAK KAHVELER
+            </h2>
+            <div class="brand-mark">MMO'S</div>
+          </header>
+          <div id="menu-content">
+            <section class="category-section" data-category="Sıcak Kahveler" id="kategori-1">
+              <h3 class="section-category-title">Sıcak Kahveler</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Tek Espresso</h4>
+                  <p class="product-description">Tek shot yoğun aromalı espresso.</p>
+                </div>
+                <p class="product-price">₺190</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Duble Espresso</h4>
+                  <p class="product-description">İki shot yoğun aromalı espresso.</p>
+                </div>
+                <p class="product-price">₺200</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Filtre Kahve</h4>
+                  <p class="product-description">Taze demlenmiş filtre kahve.</p>
+                </div>
+                <p class="product-price">₺240</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">V60</h4>
+                  <p class="product-description">
+                    Yöresel kahve çekirdekleriyle V60 kullanılarak elle demlenir.
+                  </p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Chemex</h4>
+                  <p class="product-description">
+                    Yöresel kahve çekirdekleriyle Chemex kullanılarak elle demlenir.
+                  </p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Tiramisu Latte</h4>
+                  <p class="product-description">Tiramisu kreması, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺295</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Toffee Nut Latte</h4>
+                  <p class="product-description">Karamelize fındık aroması, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Irish Latte</h4>
+                  <p class="product-description">İrlanda kreması aroması, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Ballı Tarçınlı Latte</h4>
+                  <p class="product-description">Bal, tarçın, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Vanilyalı Latte</h4>
+                  <p class="product-description">Vanilya, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Karamelli Latte</h4>
+                  <p class="product-description">Karamel, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Americano</h4>
+                  <p class="product-description">Duble espresso ve sıcak su.</p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Portakallı Latte</h4>
+                  <p class="product-description">Portakal, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Belçika Çikolatalı Latte</h4>
+                  <p class="product-description">Belçika çikolatası, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Pembe Latte</h4>
+                  <p class="product-description">Çilek, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Hindistan Cevizli Latte</h4>
+                  <p class="product-description">Hindistan cevizi, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Latte</h4>
+                  <p class="product-description">Espresso ve buharla ısıtılmış süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Chai Tea Latte</h4>
+                  <p class="product-description">Baharatlı chai çayı ve buharla ısıtılmış süt.</p>
+                </div>
+                <p class="product-price">₺275</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Tarçınlı Latte</h4>
+                  <p class="product-description">Tarçın, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺275</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Tarçınlı Cappuccino</h4>
+                  <p class="product-description">
+                    Espresso, buharla ısıtılmış süt, süt köpüğü ve tarçın.
+                  </p>
+                </div>
+                <p class="product-price">₺275</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Lotus Latte</h4>
+                  <p class="product-description">
+                    Lotus bisküvi kreması, espresso, süt ve Lotus bisküvi parçaları.
+                  </p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Cicibebe Latte</h4>
+                  <p class="product-description">Cicibebe bisküvisi, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Flat White</h4>
+                  <p class="product-description">Duble espresso ve buharla ısıtılmış süt.</p>
+                </div>
+                <p class="product-price">₺280</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Beyaz Mocha</h4>
+                  <p class="product-description">Beyaz çikolata, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Mocha</h4>
+                  <p class="product-description">Çikolata, espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Cortado</h4>
+                  <p class="product-description">
+                    Eşit oranlarda duble espresso ve buharla ısıtılmış süt.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Cappuccino</h4>
+                  <p class="product-description">
+                    Espresso, buharla ısıtılmış süt ve kadifemsi süt köpüğü.
+                  </p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <aside class="milk-alternatives" aria-label="Süt alternatifleri">
+                <h4 class="milk-alternatives-title">Süt Alternatifleri</h4>
+                <div class="milk-alternatives-list">
+                  <span>Badem sütü +₺50</span>
+                  <span>Yulaf sütü +₺50</span>
+                  <span>Hindistan cevizi sütü +₺50</span>
+                  <span>Laktozsuz süt +₺0</span>
+                </div>
+              </aside>
+            </section>
+            <section class="category-section" data-category="Soğuk Kahveler" id="kategori-2">
+              <h3 class="section-category-title">Soğuk Kahveler</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Latte</h4>
+                  <p class="product-description">Espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺260</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Flat White</h4>
+                  <p class="product-description">Duble espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺280</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Americano</h4>
+                  <p class="product-description">Duble espresso ve su.</p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Japon Usulü Soğuk Demleme (V60, Chemex)</h4>
+                  <p class="product-description">
+                    Yöresel kahve çekirdekleriyle V60 veya Chemex kullanılarak demlenir.
+                  </p>
+                </div>
+                <p class="product-price">₺300</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Çikolatalı Mocha</h4>
+                  <p class="product-description">Çikolata, süt ve tek shot espresso.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Beyaz Mocha</h4>
+                  <p class="product-description">Beyaz çikolata, süt ve tek shot espresso.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Hindistan Cevizli Latte</h4>
+                  <p class="product-description">Hindistan cevizi, süt ve tek shot espresso.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Chai Tea Latte</h4>
+                  <p class="product-description">Baharatlı chai çayı, süt ve buz.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Fındıklı Latte</h4>
+                  <p class="product-description">Fındık aroması, espresso, süt ve buz.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Irish Cream Latte</h4>
+                  <p class="product-description">İrlanda kreması aroması, espresso, süt ve buz.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Karamelli Latte</h4>
+                  <p class="product-description">Karamel, süt ve tek shot espresso.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Affogato</h4>
+                  <p class="product-description">Dondurma ve duble espresso.</p>
+                </div>
+                <p class="product-price">₺300</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Vanilyalı Latte</h4>
+                  <p class="product-description">Tek shot espresso, vanilya ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Çilekli Latte</h4>
+                  <p class="product-description">Çilek, espresso, süt ve buz.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Cortado</h4>
+                  <p class="product-description">Eşit oranlarda duble espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Lotus Latte</h4>
+                  <p class="product-description">
+                    Lotus bisküvi parçaları, Lotus bisküvi kreması, espresso, süt ve krem şanti.
+                  </p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Yaban Mersinli Latte</h4>
+                  <p class="product-description">Yaban mersini, tek shot espresso ve süt.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Tiramisulu Affogato</h4>
+                  <p class="product-description">
+                    Mascarpone ve kakaoyla sunulan vanilyalı dondurmanın üzerine dökülen espresso.
+                  </p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <aside class="milk-alternatives" aria-label="Süt alternatifleri">
+                <h4 class="milk-alternatives-title">Süt Alternatifleri</h4>
+                <div class="milk-alternatives-list">
+                  <span>Badem sütü +₺50</span>
+                  <span>Yulaf sütü +₺50</span>
+                  <span>Hindistan cevizi sütü +₺50</span>
+                  <span>Laktozsuz süt +₺0</span>
+                </div>
+              </aside>
+            </section>
+            <section class="category-section" data-category="Matcha" id="kategori-3">
+              <h3 class="section-category-title">Matcha</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Çilekli Matcha Latte</h4>
+                  <p class="product-description">Çilek püresi, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Matcha Latte</h4>
+                  <p class="product-description">Matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Ahududulu Matcha Latte</h4>
+                  <p class="product-description">Ahududu püresi, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Matcha Tea Latte</h4>
+                  <p class="product-description">Matcha ve süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Ananaslı Matcha Latte</h4>
+                  <p class="product-description">Ananas püresi, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Vanilyalı Matcha Latte</h4>
+                  <p class="product-description">Vanilya, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Vanilyalı Matcha Tea Latte</h4>
+                  <p class="product-description">Vanilya, matcha ve süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Yeşil Elmalı Matcha Latte</h4>
+                  <p class="product-description">Yeşil elma, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Şeftalili Matcha Latte</h4>
+                  <p class="product-description">Şeftali püresi, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çilekli Matcha Tea Latte</h4>
+                  <p class="product-description">Çilek püresi, matcha ve süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Böğürtlenli Matcha Latte</h4>
+                  <p class="product-description">Böğürtlen, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Muzlu Matcha Latte</h4>
+                  <p class="product-description">Muz, matcha ve tercih ettiğiniz süt.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Buzlu Hindistan Cevizli Matcha Tea Latte</h4>
+                  <p class="product-description">
+                    Hindistan cevizi, matcha ve tercih ettiğiniz süt.
+                  </p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <aside class="milk-alternatives" aria-label="Süt alternatifleri">
+                <h4 class="milk-alternatives-title">Süt Alternatifleri</h4>
+                <div class="milk-alternatives-list">
+                  <span>Badem sütü +₺50</span>
+                  <span>Yulaf sütü +₺50</span>
+                  <span>Hindistan cevizi sütü +₺50</span>
+                  <span>Laktozsuz süt +₺0</span>
+                </div>
+              </aside>
+            </section>
+            <section
+              class="category-section"
+              data-category="Özel Alkolsüz Kokteyller"
+              id="kategori-4"
+            >
+              <h3 class="section-category-title">Özel Alkolsüz Kokteyller</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">MMO’s 19 Elma</h4>
+                  <p class="product-description">Elma püresi, ananas suyu ve limon otu şurubu.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">MMO’s 19 Mango</h4>
+                  <p class="product-description">Mango püresi, narenciye karışımı ve limon suyu.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Kemgöz Alkolsüz Kokteyl</h4>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çilekli Cool Lime</h4>
+                  <p class="product-description">Çilek, misket limonu ve Cool Lime şurubu.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Cool Lime</h4>
+                  <p class="product-description">Cool Lime şurubu ve taze misket limonu.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Hibiskus</h4>
+                  <p class="product-description">Hibiskus çayı ve misket limonu şurubu.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">MMO’s Kuzu</h4>
+                  <p class="product-description">
+                    Taze kuzukulağı, yeşil elma suyu ve misket limonu.
+                  </p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">MMO’s Mangolu Soğuk Çay</h4>
+                  <p class="product-description">
+                    Taze demlenmiş çay, nane, şeker ve mango püresi.
+                  </p>
+                </div>
+                <p class="product-price">₺280</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">MMO’s Şeftalili Soğuk Çay</h4>
+                  <p class="product-description">
+                    Taze demlenmiş çay, nane, şeftali püresi ve şeker.
+                  </p>
+                </div>
+                <p class="product-price">₺280</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Taze Meyve Suları" id="kategori-5">
+              <h3 class="section-category-title">Taze Meyve Suları</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Portakal Suyu</h4>
+                  <p class="product-description">Taze sıkılmıştır.</p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Greyfurt ve Portakal Suyu</h4>
+                  <p class="product-description">Taze sıkılmıştır.</p>
+                </div>
+                <p class="product-price">₺260</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Ev Yapımı Çilekli Limonata</h4>
+                  <p class="product-description">Taze limon suyu ve çilek püresi.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Ev Yapımı Limonata</h4>
+                  <p class="product-description">Gerçek limon suyuyla taze hazırlanır.</p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Ev Yapımı Naneli Limonata</h4>
+                  <p class="product-description">Taze limon suyu ve nane.</p>
+                </div>
+                <p class="product-price">₺270</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Türk Kahveleri" id="kategori-6">
+              <h3 class="section-category-title">Türk Kahveleri</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Duble Türk Kahvesi</h4>
+                  <p class="product-description">Geleneksel Türk kahvesinin duble porsiyonu.</p>
+                </div>
+                <p class="product-price">₺195</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Türk Kahvesi</h4>
+                  <p class="product-description">Sade, az şekerli, orta veya şekerli.</p>
+                </div>
+                <p class="product-price">₺150</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Portakallı Çikolatalı Türk Kahvesi</h4>
+                  <p class="product-description">Portakal ve çikolata aromalı Türk kahvesi.</p>
+                </div>
+                <p class="product-price">₺165</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Sütlü Türk Kahvesi</h4>
+                  <p class="product-description">Sütle pişirilmiş geleneksel Türk kahvesi.</p>
+                </div>
+                <p class="product-price">₺185</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çilekli Türk Kahvesi</h4>
+                  <p class="product-description">Çilek aromalı Türk kahvesi.</p>
+                </div>
+                <p class="product-price">₺165</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Duble Çilekli Türk Kahvesi</h4>
+                  <p class="product-description">Çilek aromalı duble Türk kahvesi.</p>
+                </div>
+                <p class="product-price">₺190</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Duble Portakallı Türk Kahvesi</h4>
+                  <p class="product-description">Portakal aromalı duble Türk kahvesi.</p>
+                </div>
+                <p class="product-price">₺190</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Sıcak Çaylar" id="kategori-7">
+              <h3 class="section-category-title">Sıcak Çaylar</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Fincan Çay</h4>
+                  <p class="product-description">
+                    Fincanda servis edilen taze demlenmiş siyah çay.
+                  </p>
+                </div>
+                <p class="product-price">₺160</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Türk Çayı</h4>
+                  <p class="product-description">
+                    Geleneksel çay bardağında servis edilen siyah çay.
+                  </p>
+                </div>
+                <p class="product-price">₺90</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Ihlamur</h4>
+                  <p class="product-description">
+                    Ihlamur çiçeklerinden hazırlanan hafif bitki çayı.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Kış Çayı</h4>
+                  <p class="product-description">
+                    Meyve, bitki ve baharatlardan oluşan iç ısıtan karışım.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Adaçayı</h4>
+                  <p class="product-description">
+                    Adaçayı yapraklarından hazırlanan aromatik bitki çayı.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Yeşil Çay</h4>
+                  <p class="product-description">Hafif ve ferahlatıcı yeşil çay.</p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Hibiskus Çayı</h4>
+                  <p class="product-description">
+                    Hibiskus çiçeklerinden hazırlanan mayhoş ve ferahlatıcı çay.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Sıcak İçecekler" id="kategori-8">
+              <h3 class="section-category-title">Sıcak İçecekler</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Sıcak Çikolata</h4>
+                  <p class="product-description">
+                    Buharla ısıtılmış sütle hazırlanan yoğun çikolatalı içecek.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Salep</h4>
+                  <p class="product-description">
+                    Üzerine tarçın serpilerek sunulan geleneksel, kıvamlı içecek.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Sıcak Süt</h4>
+                  <p class="product-description">Hafifçe buharla ısıtılmış süt.</p>
+                </div>
+                <p class="product-price">₺180</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Beyaz Sıcak Çikolata</h4>
+                  <p class="product-description">
+                    Buharla ısıtılmış sütle hazırlanan beyaz çikolatalı içecek.
+                  </p>
+                </div>
+                <p class="product-price">₺250</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Diğer İçecekler" id="kategori-9">
+              <h3 class="section-category-title">Diğer İçecekler</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Su</h4>
+                  <p class="product-description">Gazsız içme suyu.</p>
+                </div>
+                <p class="product-price">₺95</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Uludağ Premium Maden Suyu</h4>
+                  <p class="product-description">Doğal mineralli gazlı maden suyu.</p>
+                </div>
+                <p class="product-price">₺150</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Ahududulu Soda</h4>
+                  <p class="product-description">Ahududu aromalı gazlı içecek.</p>
+                </div>
+                <p class="product-price">₺160</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Narlı Soda</h4>
+                  <p class="product-description">Nar aromalı gazlı içecek.</p>
+                </div>
+                <p class="product-price">₺160</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Elmalı Soda</h4>
+                  <p class="product-description">Elma aromalı gazlı içecek.</p>
+                </div>
+                <p class="product-price">₺160</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Limonlu Soda</h4>
+                  <p class="product-description">Limon aromalı gazlı içecek.</p>
+                </div>
+                <p class="product-price">₺160</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Churchill</h4>
+                  <p class="product-description">Maden suyu, taze limon suyu ve tuz.</p>
+                </div>
+                <p class="product-price">₺190</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Mango Ananaslı Soda</h4>
+                  <p class="product-description">Mango ve ananas aromalı gazlı içecek.</p>
+                </div>
+                <p class="product-price">₺160</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Soğuk Sandviçler" id="kategori-10">
+              <h3 class="section-category-title">Soğuk Sandviçler</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">MMO’s Üç Peynirli ve Salamlı Sandviç</h4>
+                  <p class="product-description">Taze ekmek arasında üç çeşit peynir ve salam.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">MMO’s Füme Hindili Sandviç</h4>
+                  <p class="product-description">Taze ekmek arasında füme hindi ve peynir.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Tatlılar" id="kategori-11">
+              <h3 class="section-category-title">Tatlılar</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Kremalı Puf</h4>
+                  <p class="product-description">
+                    İçi krema dolgulu, taze hazırlanmış şu hamuru tatlısı.
+                  </p>
+                </div>
+                <p class="product-price">₺375</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">San Sebastian</h4>
+                  <p class="product-description">Belçika çikolatasıyla servis edilir.</p>
+                </div>
+                <p class="product-price">₺375</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Tiramisu</h4>
+                  <p class="product-description">
+                    Mascarpone kremasıyla katmanlanmış, kahveyle ıslatılmış kek.
+                  </p>
+                </div>
+                <p class="product-price">₺375</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Profiterol</h4>
+                  <p class="product-description">
+                    Çikolata sosuyla sunulan krema dolgulu şu hamuru topları.
+                  </p>
+                </div>
+                <p class="product-price">₺375</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çikolatalı MMO’s Velvet</h4>
+                  <p class="product-description">
+                    Pastacı kreması, sütle ıslatılmış kek, Belçika çikolatası ve Antep fıstığı.
+                  </p>
+                </div>
+                <p class="product-price">₺375</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Spoonful</h4>
+                  <p class="product-description">
+                    Yumuşak kek, ipeksi krema ve Belçika çikolatası katmanları.
+                  </p>
+                </div>
+                <p class="product-price">₺370</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Vişneli Brownie</h4>
+                  <p class="product-description">Yoğun çikolata ve vişne.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Beyaz Çikolatalı Brownie</h4>
+                  <p class="product-description">Beyaz çikolatalı yoğun kıvamlı brownie.</p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Kinder Bueno Cookie</h4>
+                  <p class="product-description">Kinder Bueno parçaları içeren yumuşak kurabiye.</p>
+                </div>
+                <p class="product-price">₺320</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Lotus Cookie</h4>
+                  <p class="product-description">
+                    Lotus bisküvisi ve Lotus kreması içeren yumuşak kurabiye.
+                  </p>
+                </div>
+                <p class="product-price">₺320</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çikolatalı Brownie Cookie</h4>
+                  <p class="product-description">
+                    İçi brownie kıvamında, yoğun çikolatalı kurabiye.
+                  </p>
+                </div>
+                <p class="product-price">₺320</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Red Velvet Cookie</h4>
+                  <p class="product-description">Beyaz çikolatalı yumuşak red velvet kurabiye.</p>
+                </div>
+                <p class="product-price">₺320</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Magnolia</h4>
+                  <p class="product-description">
+                    Bisküvi ve meyveyle katmanlanmış kremalı vanilyalı tatlı.
+                  </p>
+                </div>
+                <p class="product-price">₺350</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Cinnamon Rolls</h4>
+                </div>
+                <p class="product-price">₺320</p>
+              </article>
+            </section>
+            <section class="category-section" data-category="Milkshake Çeşitleri" id="kategori-12">
+              <h3 class="section-category-title">Milkshake Çeşitleri</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Oreo Milkshake</h4>
+                  <p class="product-description">Oreo parçaları, süt ve dondurma.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Cicibebe Milkshake</h4>
+                  <p class="product-description">Cicibebe bisküvisi, süt ve dondurma.</p>
+                </div>
+                <p class="product-price">₺290</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çilekli Milkshake</h4>
+                  <p class="product-description">Çilek, süt ve dondurma.</p>
+                </div>
+                <p class="product-price">₺260</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çikolatalı Milkshake</h4>
+                  <p class="product-description">Çikolata, süt ve dondurma.</p>
+                </div>
+                <p class="product-price">₺260</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Lotus Milkshake</h4>
+                  <p class="product-description">
+                    Lotus bisküvisi, Lotus kreması, süt ve dondurma.
+                  </p>
+                </div>
+                <p class="product-price">₺295</p>
+              </article>
+            </section>
+            <section
+              class="category-section"
+              data-category="MMO'S (BUZLU İÇECEKLER)"
+              id="kategori-13"
+            >
+              <h3 class="section-category-title">MMO'S (BUZLU İÇECEKLER)</h3>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Karışık Orman Meyveli Frozen</h4>
+                  <p class="product-description">
+                    Karışık orman meyveleri ve buzla hazırlanan ferahlatıcı, meyveli içecek.
+                  </p>
+                </div>
+                <p class="product-price">₺295</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Çilekli Frozen</h4>
+                  <p class="product-description">
+                    Çilek ve buzla hazırlanan ferahlatıcı soğuk içecek.
+                  </p>
+                </div>
+                <p class="product-price">₺295</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Mangolu Frozen</h4>
+                  <p class="product-description">
+                    Mango ile hazırlanan doğal tatlılığa sahip tropikal buzlu içecek.
+                  </p>
+                </div>
+                <p class="product-price">₺295</p>
+              </article>
+
+              <article class="product">
+                <div>
+                  <h4 class="product-name">Şeftalili Frozen</h4>
+                  <p class="product-description">
+                    Şeftali ve buzla hazırlanan hafif ve meyveli soğuk içecek.
+                  </p>
+                </div>
+                <p class="product-price">₺295</p>
+              </article>
+            </section>
+            <section
+              class="category-section contact-section"
+              data-category=""
+              id="iletisim"
+              aria-label="Contact information"
+            >
+              <a
+                class="contact-row"
+                href="https://www.instagram.com/mmoscoffee/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MMO'S Coffee Instagram sayfası"
+              >
+                <svg
+                  class="contact-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#fefe02"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4.1"></circle>
+                </svg>
+                <span class="contact-text">@mmoscoffee</span>
+              </a>
+              <a
+                class="contact-row"
+                href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14ca1300404f6ff5:0x2bdc92bae66e4e2a?sa=X&amp;ved=1t:8290&amp;ictx=111"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MMO'S Coffee konumunu Google Haritalar'da aç"
+              >
+                <svg
+                  class="contact-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#ff00a8"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="2.6"></circle>
+                </svg>
+                <span class="contact-text"
+                  >Ahmet Yesevi, Gürvardar Sk. No: 4B/53, 16140 Nilüfer/Bursa</span
+                >
+              </a>
+            </section>
+          </div>
+        </div>
+      </section>
+      <div id="page-end-sentinel" aria-hidden="true"></div>
+    </main>
+    <button
+      id="back-to-top"
+      class="back-to-top"
+      type="button"
+      aria-label="Başa dön"
+      title="Başa dön"
+    >
+      ↑
+    </button>
+    <script>
+      document.querySelector('#menu-content').replaceChildren();
+      const menu = [
+        {
+          category: 'Sıcak Kahveler',
+          products: [
+            {
+              name: 'Tek Espresso',
+              description: 'Tek shot yoğun aromalı espresso.',
+              price: '₺190',
+            },
+            {
+              name: 'Duble Espresso',
+              description: 'İki shot yoğun aromalı espresso.',
+              price: '₺200',
+            },
+            { name: 'Filtre Kahve', description: 'Taze demlenmiş filtre kahve.', price: '₺240' },
+            {
+              name: 'V60',
+              description: 'Yöresel kahve çekirdekleriyle V60 kullanılarak elle demlenir.',
+              price: '₺290',
+            },
+            {
+              name: 'Chemex',
+              description: 'Yöresel kahve çekirdekleriyle Chemex kullanılarak elle demlenir.',
+              price: '₺290',
+            },
+            {
+              name: 'Tiramisu Latte',
+              description: 'Tiramisu kreması, espresso ve süt.',
+              price: '₺295',
+            },
+            {
+              name: 'Toffee Nut Latte',
+              description: 'Karamelize fındık aroması, espresso ve süt.',
+              price: '₺270',
+            },
+            {
+              name: 'Irish Latte',
+              description: 'İrlanda kreması aroması, espresso ve süt.',
+              price: '₺270',
+            },
+            {
+              name: 'Ballı Tarçınlı Latte',
+              description: 'Bal, tarçın, espresso ve süt.',
+              price: '₺290',
+            },
+            { name: 'Vanilyalı Latte', description: 'Vanilya, espresso ve süt.', price: '₺270' },
+            { name: 'Karamelli Latte', description: 'Karamel, espresso ve süt.', price: '₺270' },
+            { name: 'Americano', description: 'Duble espresso ve sıcak su.', price: '₺250' },
+            { name: 'Portakallı Latte', description: 'Portakal, espresso ve süt.', price: '₺270' },
+            {
+              name: 'Belçika Çikolatalı Latte',
+              description: 'Belçika çikolatası, espresso ve süt.',
+              price: '₺290',
+            },
+            { name: 'Pembe Latte', description: 'Çilek, espresso ve süt.', price: '₺270' },
+            {
+              name: 'Hindistan Cevizli Latte',
+              description: 'Hindistan cevizi, espresso ve süt.',
+              price: '₺270',
+            },
+            { name: 'Latte', description: 'Espresso ve buharla ısıtılmış süt.', price: '₺270' },
+            {
+              name: 'Chai Tea Latte',
+              description: 'Baharatlı chai çayı ve buharla ısıtılmış süt.',
+              price: '₺275',
+            },
+            { name: 'Tarçınlı Latte', description: 'Tarçın, espresso ve süt.', price: '₺275' },
+            {
+              name: 'Tarçınlı Cappuccino',
+              description: 'Espresso, buharla ısıtılmış süt, süt köpüğü ve tarçın.',
+              price: '₺275',
+            },
+            {
+              name: 'Lotus Latte',
+              description: 'Lotus bisküvi kreması, espresso, süt ve Lotus bisküvi parçaları.',
+              price: '₺290',
+            },
+            {
+              name: 'Cicibebe Latte',
+              description: 'Cicibebe bisküvisi, espresso ve süt.',
+              price: '₺290',
+            },
+            {
+              name: 'Flat White',
+              description: 'Duble espresso ve buharla ısıtılmış süt.',
+              price: '₺280',
+            },
+            { name: 'Beyaz Mocha', description: 'Beyaz çikolata, espresso ve süt.', price: '₺270' },
+            { name: 'Mocha', description: 'Çikolata, espresso ve süt.', price: '₺270' },
+            {
+              name: 'Cortado',
+              description: 'Eşit oranlarda duble espresso ve buharla ısıtılmış süt.',
+              price: '₺250',
+            },
+            {
+              name: 'Cappuccino',
+              description: 'Espresso, buharla ısıtılmış süt ve kadifemsi süt köpüğü.',
+              price: '₺270',
+            },
+          ],
+          milkAlternatives: true,
+        },
+        {
+          category: 'Soğuk Kahveler',
+          products: [
+            { name: 'Buzlu Latte', description: 'Espresso ve süt.', price: '₺260' },
+            { name: 'Buzlu Flat White', description: 'Duble espresso ve süt.', price: '₺280' },
+            { name: 'Buzlu Americano', description: 'Duble espresso ve su.', price: '₺250' },
+            {
+              name: 'Japon Usulü Soğuk Demleme (V60, Chemex)',
+              description: 'Yöresel kahve çekirdekleriyle V60 veya Chemex kullanılarak demlenir.',
+              price: '₺300',
+            },
+            {
+              name: 'Buzlu Çikolatalı Mocha',
+              description: 'Çikolata, süt ve tek shot espresso.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Beyaz Mocha',
+              description: 'Beyaz çikolata, süt ve tek shot espresso.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Hindistan Cevizli Latte',
+              description: 'Hindistan cevizi, süt ve tek shot espresso.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Chai Tea Latte',
+              description: 'Baharatlı chai çayı, süt ve buz.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Fındıklı Latte',
+              description: 'Fındık aroması, espresso, süt ve buz.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Irish Cream Latte',
+              description: 'İrlanda kreması aroması, espresso, süt ve buz.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Karamelli Latte',
+              description: 'Karamel, süt ve tek shot espresso.',
+              price: '₺270',
+            },
+            { name: 'Affogato', description: 'Dondurma ve duble espresso.', price: '₺300' },
+            {
+              name: 'Buzlu Vanilyalı Latte',
+              description: 'Tek shot espresso, vanilya ve süt.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Çilekli Latte',
+              description: 'Çilek, espresso, süt ve buz.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Cortado',
+              description: 'Eşit oranlarda duble espresso ve süt.',
+              price: '₺250',
+            },
+            {
+              name: 'Buzlu Lotus Latte',
+              description:
+                'Lotus bisküvi parçaları, Lotus bisküvi kreması, espresso, süt ve krem şanti.',
+              price: '₺290',
+            },
+            {
+              name: 'Buzlu Yaban Mersinli Latte',
+              description: 'Yaban mersini, tek shot espresso ve süt.',
+              price: '₺270',
+            },
+            {
+              name: 'Buzlu Tiramisulu Affogato',
+              description:
+                'Mascarpone ve kakaoyla sunulan vanilyalı dondurmanın üzerine dökülen espresso.',
+              price: '₺350',
+            },
+          ],
+          milkAlternatives: true,
+        },
+        {
+          category: 'Matcha',
+          products: [
+            {
+              name: 'Buzlu Çilekli Matcha Latte',
+              description: 'Çilek püresi, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Matcha Latte',
+              description: 'Matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Ahududulu Matcha Latte',
+              description: 'Ahududu püresi, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            { name: 'Matcha Tea Latte', description: 'Matcha ve süt.', price: '₺350' },
+            {
+              name: 'Buzlu Ananaslı Matcha Latte',
+              description: 'Ananas püresi, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Vanilyalı Matcha Latte',
+              description: 'Vanilya, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Vanilyalı Matcha Tea Latte',
+              description: 'Vanilya, matcha ve süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Yeşil Elmalı Matcha Latte',
+              description: 'Yeşil elma, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Şeftalili Matcha Latte',
+              description: 'Şeftali püresi, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Çilekli Matcha Tea Latte',
+              description: 'Çilek püresi, matcha ve süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Böğürtlenli Matcha Latte',
+              description: 'Böğürtlen, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Muzlu Matcha Latte',
+              description: 'Muz, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+            {
+              name: 'Buzlu Hindistan Cevizli Matcha Tea Latte',
+              description: 'Hindistan cevizi, matcha ve tercih ettiğiniz süt.',
+              price: '₺350',
+            },
+          ],
+          milkAlternatives: true,
+        },
+        {
+          category: 'Özel Alkolsüz Kokteyller',
+          products: [
+            {
+              name: 'MMO’s 19 Elma',
+              description: 'Elma püresi, ananas suyu ve limon otu şurubu.',
+              price: '₺350',
+            },
+            {
+              name: 'MMO’s 19 Mango',
+              description: 'Mango püresi, narenciye karışımı ve limon suyu.',
+              price: '₺350',
+            },
+            { name: 'Kemgöz Alkolsüz Kokteyl', description: '', price: '₺350' },
+            {
+              name: 'Çilekli Cool Lime',
+              description: 'Çilek, misket limonu ve Cool Lime şurubu.',
+              price: '₺290',
+            },
+            {
+              name: 'Cool Lime',
+              description: 'Cool Lime şurubu ve taze misket limonu.',
+              price: '₺290',
+            },
+            {
+              name: 'Hibiskus',
+              description: 'Hibiskus çayı ve misket limonu şurubu.',
+              price: '₺290',
+            },
+            {
+              name: 'MMO’s Kuzu',
+              description: 'Taze kuzukulağı, yeşil elma suyu ve misket limonu.',
+              price: '₺350',
+            },
+            {
+              name: 'MMO’s Mangolu Soğuk Çay',
+              description: 'Taze demlenmiş çay, nane, şeker ve mango püresi.',
+              price: '₺280',
+            },
+            {
+              name: 'MMO’s Şeftalili Soğuk Çay',
+              description: 'Taze demlenmiş çay, nane, şeftali püresi ve şeker.',
+              price: '₺280',
+            },
+          ],
+        },
+        {
+          category: 'Taze Meyve Suları',
+          products: [
+            { name: 'Portakal Suyu', description: 'Taze sıkılmıştır.', price: '₺250' },
+            { name: 'Greyfurt ve Portakal Suyu', description: 'Taze sıkılmıştır.', price: '₺260' },
+            {
+              name: 'Ev Yapımı Çilekli Limonata',
+              description: 'Taze limon suyu ve çilek püresi.',
+              price: '₺270',
+            },
+            {
+              name: 'Ev Yapımı Limonata',
+              description: 'Gerçek limon suyuyla taze hazırlanır.',
+              price: '₺250',
+            },
+            {
+              name: 'Ev Yapımı Naneli Limonata',
+              description: 'Taze limon suyu ve nane.',
+              price: '₺270',
+            },
+          ],
+        },
+        {
+          category: 'Türk Kahveleri',
+          products: [
+            {
+              name: 'Duble Türk Kahvesi',
+              description: 'Geleneksel Türk kahvesinin duble porsiyonu.',
+              price: '₺195',
+            },
+            {
+              name: 'Türk Kahvesi',
+              description: 'Sade, az şekerli, orta veya şekerli.',
+              price: '₺150',
+            },
+            {
+              name: 'Portakallı Çikolatalı Türk Kahvesi',
+              description: 'Portakal ve çikolata aromalı Türk kahvesi.',
+              price: '₺165',
+            },
+            {
+              name: 'Sütlü Türk Kahvesi',
+              description: 'Sütle pişirilmiş geleneksel Türk kahvesi.',
+              price: '₺185',
+            },
+            {
+              name: 'Çilekli Türk Kahvesi',
+              description: 'Çilek aromalı Türk kahvesi.',
+              price: '₺165',
+            },
+            {
+              name: 'Duble Çilekli Türk Kahvesi',
+              description: 'Çilek aromalı duble Türk kahvesi.',
+              price: '₺190',
+            },
+            {
+              name: 'Duble Portakallı Türk Kahvesi',
+              description: 'Portakal aromalı duble Türk kahvesi.',
+              price: '₺190',
+            },
+          ],
+        },
+        {
+          category: 'Sıcak Çaylar',
+          products: [
+            {
+              name: 'Fincan Çay',
+              description: 'Fincanda servis edilen taze demlenmiş siyah çay.',
+              price: '₺160',
+            },
+            {
+              name: 'Türk Çayı',
+              description: 'Geleneksel çay bardağında servis edilen siyah çay.',
+              price: '₺90',
+            },
+            {
+              name: 'Ihlamur',
+              description: 'Ihlamur çiçeklerinden hazırlanan hafif bitki çayı.',
+              price: '₺250',
+            },
+            {
+              name: 'Kış Çayı',
+              description: 'Meyve, bitki ve baharatlardan oluşan iç ısıtan karışım.',
+              price: '₺250',
+            },
+            {
+              name: 'Adaçayı',
+              description: 'Adaçayı yapraklarından hazırlanan aromatik bitki çayı.',
+              price: '₺250',
+            },
+            { name: 'Yeşil Çay', description: 'Hafif ve ferahlatıcı yeşil çay.', price: '₺250' },
+            {
+              name: 'Hibiskus Çayı',
+              description: 'Hibiskus çiçeklerinden hazırlanan mayhoş ve ferahlatıcı çay.',
+              price: '₺250',
+            },
+          ],
+        },
+        {
+          category: 'Sıcak İçecekler',
+          products: [
+            {
+              name: 'Sıcak Çikolata',
+              description: 'Buharla ısıtılmış sütle hazırlanan yoğun çikolatalı içecek.',
+              price: '₺250',
+            },
+            {
+              name: 'Salep',
+              description: 'Üzerine tarçın serpilerek sunulan geleneksel, kıvamlı içecek.',
+              price: '₺250',
+            },
+            { name: 'Sıcak Süt', description: 'Hafifçe buharla ısıtılmış süt.', price: '₺180' },
+            {
+              name: 'Beyaz Sıcak Çikolata',
+              description: 'Buharla ısıtılmış sütle hazırlanan beyaz çikolatalı içecek.',
+              price: '₺250',
+            },
+          ],
+        },
+        {
+          category: 'Diğer İçecekler',
+          products: [
+            { name: 'Su', description: 'Gazsız içme suyu.', price: '₺95' },
+            {
+              name: 'Uludağ Premium Maden Suyu',
+              description: 'Doğal mineralli gazlı maden suyu.',
+              price: '₺150',
+            },
+            { name: 'Ahududulu Soda', description: 'Ahududu aromalı gazlı içecek.', price: '₺160' },
+            { name: 'Narlı Soda', description: 'Nar aromalı gazlı içecek.', price: '₺160' },
+            { name: 'Elmalı Soda', description: 'Elma aromalı gazlı içecek.', price: '₺160' },
+            { name: 'Limonlu Soda', description: 'Limon aromalı gazlı içecek.', price: '₺160' },
+            {
+              name: 'Churchill',
+              description: 'Maden suyu, taze limon suyu ve tuz.',
+              price: '₺190',
+            },
+            {
+              name: 'Mango Ananaslı Soda',
+              description: 'Mango ve ananas aromalı gazlı içecek.',
+              price: '₺160',
+            },
+          ],
+        },
+        {
+          category: 'Soğuk Sandviçler',
+          products: [
+            {
+              name: 'MMO’s Üç Peynirli ve Salamlı Sandviç',
+              description: 'Taze ekmek arasında üç çeşit peynir ve salam.',
+              price: '₺350',
+            },
+            {
+              name: 'MMO’s Füme Hindili Sandviç',
+              description: 'Taze ekmek arasında füme hindi ve peynir.',
+              price: '₺350',
+            },
+          ],
+        },
+        {
+          category: 'Tatlılar',
+          products: [
+            {
+              name: 'Kremalı Puf',
+              description: 'İçi krema dolgulu, taze hazırlanmış şu hamuru tatlısı.',
+              price: '₺375',
+            },
+            {
+              name: 'San Sebastian',
+              description: 'Belçika çikolatasıyla servis edilir.',
+              price: '₺375',
+            },
+            {
+              name: 'Tiramisu',
+              description: 'Mascarpone kremasıyla katmanlanmış, kahveyle ıslatılmış kek.',
+              price: '₺375',
+            },
+            {
+              name: 'Profiterol',
+              description: 'Çikolata sosuyla sunulan krema dolgulu şu hamuru topları.',
+              price: '₺375',
+            },
+            {
+              name: 'Çikolatalı MMO’s Velvet',
+              description:
+                'Pastacı kreması, sütle ıslatılmış kek, Belçika çikolatası ve Antep fıstığı.',
+              price: '₺375',
+            },
+            {
+              name: 'Spoonful',
+              description: 'Yumuşak kek, ipeksi krema ve Belçika çikolatası katmanları.',
+              price: '₺370',
+            },
+            { name: 'Vişneli Brownie', description: 'Yoğun çikolata ve vişne.', price: '₺350' },
+            {
+              name: 'Beyaz Çikolatalı Brownie',
+              description: 'Beyaz çikolatalı yoğun kıvamlı brownie.',
+              price: '₺350',
+            },
+            {
+              name: 'Kinder Bueno Cookie',
+              description: 'Kinder Bueno parçaları içeren yumuşak kurabiye.',
+              price: '₺320',
+            },
+            {
+              name: 'Lotus Cookie',
+              description: 'Lotus bisküvisi ve Lotus kreması içeren yumuşak kurabiye.',
+              price: '₺320',
+            },
+            {
+              name: 'Çikolatalı Brownie Cookie',
+              description: 'İçi brownie kıvamında, yoğun çikolatalı kurabiye.',
+              price: '₺320',
+            },
+            {
+              name: 'Red Velvet Cookie',
+              description: 'Beyaz çikolatalı yumuşak red velvet kurabiye.',
+              price: '₺320',
+            },
+            {
+              name: 'Magnolia',
+              description: 'Bisküvi ve meyveyle katmanlanmış kremalı vanilyalı tatlı.',
+              price: '₺350',
+            },
+            { name: 'Cinnamon Rolls', price: '₺320' },
+          ],
+        },
+        {
+          category: 'Milkshake Çeşitleri',
+          products: [
+            {
+              name: 'Oreo Milkshake',
+              description: 'Oreo parçaları, süt ve dondurma.',
+              price: '₺290',
+            },
+            {
+              name: 'Cicibebe Milkshake',
+              description: 'Cicibebe bisküvisi, süt ve dondurma.',
+              price: '₺290',
+            },
+            { name: 'Çilekli Milkshake', description: 'Çilek, süt ve dondurma.', price: '₺260' },
+            {
+              name: 'Çikolatalı Milkshake',
+              description: 'Çikolata, süt ve dondurma.',
+              price: '₺260',
+            },
+            {
+              name: 'Lotus Milkshake',
+              description: 'Lotus bisküvisi, Lotus kreması, süt ve dondurma.',
+              price: '₺295',
+            },
+          ],
+        },
+        {
+          category: "MMO'S (BUZLU İÇECEKLER)",
+          products: [
+            {
+              name: 'Karışık Orman Meyveli Frozen',
+              description:
+                'Karışık orman meyveleri ve buzla hazırlanan ferahlatıcı, meyveli içecek.',
+              price: '₺295',
+            },
+            {
+              name: 'Çilekli Frozen',
+              description: 'Çilek ve buzla hazırlanan ferahlatıcı soğuk içecek.',
+              price: '₺295',
+            },
+            {
+              name: 'Mangolu Frozen',
+              description: 'Mango ile hazırlanan doğal tatlılığa sahip tropikal buzlu içecek.',
+              price: '₺295',
+            },
+            {
+              name: 'Şeftalili Frozen',
+              description: 'Şeftali ve buzla hazırlanan hafif ve meyveli soğuk içecek.',
+              price: '₺295',
+            },
+          ],
+        },
+      ];
+
+      const content = document.querySelector('#menu-content');
+      const title = document.querySelector('#active-category');
+      const backToTop = document.querySelector('#back-to-top');
+      const pageEnd = document.querySelector('#page-end-sentinel');
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+      menu.forEach((group, index) => {
+        const section = document.createElement('section');
+        section.className = 'category-section';
+        section.dataset.category = group.category;
+        section.id = `kategori-${index + 1}`;
+        const milkAlternatives = group.milkAlternatives
+          ? `
+                <aside class="milk-alternatives" aria-label="Süt alternatifleri">
+                    <h4 class="milk-alternatives-title">Süt Alternatifleri</h4>
+                    <div class="milk-alternatives-list">
+                        <span>Badem sütü +₺50</span>
+                        <span>Yulaf sütü +₺50</span>
+                        <span>Hindistan cevizi sütü +₺50</span>
+                        <span>Laktozsuz süt +₺0</span>
+                    </div>
+                </aside>
+            `
+          : '';
+
+        section.innerHTML =
+          `
+                <h3 class="section-category-title">${group.category}</h3>
+            ` +
+          group.products
+            .map(
+              (product) => `
+                <article class="product">
+                    <div>
+                        <h4 class="product-name">${product.name}</h4>
+                        ${product.description ? `<p class="product-description">${product.description}</p>` : ''}
+                    </div>
+                    <p class="product-price">${product.price}</p>
+                </article>
+            `,
+            )
+            .join('') +
+          milkAlternatives;
+        content.appendChild(section);
+      });
+
+      const contactSection = document.createElement('section');
+      contactSection.className = 'category-section contact-section';
+      contactSection.dataset.category = '';
+      contactSection.id = 'iletisim';
+      contactSection.setAttribute('aria-label', 'Contact information');
+      contactSection.innerHTML = `
+            <a class="contact-row" href="https://www.instagram.com/mmoscoffee/" target="_blank" rel="noopener noreferrer" aria-label="MMO'S Coffee Instagram sayfası">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#fefe02" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4.1"></circle>
+                </svg>
+                <span class="contact-text">@mmoscoffee</span>
+            </a>
+            <a class="contact-row" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x14ca1300404f6ff5:0x2bdc92bae66e4e2a?sa=X&amp;ved=1t:8290&amp;ictx=111" target="_blank" rel="noopener noreferrer" aria-label="MMO'S Coffee konumunu Google Haritalar'da aç">
+                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#ff00a8" stroke-width="1.8" aria-hidden="true">
+                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="2.6"></circle>
+                </svg>
+                <span class="contact-text">Ahmet Yesevi, Gürvardar Sk. No: 4B/53, 16140 Nilüfer/Bursa</span>
+            </a>
+        `;
+      content.appendChild(contactSection);
+
+      const sections = [...document.querySelectorAll('.category-section')];
+      const fitCategoryTitle = () => {
+        title.style.fontSize = '';
+        const naturalSize = parseFloat(getComputedStyle(title).fontSize);
+        const availableWidth = title.clientWidth;
+        const requiredWidth = title.scrollWidth;
+
+        if (requiredWidth > availableWidth) {
+          const fittedSize = Math.max(26, naturalSize * (availableWidth / requiredWidth) * 0.97);
+          title.style.fontSize = `${fittedSize}px`;
+        }
+      };
+
+      const updateCategory = () => {
+        const stickyHeader = document.querySelector('.menu-header');
+        const marker = Math.max(0, stickyHeader.getBoundingClientRect().bottom);
+        let current = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= marker) current = section;
+        }
+        const isDark = sections.indexOf(current) % 2 === 0;
+        stickyHeader.classList.toggle('is-dark', isDark);
+        const chromeColor = isDark ? '#fefe02' : '#ff00a8';
+        document.documentElement.style.setProperty('--safe-area-color', chromeColor);
+        if (themeColorMeta) themeColorMeta.setAttribute('content', chromeColor);
+        const isContact = current.classList.contains('contact-section');
+        stickyHeader.classList.toggle('is-contact', isContact);
+        if (isContact) return;
+        const nextTitle = current.dataset.category.toLocaleUpperCase('tr-TR');
+        if (title.textContent !== nextTitle) {
+          title.textContent = nextTitle;
+          fitCategoryTitle();
+        }
+      };
+
+      window.addEventListener('scroll', updateCategory, { passive: true });
+      window.addEventListener('resize', () => {
+        updateCategory();
+        fitCategoryTitle();
+      });
+      updateCategory();
+      fitCategoryTitle();
+      document.fonts?.ready.then(fitCategoryTitle);
+
+      const endObserver = new IntersectionObserver(([entry]) => {
+        backToTop.classList.toggle('is-visible', entry.isIntersecting);
+      });
+
+      endObserver.observe(pageEnd);
+      backToTop.addEventListener('click', () => {
+        const start = window.scrollY;
+        const duration = 1200;
+        const startedAt = performance.now();
+        const easeInOutCubic = (progress) =>
+          progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+
+        const glideToTop = (now) => {
+          const progress = Math.min((now - startedAt) / duration, 1);
+          window.scrollTo(0, start * (1 - easeInOutCubic(progress)));
+          if (progress < 1) requestAnimationFrame(glideToTop);
+        };
+
+        requestAnimationFrame(glideToTop);
+      });
+    </script>
+  </body>
+</html>

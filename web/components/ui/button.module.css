@@ -1,0 +1,337 @@
+.ui-button {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  max-width: 100%;
+  gap: var(--ui-button-gap);
+  height: var(--ui-button-height);
+  min-height: var(--ui-button-height);
+  padding: var(--ui-button-padding-y) var(--ui-button-padding-x);
+  border-radius: var(--ui-button-radius);
+  border: 0;
+  background: var(--ui-action-primary);
+  color: var(--ui-action-foreground);
+  font-family: inherit;
+  font-size: var(--ui-button-font-size);
+  line-height: var(--ui-button-line-height);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
+}
+.ui-button[role='menuitem'] {
+  justify-content: flex-start;
+  text-align: left;
+}
+.ui-button--full {
+  width: 100%;
+}
+.ui-button[data-ui-content-align='between'] .ui-button-label {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+}
+.ui-button-label,
+.ui-button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  min-width: 0;
+}
+.ui-button .ui-button-label,
+.ui-button :global(.ui-text) {
+  color: inherit;
+  font: inherit;
+}
+.ui-button :global(svg),
+.ui-button :global(img) {
+  flex-shrink: 0;
+  width: var(--ui-button-icon-size);
+  height: var(--ui-button-icon-size);
+}
+.ui-button--icon-only {
+  width: var(--ui-button-height);
+  min-width: var(--ui-button-height);
+  padding: 0;
+}
+.ui-button[aria-busy='true'] .ui-button-label {
+  opacity: 0;
+}
+.ui-button[aria-busy='true'] .ui-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.ui-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ui-button:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 3px;
+}
+.ui-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-spin 0.8s linear infinite;
+}
+@keyframes ui-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.ui-button--light {
+  background: var(--ui-action-light);
+  color: var(--ui-action-light-foreground);
+}
+.ui-button--white {
+  background: var(--ui-action-white);
+  color: var(--ui-action-light-foreground);
+  border: 1px solid var(--ui-border-default);
+}
+.ui-button--ghost {
+  background: transparent;
+  color: inherit;
+}
+.ui-button--ghost:focus-visible {
+  outline-color: currentColor;
+}
+.ui-button--danger {
+  background: transparent;
+  color: inherit;
+}
+.ui-button--danger:hover:not(:disabled) {
+  background: var(--ui-button-red-hover);
+  color: var(--color-white);
+}
+.ui-button--red {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+.ui-button--orange {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+.ui-button--yellow {
+  background: var(--color-yellow);
+  color: var(--color-white);
+}
+.ui-button--green {
+  background: var(--color-green);
+  color: var(--color-white);
+}
+.ui-button--mint {
+  background: var(--color-mint);
+  color: var(--color-white);
+}
+.ui-button--teal {
+  background: var(--color-teal);
+  color: var(--color-white);
+}
+.ui-button--cyan {
+  background: var(--color-cyan);
+  color: var(--color-white);
+}
+.ui-button--blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+.ui-button--indigo {
+  background: var(--color-indigo);
+  color: var(--color-white);
+}
+.ui-button--purple {
+  background: var(--color-purple);
+  color: var(--color-white);
+}
+.ui-button--pink {
+  background: var(--color-pink);
+  color: var(--color-white);
+}
+.ui-button--brown {
+  background: var(--color-brown);
+  color: var(--color-white);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ui-button:hover:not(:disabled) {
+    background: var(--ui-action-primary-hover);
+  }
+  .ui-button--light:hover:not(:disabled) {
+    background: var(--ui-action-light-hover);
+  }
+  .ui-button--white:hover:not(:disabled) {
+    background: var(--ui-action-light);
+  }
+  .ui-button--ghost:hover:not(:disabled) {
+    color: var(--ui-action-light-foreground);
+    background: var(--ui-action-light);
+  }
+  .ui-button--danger:hover:not(:disabled) {
+    background: var(--ui-button-red-hover);
+  }
+  .ui-button--red:hover:not(:disabled) {
+    background: var(--ui-button-red-hover);
+  }
+  .ui-button--orange:hover:not(:disabled) {
+    background: var(--ui-button-orange-hover);
+  }
+  .ui-button--yellow:hover:not(:disabled) {
+    background: var(--ui-button-yellow-hover);
+  }
+  .ui-button--green:hover:not(:disabled) {
+    background: var(--ui-button-green-hover);
+  }
+  .ui-button--mint:hover:not(:disabled) {
+    background: var(--ui-button-mint-hover);
+  }
+  .ui-button--teal:hover:not(:disabled) {
+    background: var(--ui-button-teal-hover);
+  }
+  .ui-button--cyan:hover:not(:disabled) {
+    background: var(--ui-button-cyan-hover);
+  }
+  .ui-button--blue:hover:not(:disabled) {
+    background: var(--ui-button-blue-hover);
+  }
+  .ui-button--indigo:hover:not(:disabled) {
+    background: var(--ui-button-indigo-hover);
+  }
+  .ui-button--purple:hover:not(:disabled) {
+    background: var(--ui-button-purple-hover);
+  }
+  .ui-button--pink:hover:not(:disabled) {
+    background: var(--ui-button-pink-hover);
+  }
+  .ui-button--brown:hover:not(:disabled) {
+    background: var(--ui-button-brown-hover);
+  }
+}
+.ui-button:active:not(:disabled) {
+  background: var(--ui-button-primary-pressed);
+  transition-duration: 80ms;
+}
+.ui-button--light:active:not(:disabled) {
+  background: var(--ui-button-light-pressed);
+}
+.ui-button--white:active:not(:disabled) {
+  background: var(--ui-button-light-pressed);
+}
+.ui-button--ghost:active:not(:disabled) {
+  background: var(--ui-button-light-pressed);
+}
+.ui-button--danger:active:not(:disabled) {
+  background: var(--ui-button-red-pressed);
+}
+.ui-button--red:active:not(:disabled) {
+  background: var(--ui-button-red-pressed);
+}
+.ui-button--orange:active:not(:disabled) {
+  background: var(--ui-button-orange-pressed);
+}
+.ui-button--yellow:active:not(:disabled) {
+  background: var(--ui-button-yellow-pressed);
+}
+.ui-button--green:active:not(:disabled) {
+  background: var(--ui-button-green-pressed);
+}
+.ui-button--mint:active:not(:disabled) {
+  background: var(--ui-button-mint-pressed);
+}
+.ui-button--teal:active:not(:disabled) {
+  background: var(--ui-button-teal-pressed);
+}
+.ui-button--cyan:active:not(:disabled) {
+  background: var(--ui-button-cyan-pressed);
+}
+.ui-button--blue:active:not(:disabled) {
+  background: var(--ui-button-blue-pressed);
+}
+.ui-button--indigo:active:not(:disabled) {
+  background: var(--ui-button-indigo-pressed);
+}
+.ui-button--purple:active:not(:disabled) {
+  background: var(--ui-button-purple-pressed);
+}
+.ui-button--pink:active:not(:disabled) {
+  background: var(--ui-button-pink-pressed);
+}
+.ui-button--brown:active:not(:disabled) {
+  background: var(--ui-button-brown-pressed);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button {
+    transition: none;
+  }
+  .ui-spinner {
+    animation: none;
+  }
+}
+
+.ui-button--ghost:active:not(:disabled) {
+  color: var(--ui-action-light-foreground);
+}
+
+.ui-button .ui-spinner {
+  width: var(--ui-button-icon-size);
+  height: var(--ui-button-icon-size);
+}
+.ui-button[aria-pressed='true']:not([data-ui-selection-indicator='none']),
+.ui-button[aria-current='step'] {
+  box-shadow: 0 0 0 2px var(--ui-focus-ring);
+}
+
+.ui-button-link {
+  text-decoration: none;
+}
+
+.ui-button:active:not(:disabled):not([aria-busy='true']) {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button {
+    transition: none;
+  }
+  .ui-button:active:not(:disabled):not([aria-busy='true']) {
+    transform: none;
+  }
+}
+
+.ui-button .mobileIcon {
+  display: none;
+}
+@media (max-width: 600px) {
+  .ui-button--mobile-icon {
+    width: var(--ui-button-height);
+    min-width: var(--ui-button-height);
+    padding: 0;
+  }
+  .ui-button--mobile-icon .mobileIcon {
+    display: inline-block;
+  }
+  .ui-button--mobile-icon .mobileLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Independent icon size keeps the existing button dimensions and touch target. */
+.ui-button[data-ui-icon-size='large'] :global(svg),
+.ui-button[data-ui-icon-size='large'] :global(img),
+.ui-button[data-ui-icon-size='large'] .ui-spinner {
+  width: 20px;
+  height: 20px;
+}

@@ -1,0 +1,827 @@
+.marketing {
+  color: var(--ui-text-primary);
+  background: var(--ui-surface-default);
+}
+.wrap {
+  max-width: 1248px;
+  margin: auto;
+  padding-inline: 48px;
+}
+.kicker {
+  display: block;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--color-blue-hover);
+  margin-bottom: 18px;
+}
+.featureHero,
+.workflowHero {
+  max-width: 1440px;
+  padding: 92px 72px 76px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+.featureHero {
+  padding-top: 36px;
+}
+.featureHero h1,
+.workflowHero h1 {
+  font-size: clamp(40px, 4.7vw, 68px);
+  line-height: 1.14;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  margin: 0 0 26px;
+}
+.featureHero h1 span,
+.workflowHero h1 span {
+  color: var(--color-blue-hover);
+}
+.featureHero > div > p,
+.workflowHero > div > p {
+  max-width: 510px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--ui-text-description);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+.secondaryLink {
+  color: var(--ui-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 5px;
+}
+.secondaryLink:hover {
+  text-decoration: underline;
+}
+.reassurance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+  font-size: 10px;
+  color: var(--ui-text-description);
+}
+.reassurance li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--ui-option-hover);
+  padding: 28px 0;
+  gap: 24px;
+}
+.outcomes > div {
+  display: grid;
+  gap: 6px;
+}
+.outcomes span {
+  font-size: 10px;
+  color: var(--ui-text-description);
+  letter-spacing: 0.08em;
+}
+.outcomes strong {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.productSection {
+  padding-block: 76px;
+}
+.sectionIntro {
+  max-width: 650px;
+  margin-bottom: 36px;
+}
+.sectionIntro h2,
+.editorialSection h2,
+.proSection h2,
+.workflowIntro h2,
+.launchSection h2 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin: 0 0 22px;
+}
+.sectionIntro > p {
+  max-width: 580px;
+  color: var(--ui-text-description);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.editorialSection {
+  padding: 58px 0 64px;
+  border-block: 1px solid var(--ui-option-hover);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.editorialSection p {
+  color: var(--ui-text-description);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.publishFlow {
+  display: flex;
+  align-items: last baseline;
+  gap: 16px;
+  margin: 28px 0 16px;
+}
+.publishFlow span {
+  font-size: 9px;
+  color: var(--color-blue-hover);
+}
+.publishFlow strong {
+  display: block;
+  color: var(--ui-text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+.publishFlow i {
+  color: var(--ui-text-muted);
+  font-style: normal;
+}
+.editorialSection small {
+  display: block;
+  font-size: 11px;
+  color: var(--ui-text-description);
+}
+.bentoSection {
+  padding-block: 76px;
+}
+.proSection {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--color-sidebar);
+  color: var(--color-white);
+}
+.proSection > div > p {
+  color: var(--color-gray-light-medium);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.proSection > div > small {
+  display: block;
+  font-size: 10px;
+  color: var(--color-gray-light-medium);
+  margin-top: 20px;
+}
+.proContact {
+  color: var(--color-white);
+  font-size: 12px;
+  text-decoration: none;
+}
+.proList {
+  display: grid;
+  align-content: center;
+}
+.proList > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
+  padding: 22px 0;
+}
+.proList > div > span {
+  font-size: 9px;
+  color: var(--color-gray-light-medium);
+}
+.proList > div > div {
+  flex: 1;
+}
+.proList h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.proList p {
+  font-size: 12px;
+  color: var(--color-gray-light-medium);
+}
+.faqSection {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 64px;
+  padding-block: 80px;
+}
+.faq {
+  border-bottom: 1px solid var(--ui-border-default);
+  padding-block: 22px;
+}
+.faq:first-child {
+  border-top: 1px solid var(--ui-border-default);
+}
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: start;
+  gap: 18px;
+  justify-content: space-between;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary > span {
+  color: var(--ui-text-description);
+}
+.faq[open] summary > span {
+  transform: rotate(45deg);
+}
+.faq p {
+  color: var(--ui-text-description);
+  font-size: 14px;
+  line-height: 1.9;
+  padding-top: 14px;
+}
+.helpLink {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-text-primary);
+  text-underline-offset: 5px;
+}
+.workflowHero {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+.journeyArt {
+  padding: 32px;
+  background: var(--ui-surface-subtle);
+  border-radius: 32px;
+  transform: rotate(-2deg);
+}
+.journeyHead {
+  padding: 0 0 24px;
+  display: grid;
+  gap: 10px;
+}
+.journeyHead > span {
+  font-size: 8px;
+  color: var(--ui-text-description);
+  letter-spacing: 0.12em;
+}
+.journeyHead strong {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.journeyRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--ui-border-default);
+}
+.journeyRow b {
+  font-size: 10px;
+  color: var(--color-blue-hover);
+}
+.journeyRow > span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+.journeyRow > i {
+  color: var(--ui-text-description);
+  font-style: normal;
+}
+.journeyFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ui-text-description);
+  font-size: 10px;
+  padding-top: 16px;
+}
+.workflowIntro {
+  padding-block: 44px 36px;
+  border-top: 1px solid var(--ui-option-hover);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 64px;
+}
+.workflowIntro .kicker {
+  grid-column: 1 / -1;
+}
+.workflowIntro p {
+  color: var(--ui-text-description);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding-bottom: 12px;
+}
+.stepGrid article {
+  border-top: 2px solid var(--ui-border-default);
+  padding-top: 24px;
+}
+.stepNumber {
+  display: block;
+  font-size: 10px;
+  color: var(--color-blue-hover);
+  margin-bottom: 16px;
+}
+.stepGrid h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.stepGrid p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ui-text-description);
+}
+.stepGrid small {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 9px;
+  color: var(--ui-text-description);
+  padding: 4px 8px;
+  background: var(--ui-surface-subtle);
+  border-radius: 6px;
+}
+.launchSection {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--ui-surface-subtle);
+}
+.launchSection p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ui-text-description);
+  margin-bottom: 24px;
+}
+.checklist {
+  display: grid;
+  align-content: center;
+  gap: 28px;
+}
+.checklist > div {
+  display: flex;
+  align-items: start;
+  gap: 16px;
+}
+.checklist > div > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  background: var(--ui-surface-default);
+  border-radius: 12px;
+}
+.checklist strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+.checklist p {
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+.demo {
+  border: 1px solid var(--ui-border-default);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--ui-shadow-popover);
+  scroll-margin-top: 24px;
+}
+.demoTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--ui-surface-subtle);
+  padding: 18px 24px;
+  font-size: 10px;
+  color: var(--ui-text-description);
+}
+.demoTop > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ui-text-primary);
+}
+.demoDot {
+  display: inline-block;
+  flex-shrink: 0;
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: var(--color-green-hover);
+}
+.demoBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr);
+  min-width: 0;
+  min-height: 660px;
+}
+.demoEditor {
+  padding: 38px 34px;
+  min-width: 0;
+}
+.demoEditor h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.demoEditor > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ui-text-description);
+}
+.editorFields {
+  min-height: 218px;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding-block: 24px;
+}
+.demoField {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.demoField > label {
+  font-size: 11px;
+  color: var(--ui-text-description);
+}
+.localNote {
+  font-size: 10px;
+  line-height: 1.8;
+  color: var(--ui-text-description);
+}
+.demoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.demoGuest {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  padding: 28px;
+  background: color-mix(in srgb, var(--color-blue) 5%, var(--ui-surface-subtle));
+  border-inline-start: 1px solid var(--ui-option-hover);
+}
+.guestLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  color: var(--ui-text-description);
+}
+.phone {
+  width: min(100%, 352px);
+  padding: 9px;
+  border-radius: 36px;
+  background: var(--color-sidebar);
+  box-shadow: var(--ui-shadow-popover);
+  overflow: hidden;
+}
+.phoneNotch {
+  width: 64px;
+  height: 5px;
+  margin: 3px auto 10px;
+  border-radius: 10px;
+  background: var(--color-gray-medium);
+}
+.phoneViewport {
+  min-height: 510px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--customer-editorial-paper);
+}
+.previewCaption {
+  max-width: 250px;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.6;
+  color: var(--ui-text-description);
+}
+.identityStrip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--ui-surface-subtle);
+  border-radius: 14px;
+}
+.restaurantInitial {
+  width: 44px;
+  height: 44px;
+  background: var(--color-sidebar);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.identityStrip strong {
+  display: block;
+  font-size: 14px;
+}
+.identityStrip small {
+  display: block;
+  font-size: 10px;
+  color: var(--ui-text-description);
+}
+.designChoice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--ui-text-description);
+  font-size: 12px;
+}
+.printMini {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--ui-surface-subtle);
+  border-radius: 14px;
+}
+.printMini img {
+  width: 90px;
+  height: 90px;
+}
+.printMini strong,
+.printMini small,
+.printMini span {
+  display: block;
+}
+.printMini strong {
+  font-size: 14px;
+}
+.printMini small {
+  font-size: 10px;
+  color: var(--ui-text-description);
+  margin-top: 8px;
+}
+.printMini span {
+  font-size: 8px;
+  color: var(--ui-text-description);
+  margin-top: 8px;
+}
+@media (max-width: 1100px) {
+  .featureHero,
+  .workflowHero {
+    padding: 64px 48px;
+    gap: 32px;
+  }
+  .featureHero {
+    padding-top: 32px;
+  }
+  .demoBody {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .demoEditor {
+    padding: 30px 24px;
+  }
+  .demoGuest {
+    padding: 24px 18px;
+  }
+  .proSection,
+  .launchSection {
+    gap: 32px;
+    padding: 36px;
+  }
+}
+@media (max-width: 800px) {
+  .featureHero,
+  .workflowHero {
+    grid-template-columns: 1fr;
+    padding: 56px 40px;
+  }
+  .featureHero {
+    padding-top: 32px;
+  }
+  .featureHero h1,
+  .workflowHero h1 {
+    font-size: 52px;
+  }
+  .wrap {
+    padding-inline: 40px;
+  }
+  .outcomes {
+    gap: 16px;
+  }
+  .outcomes strong {
+    font-size: 14px;
+  }
+  .editorialSection,
+  .proSection,
+  .faqSection,
+  .launchSection {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .stepGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .demoBody {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .demoBody > aside {
+    grid-row: span 2;
+  }
+  .demoGuest {
+    grid-column: 2;
+  }
+  .demoEditor {
+    padding: 26px 22px;
+  }
+  .demoEditor h3 {
+    font-size: 22px;
+  }
+  .demoGuest {
+    padding: 22px 16px;
+  }
+  .workflowIntro {
+    gap: 0 28px;
+  }
+  .journeyArt {
+    max-width: 560px;
+    width: 100%;
+    margin: auto;
+  }
+}
+@media (max-width: 600px) {
+  .wrap {
+    padding-inline: 20px;
+  }
+  .featureHero,
+  .workflowHero {
+    padding: 44px 20px 36px;
+    gap: 28px;
+  }
+  .featureHero {
+    padding-top: 24px;
+  }
+  .featureHero h1,
+  .workflowHero h1 {
+    font-size: clamp(35px, 8.7vw, 50px);
+    letter-spacing: -0.05em;
+  }
+  .featureHero > div > p,
+  .workflowHero > div > p {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .reassurance {
+    font-size: 9px;
+    gap: 8px 14px;
+  }
+  .outcomes {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 22px;
+  }
+  .outcomes > div {
+    grid-template-columns: 95px 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .outcomes span {
+    font-size: 9px;
+  }
+  .outcomes strong {
+    font-size: 14px;
+  }
+  .productSection,
+  .bentoSection {
+    padding-block: 44px;
+  }
+  .sectionIntro {
+    margin-bottom: 26px;
+  }
+  .sectionIntro > p {
+    font-size: 14px;
+  }
+  .editorialSection {
+    padding-block: 38px;
+  }
+  .publishFlow {
+    gap: 12px;
+  }
+  .publishFlow strong {
+    font-size: 12px;
+  }
+  .proSection,
+  .launchSection {
+    padding: 28px;
+    border-radius: 24px;
+  }
+  .proSection h2,
+  .launchSection h2 {
+    font-size: 28px;
+  }
+  .proList > div {
+    padding-block: 18px;
+  }
+  .faqSection {
+    padding-block: 44px;
+  }
+  .faq summary {
+    font-size: 14px;
+  }
+  .workflowIntro {
+    grid-template-columns: 1fr;
+    padding-block: 32px 24px;
+  }
+  .workflowIntro p {
+    font-size: 14px;
+  }
+  .stepGrid {
+    gap: 28px 20px;
+  }
+  .stepGrid h3 {
+    font-size: 16px;
+  }
+  .stepGrid p {
+    font-size: 12px;
+  }
+  .journeyArt {
+    padding: 24px;
+    border-radius: 24px;
+    transform: none;
+  }
+  .journeyRow {
+    gap: 14px;
+  }
+  .journeyRow > span {
+    font-size: 13px;
+  }
+  .demo {
+    border-radius: 20px;
+  }
+  .demoTop {
+    padding: 16px 18px;
+    font-size: 9px;
+  }
+  .demoBody {
+    grid-template-columns: 1fr;
+  }
+  .demoBody > aside {
+    grid-row: auto;
+  }
+  .demoEditor {
+    padding: 26px 22px;
+  }
+  .demoGuest {
+    grid-column: auto;
+    border-inline-start: 0;
+    border-top: 1px solid var(--ui-option-hover);
+    padding: 26px;
+  }
+  .editorFields {
+    min-height: 0;
+  }
+  .demoActions {
+    gap: 10px;
+  }
+  .printMini {
+    gap: 10px;
+    padding: 10px;
+  }
+  .printMini img {
+    width: 75px;
+    height: 75px;
+  }
+}

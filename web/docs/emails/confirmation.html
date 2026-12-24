@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang='{{ if eq .Data.dine_locale "tr" }}tr{{ else }}en{{ end }}'>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>
+      {{ if eq .Data.dine_locale "tr" }}E-posta adresinizi doğrulayın{{ else }}Confirm your email
+      address{{ end }}
+    </title>
+    <style>
+      @media only screen and (max-width: 380px) {
+        .email-dialog-content {
+          padding: 32px 24px !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: Arial, Helvetica, sans-serif;
+    "
+  >
+    <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all">
+      {{ if eq .Data.dine_locale "tr" }}Kaydınızı tamamlamak için aşağıdaki bağlantıya tıklayın.{{
+      else }}Click the link below to complete your registration.{{ end }}
+    </div>
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      bgcolor="#ffffff"
+    >
+      <tr>
+        <td align="center" style="padding: 32px 16px">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="max-width: 460px; background-color: #ffffff; border-radius: 16px"
+          >
+            <tr>
+              <td class="email-dialog-content" style="padding: 48px">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="left" style="padding-bottom: 12px">
+                      <h1
+                        style="
+                          margin: 0;
+                          font-size: 24px;
+                          line-height: 24px;
+                          font-weight: 700;
+                          letter-spacing: normal;
+                          color: #111111;
+                        "
+                      >
+                        {{ if eq .Data.dine_locale "tr" }}E-posta adresinizi doğrulayın{{ else
+                        }}Confirm your email address{{ end }}
+                      </h1>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding-bottom: 24px">
+                      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #666666">
+                        {{ if eq .Data.dine_locale "tr" }}Kaydınızı tamamlamak için aşağıdaki
+                        bağlantıya tıklayın.{{ else }}Click the link below to complete your
+                        registration.{{ end }}
+                      </p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="center" bgcolor="#111111" style="border-radius: 999px">
+                      <a
+                        href='{{ if or (eq .RedirectTo "https://dine.huzstudio.com/auth/confirm") (eq .RedirectTo "https://dine.huzstudio.com/dine/auth/confirm") (eq .RedirectTo "http://localhost:3000/dine/auth/confirm") (eq .RedirectTo "http://127.0.0.1:3000/dine/auth/confirm") (eq .RedirectTo "https://huzstudio.com/dine/auth/confirm") (eq .RedirectTo "https://www.huzstudio.com/dine/auth/confirm") }}{{ .RedirectTo }}{{ else }}https://dine.huzstudio.com/auth/confirm{{ end }}?token_hash={{ .TokenHash }}&amp;type=email'
+                        style="
+                          display: block;
+                          padding: 10px 32px;
+                          border-radius: 999px;
+                          background-color: #111111;
+                          color: #ffffff;
+                          text-decoration: none;
+                          font-size: 16px;
+                          line-height: 20px;
+                          font-weight: 400;
+                          text-align: center;
+                          mso-padding-alt: 10px 32px;
+                        "
+                        >{{ if eq .Data.dine_locale "tr" }}E-posta adresimi doğrula{{ else }}Confirm
+                        my email address{{ end }}</a
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" style="padding-top: 24px">
+                      <p style="margin: 0; font-size: 11px; line-height: 17px; color: #999999">
+                        {{ if eq .Data.dine_locale "tr" }}Hesabı siz oluşturmadıysanız bu e-postayı
+                        dikkate almayabilirsiniz.{{ else }}If you did not create this account, you
+                        can ignore this email.{{ end }}
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

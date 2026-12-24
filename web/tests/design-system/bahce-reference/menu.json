@@ -1,0 +1,684 @@
+[
+  {
+    "category": "Sıcak Kahveler",
+    "products": [
+      {
+        "name": "Tek Espresso",
+        "description": "Tek shot yoğun aromalı espresso.",
+        "price": "₺190"
+      },
+      {
+        "name": "Duble Espresso",
+        "description": "İki shot yoğun aromalı espresso.",
+        "price": "₺200"
+      },
+      {
+        "name": "Filtre Kahve",
+        "description": "Taze demlenmiş filtre kahve.",
+        "price": "₺240"
+      },
+      {
+        "name": "V60",
+        "description": "Yöresel kahve çekirdekleriyle V60 kullanılarak elle demlenir.",
+        "price": "₺290"
+      },
+      {
+        "name": "Chemex",
+        "description": "Yöresel kahve çekirdekleriyle Chemex kullanılarak elle demlenir.",
+        "price": "₺290"
+      },
+      {
+        "name": "Tiramisu Latte",
+        "description": "Tiramisu kreması, espresso ve süt.",
+        "price": "₺295"
+      },
+      {
+        "name": "Toffee Nut Latte",
+        "description": "Karamelize fındık aroması, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Irish Latte",
+        "description": "İrlanda kreması aroması, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Ballı Tarçınlı Latte",
+        "description": "Bal, tarçın, espresso ve süt.",
+        "price": "₺290"
+      },
+      {
+        "name": "Vanilyalı Latte",
+        "description": "Vanilya, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Karamelli Latte",
+        "description": "Karamel, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Americano",
+        "description": "Duble espresso ve sıcak su.",
+        "price": "₺250"
+      },
+      {
+        "name": "Portakallı Latte",
+        "description": "Portakal, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Belçika Çikolatalı Latte",
+        "description": "Belçika çikolatası, espresso ve süt.",
+        "price": "₺290"
+      },
+      {
+        "name": "Pembe Latte",
+        "description": "Çilek, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Hindistan Cevizli Latte",
+        "description": "Hindistan cevizi, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Latte",
+        "description": "Espresso ve buharla ısıtılmış süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Chai Tea Latte",
+        "description": "Baharatlı chai çayı ve buharla ısıtılmış süt.",
+        "price": "₺275"
+      },
+      {
+        "name": "Tarçınlı Latte",
+        "description": "Tarçın, espresso ve süt.",
+        "price": "₺275"
+      },
+      {
+        "name": "Tarçınlı Cappuccino",
+        "description": "Espresso, buharla ısıtılmış süt, süt köpüğü ve tarçın.",
+        "price": "₺275"
+      },
+      {
+        "name": "Lotus Latte",
+        "description": "Lotus bisküvi kreması, espresso, süt ve Lotus bisküvi parçaları.",
+        "price": "₺290"
+      },
+      {
+        "name": "Cicibebe Latte",
+        "description": "Cicibebe bisküvisi, espresso ve süt.",
+        "price": "₺290"
+      },
+      {
+        "name": "Flat White",
+        "description": "Duble espresso ve buharla ısıtılmış süt.",
+        "price": "₺280"
+      },
+      {
+        "name": "Beyaz Mocha",
+        "description": "Beyaz çikolata, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Mocha",
+        "description": "Çikolata, espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Cortado",
+        "description": "Eşit oranlarda duble espresso ve buharla ısıtılmış süt.",
+        "price": "₺250"
+      },
+      {
+        "name": "Cappuccino",
+        "description": "Espresso, buharla ısıtılmış süt ve kadifemsi süt köpüğü.",
+        "price": "₺270"
+      }
+    ],
+    "milkAlternatives": true
+  },
+  {
+    "category": "Soğuk Kahveler",
+    "products": [
+      {
+        "name": "Buzlu Latte",
+        "description": "Espresso ve süt.",
+        "price": "₺260"
+      },
+      {
+        "name": "Buzlu Flat White",
+        "description": "Duble espresso ve süt.",
+        "price": "₺280"
+      },
+      {
+        "name": "Buzlu Americano",
+        "description": "Duble espresso ve su.",
+        "price": "₺250"
+      },
+      {
+        "name": "Japon Usulü Soğuk Demleme (V60, Chemex)",
+        "description": "Yöresel kahve çekirdekleriyle V60 veya Chemex kullanılarak demlenir.",
+        "price": "₺300"
+      },
+      {
+        "name": "Buzlu Çikolatalı Mocha",
+        "description": "Çikolata, süt ve tek shot espresso.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Beyaz Mocha",
+        "description": "Beyaz çikolata, süt ve tek shot espresso.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Hindistan Cevizli Latte",
+        "description": "Hindistan cevizi, süt ve tek shot espresso.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Chai Tea Latte",
+        "description": "Baharatlı chai çayı, süt ve buz.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Fındıklı Latte",
+        "description": "Fındık aroması, espresso, süt ve buz.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Irish Cream Latte",
+        "description": "İrlanda kreması aroması, espresso, süt ve buz.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Karamelli Latte",
+        "description": "Karamel, süt ve tek shot espresso.",
+        "price": "₺270"
+      },
+      {
+        "name": "Affogato",
+        "description": "Dondurma ve duble espresso.",
+        "price": "₺300"
+      },
+      {
+        "name": "Buzlu Vanilyalı Latte",
+        "description": "Tek shot espresso, vanilya ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Çilekli Latte",
+        "description": "Çilek, espresso, süt ve buz.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Cortado",
+        "description": "Eşit oranlarda duble espresso ve süt.",
+        "price": "₺250"
+      },
+      {
+        "name": "Buzlu Lotus Latte",
+        "description": "Lotus bisküvi parçaları, Lotus bisküvi kreması, espresso, süt ve krem şanti.",
+        "price": "₺290"
+      },
+      {
+        "name": "Buzlu Yaban Mersinli Latte",
+        "description": "Yaban mersini, tek shot espresso ve süt.",
+        "price": "₺270"
+      },
+      {
+        "name": "Buzlu Tiramisulu Affogato",
+        "description": "Mascarpone ve kakaoyla sunulan vanilyalı dondurmanın üzerine dökülen espresso.",
+        "price": "₺350"
+      }
+    ],
+    "milkAlternatives": true
+  },
+  {
+    "category": "Matcha",
+    "products": [
+      {
+        "name": "Buzlu Çilekli Matcha Latte",
+        "description": "Çilek püresi, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Matcha Latte",
+        "description": "Matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Ahududulu Matcha Latte",
+        "description": "Ahududu püresi, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Matcha Tea Latte",
+        "description": "Matcha ve süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Ananaslı Matcha Latte",
+        "description": "Ananas püresi, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Vanilyalı Matcha Latte",
+        "description": "Vanilya, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Vanilyalı Matcha Tea Latte",
+        "description": "Vanilya, matcha ve süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Yeşil Elmalı Matcha Latte",
+        "description": "Yeşil elma, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Şeftalili Matcha Latte",
+        "description": "Şeftali püresi, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Çilekli Matcha Tea Latte",
+        "description": "Çilek püresi, matcha ve süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Böğürtlenli Matcha Latte",
+        "description": "Böğürtlen, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Muzlu Matcha Latte",
+        "description": "Muz, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      },
+      {
+        "name": "Buzlu Hindistan Cevizli Matcha Tea Latte",
+        "description": "Hindistan cevizi, matcha ve tercih ettiğiniz süt.",
+        "price": "₺350"
+      }
+    ],
+    "milkAlternatives": true
+  },
+  {
+    "category": "Özel Alkolsüz Kokteyller",
+    "products": [
+      {
+        "name": "MMO’s 19 Elma",
+        "description": "Elma püresi, ananas suyu ve limon otu şurubu.",
+        "price": "₺350"
+      },
+      {
+        "name": "MMO’s 19 Mango",
+        "description": "Mango püresi, narenciye karışımı ve limon suyu.",
+        "price": "₺350"
+      },
+      {
+        "name": "Kemgöz Alkolsüz Kokteyl",
+        "description": "",
+        "price": "₺350"
+      },
+      {
+        "name": "Çilekli Cool Lime",
+        "description": "Çilek, misket limonu ve Cool Lime şurubu.",
+        "price": "₺290"
+      },
+      {
+        "name": "Cool Lime",
+        "description": "Cool Lime şurubu ve taze misket limonu.",
+        "price": "₺290"
+      },
+      {
+        "name": "Hibiskus",
+        "description": "Hibiskus çayı ve misket limonu şurubu.",
+        "price": "₺290"
+      },
+      {
+        "name": "MMO’s Kuzu",
+        "description": "Taze kuzukulağı, yeşil elma suyu ve misket limonu.",
+        "price": "₺350"
+      },
+      {
+        "name": "MMO’s Mangolu Soğuk Çay",
+        "description": "Taze demlenmiş çay, nane, şeker ve mango püresi.",
+        "price": "₺280"
+      },
+      {
+        "name": "MMO’s Şeftalili Soğuk Çay",
+        "description": "Taze demlenmiş çay, nane, şeftali püresi ve şeker.",
+        "price": "₺280"
+      }
+    ]
+  },
+  {
+    "category": "Taze Meyve Suları",
+    "products": [
+      {
+        "name": "Portakal Suyu",
+        "description": "Taze sıkılmıştır.",
+        "price": "₺250"
+      },
+      {
+        "name": "Greyfurt ve Portakal Suyu",
+        "description": "Taze sıkılmıştır.",
+        "price": "₺260"
+      },
+      {
+        "name": "Ev Yapımı Çilekli Limonata",
+        "description": "Taze limon suyu ve çilek püresi.",
+        "price": "₺270"
+      },
+      {
+        "name": "Ev Yapımı Limonata",
+        "description": "Gerçek limon suyuyla taze hazırlanır.",
+        "price": "₺250"
+      },
+      {
+        "name": "Ev Yapımı Naneli Limonata",
+        "description": "Taze limon suyu ve nane.",
+        "price": "₺270"
+      }
+    ]
+  },
+  {
+    "category": "Türk Kahveleri",
+    "products": [
+      {
+        "name": "Duble Türk Kahvesi",
+        "description": "Geleneksel Türk kahvesinin duble porsiyonu.",
+        "price": "₺195"
+      },
+      {
+        "name": "Türk Kahvesi",
+        "description": "Sade, az şekerli, orta veya şekerli.",
+        "price": "₺150"
+      },
+      {
+        "name": "Portakallı Çikolatalı Türk Kahvesi",
+        "description": "Portakal ve çikolata aromalı Türk kahvesi.",
+        "price": "₺165"
+      },
+      {
+        "name": "Sütlü Türk Kahvesi",
+        "description": "Sütle pişirilmiş geleneksel Türk kahvesi.",
+        "price": "₺185"
+      },
+      {
+        "name": "Çilekli Türk Kahvesi",
+        "description": "Çilek aromalı Türk kahvesi.",
+        "price": "₺165"
+      },
+      {
+        "name": "Duble Çilekli Türk Kahvesi",
+        "description": "Çilek aromalı duble Türk kahvesi.",
+        "price": "₺190"
+      },
+      {
+        "name": "Duble Portakallı Türk Kahvesi",
+        "description": "Portakal aromalı duble Türk kahvesi.",
+        "price": "₺190"
+      }
+    ]
+  },
+  {
+    "category": "Sıcak Çaylar",
+    "products": [
+      {
+        "name": "Fincan Çay",
+        "description": "Fincanda servis edilen taze demlenmiş siyah çay.",
+        "price": "₺160"
+      },
+      {
+        "name": "Türk Çayı",
+        "description": "Geleneksel çay bardağında servis edilen siyah çay.",
+        "price": "₺90"
+      },
+      {
+        "name": "Ihlamur",
+        "description": "Ihlamur çiçeklerinden hazırlanan hafif bitki çayı.",
+        "price": "₺250"
+      },
+      {
+        "name": "Kış Çayı",
+        "description": "Meyve, bitki ve baharatlardan oluşan iç ısıtan karışım.",
+        "price": "₺250"
+      },
+      {
+        "name": "Adaçayı",
+        "description": "Adaçayı yapraklarından hazırlanan aromatik bitki çayı.",
+        "price": "₺250"
+      },
+      {
+        "name": "Yeşil Çay",
+        "description": "Hafif ve ferahlatıcı yeşil çay.",
+        "price": "₺250"
+      },
+      {
+        "name": "Hibiskus Çayı",
+        "description": "Hibiskus çiçeklerinden hazırlanan mayhoş ve ferahlatıcı çay.",
+        "price": "₺250"
+      }
+    ]
+  },
+  {
+    "category": "Sıcak İçecekler",
+    "products": [
+      {
+        "name": "Sıcak Çikolata",
+        "description": "Buharla ısıtılmış sütle hazırlanan yoğun çikolatalı içecek.",
+        "price": "₺250"
+      },
+      {
+        "name": "Salep",
+        "description": "Üzerine tarçın serpilerek sunulan geleneksel, kıvamlı içecek.",
+        "price": "₺250"
+      },
+      {
+        "name": "Sıcak Süt",
+        "description": "Hafifçe buharla ısıtılmış süt.",
+        "price": "₺180"
+      },
+      {
+        "name": "Beyaz Sıcak Çikolata",
+        "description": "Buharla ısıtılmış sütle hazırlanan beyaz çikolatalı içecek.",
+        "price": "₺250"
+      }
+    ]
+  },
+  {
+    "category": "Diğer İçecekler",
+    "products": [
+      {
+        "name": "Su",
+        "description": "Gazsız içme suyu.",
+        "price": "₺95"
+      },
+      {
+        "name": "Uludağ Premium Maden Suyu",
+        "description": "Doğal mineralli gazlı maden suyu.",
+        "price": "₺150"
+      },
+      {
+        "name": "Ahududulu Soda",
+        "description": "Ahududu aromalı gazlı içecek.",
+        "price": "₺160"
+      },
+      {
+        "name": "Narlı Soda",
+        "description": "Nar aromalı gazlı içecek.",
+        "price": "₺160"
+      },
+      {
+        "name": "Elmalı Soda",
+        "description": "Elma aromalı gazlı içecek.",
+        "price": "₺160"
+      },
+      {
+        "name": "Limonlu Soda",
+        "description": "Limon aromalı gazlı içecek.",
+        "price": "₺160"
+      },
+      {
+        "name": "Churchill",
+        "description": "Maden suyu, taze limon suyu ve tuz.",
+        "price": "₺190"
+      },
+      {
+        "name": "Mango Ananaslı Soda",
+        "description": "Mango ve ananas aromalı gazlı içecek.",
+        "price": "₺160"
+      }
+    ]
+  },
+  {
+    "category": "Soğuk Sandviçler",
+    "products": [
+      {
+        "name": "MMO’s Üç Peynirli ve Salamlı Sandviç",
+        "description": "Taze ekmek arasında üç çeşit peynir ve salam.",
+        "price": "₺350"
+      },
+      {
+        "name": "MMO’s Füme Hindili Sandviç",
+        "description": "Taze ekmek arasında füme hindi ve peynir.",
+        "price": "₺350"
+      }
+    ]
+  },
+  {
+    "category": "Tatlılar",
+    "products": [
+      {
+        "name": "Kremalı Puf",
+        "description": "İçi krema dolgulu, taze hazırlanmış şu hamuru tatlısı.",
+        "price": "₺375"
+      },
+      {
+        "name": "San Sebastian",
+        "description": "Belçika çikolatasıyla servis edilir.",
+        "price": "₺375"
+      },
+      {
+        "name": "Tiramisu",
+        "description": "Mascarpone kremasıyla katmanlanmış, kahveyle ıslatılmış kek.",
+        "price": "₺375"
+      },
+      {
+        "name": "Profiterol",
+        "description": "Çikolata sosuyla sunulan krema dolgulu şu hamuru topları.",
+        "price": "₺375"
+      },
+      {
+        "name": "Çikolatalı MMO’s Velvet",
+        "description": "Pastacı kreması, sütle ıslatılmış kek, Belçika çikolatası ve Antep fıstığı.",
+        "price": "₺375"
+      },
+      {
+        "name": "Spoonful",
+        "description": "Yumuşak kek, ipeksi krema ve Belçika çikolatası katmanları.",
+        "price": "₺370"
+      },
+      {
+        "name": "Vişneli Brownie",
+        "description": "Yoğun çikolata ve vişne.",
+        "price": "₺350"
+      },
+      {
+        "name": "Beyaz Çikolatalı Brownie",
+        "description": "Beyaz çikolatalı yoğun kıvamlı brownie.",
+        "price": "₺350"
+      },
+      {
+        "name": "Kinder Bueno Cookie",
+        "description": "Kinder Bueno parçaları içeren yumuşak kurabiye.",
+        "price": "₺320"
+      },
+      {
+        "name": "Lotus Cookie",
+        "description": "Lotus bisküvisi ve Lotus kreması içeren yumuşak kurabiye.",
+        "price": "₺320"
+      },
+      {
+        "name": "Çikolatalı Brownie Cookie",
+        "description": "İçi brownie kıvamında, yoğun çikolatalı kurabiye.",
+        "price": "₺320"
+      },
+      {
+        "name": "Red Velvet Cookie",
+        "description": "Beyaz çikolatalı yumuşak red velvet kurabiye.",
+        "price": "₺320"
+      },
+      {
+        "name": "Magnolia",
+        "description": "Bisküvi ve meyveyle katmanlanmış kremalı vanilyalı tatlı.",
+        "price": "₺350"
+      },
+      {
+        "name": "Cinnamon Rolls",
+        "price": "₺320"
+      }
+    ]
+  },
+  {
+    "category": "Milkshake Çeşitleri",
+    "products": [
+      {
+        "name": "Oreo Milkshake",
+        "description": "Oreo parçaları, süt ve dondurma.",
+        "price": "₺290"
+      },
+      {
+        "name": "Cicibebe Milkshake",
+        "description": "Cicibebe bisküvisi, süt ve dondurma.",
+        "price": "₺290"
+      },
+      {
+        "name": "Çilekli Milkshake",
+        "description": "Çilek, süt ve dondurma.",
+        "price": "₺260"
+      },
+      {
+        "name": "Çikolatalı Milkshake",
+        "description": "Çikolata, süt ve dondurma.",
+        "price": "₺260"
+      },
+      {
+        "name": "Lotus Milkshake",
+        "description": "Lotus bisküvisi, Lotus kreması, süt ve dondurma.",
+        "price": "₺295"
+      }
+    ]
+  },
+  {
+    "category": "MMO'S (BUZLU İÇECEKLER)",
+    "products": [
+      {
+        "name": "Karışık Orman Meyveli Frozen",
+        "description": "Karışık orman meyveleri ve buzla hazırlanan ferahlatıcı, meyveli içecek.",
+        "price": "₺295"
+      },
+      {
+        "name": "Çilekli Frozen",
+        "description": "Çilek ve buzla hazırlanan ferahlatıcı soğuk içecek.",
+        "price": "₺295"
+      },
+      {
+        "name": "Mangolu Frozen",
+        "description": "Mango ile hazırlanan doğal tatlılığa sahip tropikal buzlu içecek.",
+        "price": "₺295"
+      },
+      {
+        "name": "Şeftalili Frozen",
+        "description": "Şeftali ve buzla hazırlanan hafif ve meyveli soğuk içecek.",
+        "price": "₺295"
+      }
+    ]
+  }
+]

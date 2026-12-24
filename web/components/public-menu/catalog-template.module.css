@@ -1,0 +1,661 @@
+@font-face {
+  font-family: MenuMontserrat;
+  src: url('../../app/fonts/menu-montserrat/Montserrat-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: MenuBebasNeue;
+  src: url('../../app/fonts/menu-bebas-neue/BebasNeue-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+/* Customer template owners. No shared ui-* appearance overrides. */
+@font-face {
+  font-family: MenuInter;
+  src: url('../../app/fonts/inter/InterVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.shell:where(:has([data-menu-catalog])) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--customer-editorial-paper);
+  color: var(--customer-editorial-ink);
+}
+.content {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+.sheet {
+  max-width: 390px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  background: var(--customer-editorial-paper);
+  color: var(--customer-editorial-ink);
+  font-family: MenuInter, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.heading {
+  display: grid;
+  justify-items: center;
+  padding: 24px 24px 20px;
+  text-align: center;
+  gap: 8px;
+}
+.heading :is(h1, h2) {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 14px;
+  line-height: 48px;
+  margin: 0;
+  padding-inline-start: 14px;
+}
+.heading p {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.7px;
+  margin: 0;
+}
+.logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 0;
+  border-radius: 50%;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 24px;
+}
+.controls:empty {
+  display: none;
+}
+.categories {
+  padding: 0 24px 24px;
+}
+.category {
+  border-top: 1px solid var(--customer-editorial-rule);
+  padding: 12px 0;
+}
+.categoryHeading {
+  padding-inline: 32px;
+  margin-bottom: 10px;
+}
+.categoryHeading h2 {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  margin: 0;
+  text-transform: uppercase;
+}
+.categoryDescription {
+  padding-inline: 32px;
+  margin: 0 0 12px;
+  color: var(--customer-editorial-muted);
+}
+.products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.product {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 32px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.copy strong {
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 300;
+  color: var(--customer-editorial-muted);
+}
+.description {
+  font-size: 9px;
+  line-height: 11px;
+  font-weight: 300;
+  color: var(--customer-editorial-muted);
+}
+.price {
+  flex: none;
+  display: grid;
+  text-align: end;
+  color: var(--customer-editorial-muted);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 17px;
+}
+.price del,
+.price small {
+  font-size: 9px;
+}
+.image {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.category:has(.image) .product {
+  padding-inline: 0;
+}
+.category:has(.image) .products {
+  gap: 14px;
+}
+.category:has(.image) .categoryHeading {
+  text-align: center;
+}
+.category:has(.image) .price {
+  padding-inline-end: 32px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 9px;
+}
+.tags > span {
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+.more {
+  margin: 16px auto 0;
+  cursor: pointer;
+}
+/* Bistro's ink/paper and separators are taken from the provided artwork. */
+.sheet[data-template='bistro'] {
+  background: var(--customer-bistro-paper);
+  color: var(--customer-bistro-ink);
+  font-size: 10px;
+  line-height: 1.1;
+}
+.bistroHeader {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px dashed var(--customer-bistro-rule);
+  min-height: 67px;
+}
+.bistroHeader :is(h1, h2) {
+  font-size: 48px;
+  line-height: 1;
+  font-family: MenuBebasNeue, sans-serif;
+  font-stretch: condensed;
+  letter-spacing: 0;
+  margin: 0;
+  padding: 12px 16px 4px;
+  font-weight: 700;
+}
+.bistroHeader p {
+  font-size: 9px;
+  font-weight: 300;
+  line-height: 10px;
+  margin: 0;
+  padding: 12px 8px;
+  min-width: 0;
+  white-space: pre-line;
+}
+.bistroHeader p:first-child {
+  text-align: end;
+  border-inline-end: 1px dashed var(--customer-bistro-rule);
+}
+.bistroHeader p:last-child {
+  border-inline-start: 1px dashed var(--customer-bistro-rule);
+}
+.sheet[data-template='bistro'] .categories {
+  padding: 0;
+}
+.sheet[data-template='bistro'] .category {
+  border: 0;
+  padding: 16px 32px;
+}
+.sheet[data-template='bistro'] .category[data-tone='alternate'] {
+  background: var(--customer-bistro-ink);
+  color: var(--customer-bistro-paper);
+}
+.sheet[data-template='bistro'] .categoryHeading {
+  padding: 0;
+  text-align: center;
+  margin: 0 auto 14px;
+}
+.sheet[data-template='bistro'] .categoryHeading h2 {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 32px;
+  border: 1px dashed currentColor;
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0;
+  font-weight: 300;
+}
+.sheet[data-template='bistro'] .product {
+  padding: 0;
+  gap: 8px;
+  align-items: center;
+}
+.sheet[data-template='bistro'] .copy strong,
+.sheet[data-template='bistro'] .price {
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 300;
+  color: inherit;
+}
+.sheet[data-template='bistro'] .description,
+.sheet[data-template='bistro'] .categoryDescription {
+  font-size: 8px;
+  line-height: 9px;
+  color: inherit;
+  padding: 0;
+}
+.sheet[data-template='bistro'] .products {
+  gap: 3px;
+}
+.sheet[data-template='bistro'] .category:has(.image) .products {
+  gap: 8px;
+}
+.sheet[data-template='bistro'] .category:has(.image) .price {
+  padding: 0;
+}
+/* Garden is distinct from the legacy Bahce implementation. */
+.sheet[data-template='garden'] {
+  max-width: none;
+  background: var(--customer-garden-ink);
+  color: var(--customer-garden-paper);
+  font-family: Arial, sans-serif;
+}
+.gardenCover {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  background: var(--customer-garden-paper);
+  color: var(--color-black);
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.coverContent {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 48px 24px 24px;
+}
+.coverContent :is(h1, h2) {
+  font-size: clamp(40px, 12vw, 80px);
+  font-weight: 900;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -4px;
+}
+.gardenLogo {
+  width: 260px;
+  max-width: 100%;
+  height: 110px;
+  object-fit: contain;
+}
+.coverContent a {
+  display: grid;
+  color: inherit;
+  font-size: 10px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.sheet[data-template='garden'] .categories {
+  padding: 0;
+}
+.sheet[data-template='garden'] .category {
+  border: 0;
+  padding: 28px 24px 48px;
+}
+.sheet[data-template='garden'] .category[data-tone='alternate'] {
+  background: var(--customer-garden-paper);
+  color: var(--customer-garden-ink);
+}
+.sheet[data-template='garden'] .categoryHeading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  margin: 0 auto 60px;
+  max-width: 620px;
+}
+.sheet[data-template='garden'] .categoryHeading h2 {
+  background: var(--customer-garden-yellow);
+  color: var(--color-black);
+  font-size: clamp(20px, 5.7vw, 36px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.7px;
+  padding: 2px 8px;
+}
+.sheet[data-template='garden'] .category[data-tone='alternate'] h2 {
+  background: var(--customer-garden-pink);
+  color: var(--color-white);
+}
+.categoryHeading small {
+  writing-mode: vertical-rl;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 12px;
+}
+.sheet[data-template='garden'] .products {
+  gap: 36px;
+  max-width: 620px;
+  margin-inline: auto;
+}
+.sheet[data-template='garden'] .product {
+  padding: 0;
+  gap: 12px;
+}
+.sheet[data-template='garden'] .copy strong,
+.sheet[data-template='garden'] .price {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: inherit;
+}
+.sheet[data-template='garden'] .description {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--customer-garden-muted);
+}
+.sheet[data-template='garden'] .category[data-tone='alternate'] .description {
+  color: var(--customer-garden-paper-muted);
+}
+/* Free customer identities inspired by the references; not premium replicas. */
+.sheet[data-template='market'] {
+  max-width: 760px;
+  background: var(--color-white);
+  color: var(--color-gray-dark);
+}
+.sheet[data-template='market'] .heading {
+  align-items: start;
+  justify-items: start;
+  text-align: start;
+}
+.sheet[data-template='market'] .heading :is(h1, h2) {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -1px;
+  padding: 0;
+}
+.marketCover {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.sheet[data-template='market'] .categoryHeading {
+  padding: 0;
+}
+.sheet[data-template='market'] .product {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--ui-surface-subtle);
+  padding: 16px;
+}
+.sheet[data-template='market'] .image {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 200px;
+  border-radius: 0;
+  object-fit: cover;
+}
+.sheet[data-template='market'] .copy strong {
+  font-weight: 600;
+  color: inherit;
+  font-size: 16px;
+}
+.sheet[data-template='market'] .products {
+  gap: 20px;
+}
+.sheet[data-template='brunch'],
+.sheet[data-template='pastel'],
+.sheet[data-template='columns'] {
+  max-width: 760px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: Georgia, serif;
+}
+.sheet[data-template='brunch'] .heading :is(h1, h2),
+.sheet[data-template='pastel'] .heading :is(h1, h2),
+.sheet[data-template='columns'] .heading :is(h1, h2) {
+  font-family: MenuInter, sans-serif;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -1px;
+  padding: 0;
+}
+.sheet[data-template='brunch'] .product,
+.sheet[data-template='pastel'] .product {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+}
+.sheet[data-template='brunch'] .copy,
+.sheet[data-template='pastel'] .copy {
+  flex: 1 1 80%;
+}
+.sheet[data-template='brunch'] .copy strong,
+.sheet[data-template='pastel'] .copy strong,
+.sheet[data-template='columns'] .copy strong {
+  color: inherit;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sheet[data-template='brunch'] .description,
+.sheet[data-template='pastel'] .description,
+.sheet[data-template='columns'] .description {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-gray-medium-dark);
+}
+.sheet[data-template='pastel'] .category {
+  background: var(--customer-free-pastel);
+  padding: 16px;
+  border: 0;
+}
+.sheet[data-template='pastel'] .category[data-tone='alternate'] {
+  background: var(--customer-editorial-paper);
+}
+.sheet[data-template='pastel'] .categories {
+  display: grid;
+  gap: 12px;
+}
+.sheet[data-template='ledger'] {
+  background: var(--customer-free-ledger);
+  color: var(--color-gray-dark);
+}
+.sheet[data-template='ledger'] .heading {
+  align-items: start;
+  justify-items: start;
+}
+.sheet[data-template='ledger'] .heading :is(h1, h2) {
+  font-size: 40px;
+  letter-spacing: -3px;
+  padding: 0;
+}
+.sheet[data-template='ledger'] .categoryHeading {
+  padding: 0;
+}
+.sheet[data-template='ledger'] .categoryHeading h2 {
+  font-size: 14px;
+  letter-spacing: 0;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 8px;
+}
+.sheet[data-template='ledger'] .product,
+.sheet[data-template='columns'] .product {
+  padding: 0;
+}
+.sheet[data-template='ledger'] .category {
+  border: 0;
+}
+.sheet[data-template='ledger'] .copy strong {
+  color: inherit;
+  font-weight: 400;
+}
+.sheet[data-template='columns'] .products {
+  gap: 24px;
+}
+.sheet[data-template='columns'] .categoryHeading {
+  padding: 0;
+}
+.sheet[data-template='columns'] .category {
+  padding: 16px 0;
+}
+.sheet[data-template='columns'] .price {
+  color: inherit;
+  font-weight: 600;
+}
+@media (min-width: 600px) {
+  .sheet[data-template='columns'] .categories,
+  .sheet[data-template='ledger'] .categories {
+    columns: 2;
+    column-gap: 36px;
+  }
+  .sheet[data-template='columns'] .category,
+  .sheet[data-template='ledger'] .category {
+    break-inside: avoid;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    scroll-behavior: auto;
+  }
+}
+.footer {
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  border-top: 1px solid var(--customer-editorial-rule);
+  font-size: 10px;
+  background: var(--customer-editorial-paper);
+  color: var(--customer-editorial-muted);
+  display: grid;
+  gap: 12px;
+}
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer p {
+  margin: 0;
+  white-space: pre-line;
+}
+.footer[data-template='bistro'] {
+  border-top: 1px dashed var(--customer-bistro-rule);
+  background: var(--customer-bistro-paper);
+  color: var(--customer-bistro-ink);
+}
+.footer[data-template='garden'] {
+  max-width: none;
+  min-height: 40svh;
+  background: var(--customer-garden-ink);
+  color: var(--customer-garden-paper);
+  border: 0;
+}
+.footer[data-template='market'],
+.footer[data-template='brunch'],
+.footer[data-template='pastel'],
+.footer[data-template='columns'] {
+  max-width: 760px;
+  background: var(--color-white);
+}
+.footer[data-template='ledger'] {
+  background: var(--customer-free-ledger);
+}
+.sheet[data-template='editorial'] {
+  font-family: MenuMontserrat, sans-serif;
+}
+
+.sheet[data-template='editorial'] .heading {
+  gap: 0;
+}
+.sheet[data-template='editorial'] .logo {
+  margin-bottom: 8px;
+}
+.sheet[data-template='editorial'] .heading p {
+  line-height: 22px;
+}
+.logoFallback {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  border: 1px dashed var(--color-black);
+  border-radius: 50%;
+  font-size: 10px;
+  margin-bottom: 8px;
+  text-align: center;
+  padding: 6px;
+  overflow: hidden;
+}
+
+.shell:where(:has([data-menu-catalog])) > :global(.public-restaurant-header) {
+  display: none;
+}
+
+/* Embedded previews grow with content instead of creating a second scroll area. */
+.sheet[data-embedded='true'] {
+  min-height: 510px;
+}
+.sheet[data-embedded='true'] .gardenCover {
+  min-height: 360px;
+}

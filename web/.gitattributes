@@ -1,0 +1,26 @@
+# Normalize text files and use consistent line endings
+* text=auto eol=lf
+
+# Windows command scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.mp4 binary
+*.zip binary
+
+# Preserve third-party font license bytes, including their upstream trailing spaces.
+app/fonts/anton/OFL.txt -whitespace
+app/fonts/bahce/ArchivoBlack-OFL.txt -whitespace
+app/fonts/bahce/RobotoCondensed-OFL.txt -whitespace
+app/fonts/manrope/OFL.txt -whitespace

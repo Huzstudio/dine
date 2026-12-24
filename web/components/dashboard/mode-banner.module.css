@@ -1,0 +1,9 @@
+.slot {
+  height: 28px;
+}
+
+@media (max-width: 800px) {
+  .slot {
+    display: none;
+  }
+}

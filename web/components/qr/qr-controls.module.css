@@ -1,0 +1,94 @@
+.qr-downloads {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.qr-color-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.qr-color-control > :global(.ui-select-root) {
+  flex: 1;
+  min-width: 0;
+}
+:global(.qr-workspace-page) .qr-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:global(.qr-workspace-page) .qr-downloads > :global(.ui-button) {
+  flex: 1;
+}
+.qr-link-section {
+  display: grid;
+  gap: 6px;
+  padding-top: 0;
+}
+.qr-link-section .qr-downloads {
+  justify-content: space-between;
+}
+.qr-link-section .qr-downloads > :global(.ui-button) {
+  flex: initial;
+}
+.qr-link-section :global(.menu-link-button) {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  min-height: 36px;
+  font-size: 12px;
+}
+.qr-copy-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  gap: 8px;
+}
+.qr-copy-field > :global(.ui-button) {
+  width: 40px;
+}
+.qr-copy-options {
+  display: grid;
+  gap: 16px;
+}
+.qr-poster {
+  width: 100%;
+  max-width: 360px;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.qr-poster-image {
+  width: 100%;
+}
+.qr-poster-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2550 / 3300;
+}
+
+@media (min-width: 801px) {
+  .qr-preview {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.qr-target {
+  margin: 0;
+}
+.qr-logo-settings {
+  margin-block: -10px;
+}
+.qr-link-section {
+  margin-top: -10px;
+}
+.qr-preview > * {
+  flex-shrink: 0;
+}
+.qr-poster {
+  flex-shrink: 0;
+}

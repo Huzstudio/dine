@@ -1,0 +1,8 @@
+{
+  "sourceRepository": "https://github.com/berkayhuz/huzstudio-building-blocks",
+  "sourceCommit": "cfe40d2b866c1035e17783dbc5a2b6ed58ee14ba",
+  "packages": {
+    "Huzstudio.Observability.0.1.0.nupkg": "7a7b1493c22b8d60f55ab02ab4ab71f99b6d457ef8cd586e2d9e85ce5a957ba66ce77f392c1fc62e4c711a1df02c6a4e482f5610cb1d763f61afdab02a9cadc2",
+    "Huzstudio.AspNetCore.0.3.0.nupkg": "43f763fe9a414a0df9a5a34ba61c870e1767c74e9de2a567b5707d0aaf69d13e9f87c65be66621a023a15621342aa18377a833be476cf3103a6fca9fad3db1cb"
+  }
+}

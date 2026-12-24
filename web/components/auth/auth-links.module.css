@@ -1,0 +1,22 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  margin-top: 24px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--ui-text-description);
+}
+.links a {
+  color: inherit;
+  text-decoration: none;
+}
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.links a:focus-visible {
+  outline: 2px solid var(--ui-focus-ring);
+  outline-offset: 4px;
+}

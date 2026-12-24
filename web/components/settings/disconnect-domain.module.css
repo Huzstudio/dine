@@ -1,0 +1,27 @@
+.domain-disconnect-dialog h2 {
+  font-size: var(--text-h5-size);
+  line-height: var(--text-h5-line-height);
+}
+.domain-disconnect-dialog > p {
+  font-size: var(--text-label-size);
+  line-height: var(--text-label-line-height);
+  color: var(--color-gray-medium);
+  margin-bottom: 18px;
+}
+.domain-disconnect-dialog :global(.domain-disconnect-host) {
+  font-size: var(--text-h6-size);
+  color: var(--color-sidebar);
+  overflow-wrap: anywhere;
+}
+.domain-disconnect-dialog label {
+  font-size: var(--text-tiny-size);
+  line-height: var(--text-tiny-line-height);
+}
+.domain-disconnect-dialog :global(.menu-dialog-actions) {
+  justify-content: flex-end;
+}
+@media (max-width: 650px) {
+  .domain-disconnect-trigger:global(.ui-button) {
+    justify-self: start;
+  }
+}

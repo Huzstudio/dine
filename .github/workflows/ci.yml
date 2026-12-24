@@ -1,0 +1,49 @@
+name: Dine checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run style:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run format:check
+  api:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: api/global.json
+      - run: python3 scripts/verify-feed.py
+      - run: python3 scripts/scan-secrets.py
+      - run: dotnet restore Huzstudio.Dine.sln --locked-mode
+      - run: dotnet build Huzstudio.Dine.sln -c Release --no-restore
+      - run: dotnet format Huzstudio.Dine.sln --verify-no-changes --no-restore
+      - run: dotnet test Huzstudio.Dine.sln -c Release --no-build --no-restore --filter 'TestCategory!=PostgreSQL'
+      - run: python3 scripts/verify-postgres.py
+  container:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --platform linux/amd64 -t dine:ci .
+      - run: deploy/verify-image dine:ci

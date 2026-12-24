@@ -1,0 +1,13 @@
+.content {
+  display: grid;
+  gap: 16px;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer {
+  display: flex;
+  justify-content: flex-end;
+}

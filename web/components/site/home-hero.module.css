@@ -1,0 +1,406 @@
+.hero {
+  overflow: hidden;
+  background: var(--color-white);
+  color: var(--color-toast);
+  scroll-margin-top: 90px;
+}
+.scene {
+  position: relative;
+  max-width: 1270px;
+  min-height: 650px;
+  margin-inline: auto;
+}
+.copy {
+  position: relative;
+  z-index: 2;
+  width: 500px;
+  padding-top: 48px;
+  margin-inline: auto;
+  text-align: center;
+}
+.title {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 128px;
+  line-height: 128px;
+  letter-spacing: -0.05em;
+  font-weight: 400;
+}
+.title > span {
+  display: block;
+}
+.accent {
+  color: var(--color-orange);
+}
+.description {
+  max-width: 385px;
+  margin: 32px auto 28px;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 42px;
+}
+.start {
+  min-width: 168px;
+  justify-content: space-between;
+}
+.demo {
+  color: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+.demo:hover {
+  color: var(--color-gray-medium-dark);
+}
+.demo:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 6px;
+}
+.artwork {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.artwork > img {
+  position: absolute;
+  height: auto;
+}
+.pasta {
+  top: 168px;
+  left: -110px;
+  width: 520px;
+}
+.phone {
+  top: 78px;
+  left: 178px;
+  width: 285px;
+}
+.basilTop {
+  top: 57px;
+  left: 95px;
+  width: 112px;
+  z-index: 1;
+}
+.basilBottom {
+  top: 437px;
+  left: 212px;
+  width: 142px;
+  z-index: 1;
+  transform: rotate(-18deg);
+}
+.languages {
+  position: absolute;
+  top: 138px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--color-white);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-black) 15%, transparent);
+  transform: rotate(-8.5deg);
+  font-size: 14px;
+}
+.languages > :first-child {
+  color: var(--color-gray-medium);
+}
+.selectedLanguage {
+  color: var(--color-orange);
+  background: color-mix(in srgb, var(--color-orange) 14%, var(--color-white));
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.qrTable {
+  top: 33px;
+  right: 21px;
+  width: 355px;
+}
+.liveMenu {
+  position: absolute;
+  top: 132px;
+  right: 300px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 9999px;
+  background: var(--color-white);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-black) 15%, transparent);
+  font-size: 14px;
+  letter-spacing: -0.04em;
+  transform: rotate(11.54deg);
+}
+.liveDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+.liveSwitch {
+  width: 47px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-green);
+}
+.liveSwitch::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--color-white);
+}
+.productCard {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 275px;
+  padding: 12px;
+  background: var(--color-white);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-black) 15%, transparent);
+  transform: rotate(11.54deg);
+}
+.productCard img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.productCard strong,
+.productCard b {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.productCard p {
+  font-size: 9px;
+  line-height: 13px;
+  letter-spacing: -0.04em;
+  color: var(--color-gray-medium);
+  margin: 2px 0 10px;
+}
+.add {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-left: auto;
+  align-self: flex-end;
+  border-radius: 50%;
+  background: var(--color-orange);
+  color: var(--color-white);
+  font-size: 24px;
+  font-weight: 200;
+  line-height: 1;
+}
+.steakCard {
+  top: 346px;
+  right: 45px;
+}
+.dessertCard {
+  top: 457px;
+  right: 113px;
+}
+@media (max-width: 1100px) {
+  .scene {
+    min-height: 1080px;
+    max-width: 800px;
+  }
+  .copy {
+    padding-top: 36px;
+  }
+  .title {
+    font-size: 104px;
+    line-height: 108px;
+  }
+  .phone {
+    top: 525px;
+    left: 105px;
+    width: 270px;
+  }
+  .pasta {
+    top: 635px;
+    left: -65px;
+    width: 430px;
+  }
+  .basilTop {
+    top: 535px;
+    left: 45px;
+  }
+  .basilBottom {
+    top: 861px;
+    left: 150px;
+    width: 115px;
+  }
+  .languages {
+    top: 610px;
+    left: 20px;
+  }
+  .qrTable {
+    top: 506px;
+    right: 0;
+    width: 325px;
+  }
+  .liveMenu {
+    top: 553px;
+    right: 264px;
+  }
+  .steakCard {
+    top: 790px;
+    right: 10px;
+  }
+  .dessertCard {
+    top: 893px;
+    right: 65px;
+  }
+}
+@media (max-width: 600px) {
+  .scene {
+    min-height: 880px;
+    max-width: 430px;
+  }
+  .copy {
+    width: 100%;
+    padding: 28px 20px 0;
+  }
+  .title {
+    font-size: clamp(64px, 17.9vw, 76px);
+    line-height: 1;
+  }
+  .description {
+    max-width: 330px;
+    margin: 24px auto;
+  }
+  .actions {
+    gap: 28px;
+  }
+  .start {
+    min-width: 150px;
+  }
+  .phone {
+    top: 412px;
+    left: 17px;
+    width: 210px;
+  }
+  .pasta {
+    top: 523px;
+    left: -110px;
+    width: 330px;
+  }
+  .basilTop {
+    top: 405px;
+    left: -15px;
+    width: 90px;
+  }
+  .basilBottom {
+    top: 691px;
+    left: 66px;
+    width: 100px;
+  }
+  .languages {
+    top: 485px;
+    left: -6px;
+    gap: 7px;
+    padding: 9px;
+    font-size: 10px;
+    border-radius: 14px;
+  }
+  .qrTable {
+    top: 433px;
+    right: -34px;
+    width: 240px;
+  }
+  .liveMenu {
+    top: 407px;
+    right: 12px;
+    font-size: 10px;
+    gap: 6px;
+    padding: 8px;
+  }
+  .liveDot {
+    width: 9px;
+    height: 9px;
+  }
+  .liveSwitch {
+    width: 34px;
+    height: 22px;
+  }
+  .liveSwitch::after {
+    width: 16px;
+    height: 16px;
+  }
+  .productCard {
+    width: 200px;
+    gap: 7px;
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .productCard img {
+    width: 55px;
+    height: 60px;
+    border-radius: 9px;
+  }
+  .productCard strong,
+  .productCard b {
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .productCard p {
+    font-size: 7px;
+    line-height: 10px;
+    margin-bottom: 5px;
+  }
+  .add {
+    width: 23px;
+    height: 23px;
+    font-size: 20px;
+  }
+  .steakCard {
+    top: 649px;
+    right: -3px;
+  }
+  .dessertCard {
+    top: 732px;
+    right: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .scene {
+    min-height: 910px;
+  }
+  .artwork {
+    top: 30px;
+  }
+  .phone {
+    left: -8px;
+    width: 190px;
+  }
+  .qrTable {
+    right: -54px;
+    width: 225px;
+  }
+  .actions {
+    gap: 20px;
+  }
+}

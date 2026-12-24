@@ -1,0 +1,55 @@
+name: Deploy isolated Dine v2
+on:
+  workflow_run:
+    workflows: [Design System quality]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: dine-v2-production-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      vars.HETZNER_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
+      DEPLOY_PRIVATE_KEY: ${{ secrets.HETZNER_DINE_DEPLOY_PRIVATE_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.HETZNER_DEPLOY_KNOWN_HOSTS }}
+      DINE_TURNSTILE_SITE_KEY: ${{ secrets.HETZNER_DINE_TURNSTILE_SITE_KEY }}
+      DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Build and deploy the verified commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          key_file="$RUNNER_TEMP/dine-deploy-key"
+          known_hosts_file="$RUNNER_TEMP/dine-known-hosts"
+          archive="$RUNNER_TEMP/dine-image.tar.gz"
+          trap 'rm -f "$key_file" "$known_hosts_file" "$archive"' EXIT
+          umask 077
+          printf '%s\n' "$DEPLOY_PRIVATE_KEY" > "$key_file"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts_file"
+          image="huzstudio/dine:$DEPLOY_SHA"
+          docker build --platform linux/amd64 \
+            --build-arg NEXT_PUBLIC_SITE_URL=https://dine.huzstudio.com \
+            --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="$DINE_TURNSTILE_SITE_KEY" \
+            --label "org.opencontainers.image.revision=$DEPLOY_SHA" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$image" .
+          docker save "$image" | gzip -1 > "$archive"
+          ssh -i "$key_file" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_hosts_file" \
+            -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+            "$DEPLOY_USER@$DEPLOY_HOST" "deploy-image dine $DEPLOY_SHA" < "$archive"

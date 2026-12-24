@@ -1,0 +1,63 @@
+.ui-toast {
+  margin: 0;
+  border: 0;
+  inset: auto;
+  overflow: visible;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: var(--ui-surface-toast);
+  color: var(--color-white);
+  max-width: min(440px, calc(100vw - 32px));
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: min(440px, calc(100vw - 48px));
+  z-index: 100;
+  cursor: pointer;
+}
+.ui-toast-content {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+.ui-toast-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.ui-toast-description {
+  font-size: 14px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+.ui-toast--success > :global(.ui-icon) {
+  color: var(--color-green);
+}
+.ui-toast--error > :global(.ui-icon) {
+  color: var(--color-red);
+}
+/* All viewport and navigation placement belongs to this component. */
+@media (min-width: 801px) {
+  :global(body:has(.dashboard-shell)) .ui-toast {
+    left: calc(64px + 24px);
+    width: min(440px, calc(100vw - 112px));
+  }
+  :global(body:has(.dashboard-rail[data-expanded='true'])) .ui-toast {
+    left: calc(240px + 24px);
+    width: min(440px, calc(100vw - 288px));
+  }
+}
+@media (max-width: 800px) {
+  .ui-toast {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}

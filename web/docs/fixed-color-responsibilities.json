@@ -1,0 +1,146 @@
+[
+  {
+    "file": "app/dine/dashboard/apps/qr/export/route.ts",
+    "values": ["#ffffff"],
+    "reason": "QR/logo raster export background, output contract."
+  },
+  {
+    "file": "components/dashboard/overview.tsx",
+    "values": ["#202628", "#ffffff"],
+    "reason": "QR SVG output colors; renderer requires literal output values."
+  },
+  {
+    "file": "components/landing-sections.tsx",
+    "values": ["#202628", "#ffffff"],
+    "reason": "QR SVG illustration output, independent marketing identity."
+  },
+  {
+    "file": "components/menu/experience/form.tsx",
+    "values": ["#17653e"],
+    "reason": "Existing customer theme reset payload; product default must not be changed by a UI refactor."
+  },
+  {
+    "file": "components/onboarding/success-animation.tsx",
+    "values": [
+      "#99d9fa",
+      "#7fa6ff",
+      "#ffada8",
+      "#52e8b3",
+      "#ffd52e",
+      "#d579fa",
+      "#52e8b3",
+      "#99d9fa",
+      "#00d5ef",
+      "#f8a7f1",
+      "#00d5ef",
+      "#7fa6ff",
+      "#ffc66b",
+      "#ffada8",
+      "#ffaedb",
+      "#99d9fa",
+      "#ffd52e",
+      "#d579fa",
+      "#f8a7f1",
+      "#00d5ef",
+      "#00d5ef",
+      "#ffaedb",
+      "#ffc66b",
+      "#1bc500",
+      "#ffffff"
+    ],
+    "reason": "Existing confetti/success illustration; not dashboard control colors. D2 preserves artwork."
+  },
+  {
+    "file": "components/public-menu/language-flags.tsx",
+    "values": [
+      "#e30a17",
+      "#fff",
+      "#e30a17",
+      "#fff",
+      "#012169",
+      "#fff",
+      "#c8102e",
+      "#fff",
+      "#c8102e",
+      "#000",
+      "#d00",
+      "#ffce00",
+      "#006c35",
+      "#fff",
+      "#fff"
+    ],
+    "reason": "National flag artwork."
+  },
+  {
+    "file": "lib/menu/experience.ts",
+    "values": ["#fefe02", "#ff00a8", "#00f5ff", "#ff00a8", "#17653e", "#000000", "#ffffff"],
+    "reason": "Customer theme defaults and foreground calculation; independent customer identity."
+  },
+  {
+    "file": "lib/qr/options.ts",
+    "values": [
+      "#111827",
+      "#173b2f",
+      "#172f5a",
+      "#143b83",
+      "#42206a",
+      "#641e35",
+      "#51352b",
+      "#374151",
+      "#ffffff",
+      "#fff8e7",
+      "#eaf7ef",
+      "#eaf2ff",
+      "#fff0f3",
+      "#edf0f2",
+      "#e4e2de",
+      "#ffd000",
+      "#f8f9fd",
+      "#111827",
+      "#ffffff",
+      "#e4e2de",
+      "#ffd000",
+      "#f8f9fd"
+    ],
+    "reason": "QR output palette and validated defaults. User-supplied QR poster backgrounds, used by the existing validated output palette."
+  },
+  {
+    "file": "lib/qr/pdf.ts",
+    "values": [
+      "rgb(0.067, 0.094, 0.153)",
+      "rgb(backgroundChannels[0], backgroundChannels[1], backgroundChannels[2])",
+      "rgb(1, 1, 1)",
+      "#ffffff",
+      "#111827",
+      "rgb(channels[0], channels[1], channels[2])"
+    ],
+    "reason": "PDF/print output colors."
+  },
+  {
+    "file": "lib/qr/render.ts",
+    "values": ["#ffffff"],
+    "reason": "QR rendering output."
+  },
+  {
+    "file": "lib/qr/poster.ts",
+    "values": [
+      "#000000",
+      "#E4E2DE",
+      "#FFD000",
+      "#1F1542",
+      "#D4D3FB",
+      "#F8F9FD",
+      "#765A8A",
+      "#030304",
+      "#ffffff",
+      "#EEFF00",
+      "rgb(channels[0], channels[1], channels[2])"
+    ],
+    "reason": "User-supplied 01–06 QR SVG print identity; fixed output palette only, not administration UI tokens."
+  },
+  {
+    "file": "lib/menu/customer-experience.ts",
+    "values": ["#fefe02", "#ff00a8"],
+    "reason": "Bahçe reference 2026-10-23: identify the supplied yellow/pink defaults to keep their exact ink/white text. Other customer accents keep automatic contrast. See docs/bahce-reference.md."
+  }
+]

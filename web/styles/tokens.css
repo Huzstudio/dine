@@ -1,0 +1,312 @@
+/* Approved SVG palette: 02 - Color Styles.svg, 19 October 2026. */
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-gray-1-light: #8e8e92;
+  --color-gray-1-dark: #8e8e92;
+  --color-gray-1-contrast-light: #6c6c70;
+  --color-gray-1-contrast-dark: #aeaeb2;
+  --color-gray-2-light: #aeaeb2;
+  --color-gray-2-dark: #636366;
+  --color-gray-2-contrast-light: #8e8e92;
+  --color-gray-2-contrast-dark: #7c7c80;
+  --color-gray-3-light: #c7c7cb;
+  --color-gray-3-dark: #48484a;
+  --color-gray-3-contrast-light: #aeaeb2;
+  --color-gray-3-contrast-dark: #545456;
+  --color-gray-4-light: #d1d1d5;
+  --color-gray-4-dark: #3a3a3c;
+  --color-gray-4-contrast-light: #bcbcbf;
+  --color-gray-4-contrast-dark: #444446;
+  --color-gray-5-light: #e5e5e9;
+  --color-gray-5-dark: #2c2c2e;
+  --color-gray-5-contrast-light: #d8d8dc;
+  --color-gray-5-contrast-dark: #363638;
+  --color-gray-6-light: #f2f2f6;
+  --color-gray-6-dark: #1c1c1e;
+  --color-gray-6-contrast-light: #ebebf2;
+  --color-gray-6-contrast-dark: #242426;
+  --color-red-light: #ff022d;
+  --color-red-dark: #ff2038;
+  --color-red-contrast-light: #ff001d;
+  --color-red-contrast-dark: #ff535f;
+  --color-orange-light: #fd590e;
+  --color-orange-dark: #ff743d;
+  --color-orange-contrast-light: #c73c00;
+  --color-orange-contrast-dark: #ff9566;
+  --color-yellow-light: #ffc900;
+  --color-yellow-dark: #ffd300;
+  --color-yellow-contrast-light: #aa6700;
+  --color-yellow-contrast-dark: #ffde00;
+  --color-green-light: #00ca48;
+  --color-green-dark: #00d543;
+  --color-green-contrast-light: #008c21;
+  --color-green-contrast-dark: #00dd57;
+  --color-mint-light: #00ccb3;
+  --color-mint-dark: #00dec3;
+  --color-mint-contrast-light: #008875;
+  --color-mint-contrast-dark: #00e3cb;
+  --color-teal-light: #00c7d3;
+  --color-teal-dark: #00d6e3;
+  --color-teal-contrast-light: #00839b;
+  --color-teal-contrast-dark: #00e1ef;
+  --color-cyan-light: #00c4ec;
+  --color-cyan-dark: #00d7ff;
+  --color-cyan-contrast-light: #0080b3;
+  --color-cyan-contrast-dark: #34dcff;
+  --color-blue-light: #008bff;
+  --color-blue-dark: #0094ff;
+  --color-blue-contrast-light: #0070fc;
+  --color-blue-contrast-dark: #27bbff;
+  --color-indigo-light: #6354fe;
+  --color-indigo-dark: #697dff;
+  --color-indigo-contrast-light: #5849e6;
+  --color-indigo-contrast-dark: #a5aaff;
+  --color-purple-light: #dd11e8;
+  --color-purple-dark: #ef0ffa;
+  --color-purple-contrast-light: #c01cc9;
+  --color-purple-contrast-dark: #f987ff;
+  --color-pink-light: #ff004f;
+  --color-pink-dark: #ff005a;
+  --color-pink-contrast-light: #fc0048;
+  --color-pink-contrast-dark: #ff82c6;
+  --color-brown-light: #b47d58;
+  --color-brown-dark: #bf8860;
+  --color-brown-contrast-light: #9c6b4c;
+  --color-brown-contrast-dark: #e5a371;
+
+  /* Active light palette. Existing component token names remain stable. */
+  --color-gray-light: var(--color-gray-6-light);
+  --color-gray-light-medium: var(--color-gray-4-light);
+  --color-gray-medium: var(--color-gray-1-light);
+  --color-gray-medium-dark: var(--color-gray-1-contrast-light);
+  --color-gray-dark: var(--color-gray-5-dark);
+  --color-red: var(--color-red-light);
+  --color-orange: var(--color-orange-light);
+  --color-yellow: var(--color-yellow-light);
+  --color-green: var(--color-green-light);
+  --color-mint: var(--color-mint-light);
+  --color-teal: var(--color-teal-light);
+  --color-cyan: var(--color-cyan-light);
+  --color-blue: var(--color-blue-light);
+  --color-indigo: var(--color-indigo-light);
+  --color-purple: var(--color-purple-light);
+  --color-pink: var(--color-pink-light);
+  --color-brown: var(--color-brown-light);
+  --color-sidebar: var(--color-gray-6-dark);
+  --color-toast: var(--color-gray-6-dark);
+  --color-option-hover: var(--color-gray-6-light);
+
+  /* Interaction states derive from the active palette, not contrast swatches. */
+  --color-orange-hover: color-mix(in srgb, var(--color-orange) 90%, var(--color-black));
+  --color-red-hover: color-mix(in srgb, var(--color-red) 90%, var(--color-black));
+  --color-blue-hover: color-mix(in srgb, var(--color-blue) 90%, var(--color-black));
+  --color-green-hover: color-mix(in srgb, var(--color-green) 90%, var(--color-black));
+  --color-purple-hover: color-mix(in srgb, var(--color-purple) 90%, var(--color-black));
+
+  --text-editorial-family: Georgia, 'Times New Roman', serif;
+
+  --text-display-size: 64px;
+  --text-display-line-height: 72px;
+  --text-h1-size: 56px;
+  --text-h1-line-height: 64px;
+  --text-h2-size: 48px;
+  --text-h2-line-height: 56px;
+  --text-h3-size: 40px;
+  --text-h3-line-height: 48px;
+  --text-h4-size: 32px;
+  --text-h4-line-height: 40px;
+  --text-h5-size: 24px;
+  --text-h5-line-height: 32px;
+  --text-h6-size: 20px;
+  --text-h6-line-height: 28px;
+  --text-p-size: 16px;
+  --text-p-line-height: 24px;
+  --text-label-size: 14px;
+  --text-label-line-height: 22px;
+  --text-tiny-size: 12px;
+  --text-tiny-line-height: 20px;
+  --ui-control-font-size: var(--text-label-size);
+  --ui-control-line-height: var(--text-label-line-height);
+  --ui-control-radius: 12px;
+
+  --layout-gutter: 16px;
+  --layout-desktop-max: 1136px;
+  --layout-tablet-max: 752px;
+  --layout-mobile-max: 304px;
+
+  /* Semantic aliases for existing shared UI roles. */
+  --ui-surface-default: var(--color-white);
+  --ui-surface-subtle: var(--color-gray-light);
+  --ui-surface-disabled: var(--color-gray-light-medium);
+  --ui-surface-toast: var(--color-toast);
+  --ui-border-default: var(--color-gray-light-medium);
+  --ui-border-error: var(--color-red);
+  --ui-border-success: var(--color-green);
+  --ui-text-placeholder: var(--color-gray-medium);
+  --ui-text-disabled: var(--color-gray-medium-dark);
+  --ui-option-hover: var(--color-option-hover);
+  --ui-action-primary: var(--color-black);
+  --ui-action-primary-hover: var(--color-gray-dark);
+  --ui-action-white: var(--color-white);
+  --ui-action-light: var(--color-gray-light);
+  --ui-action-light-hover: var(--color-gray-light-medium);
+  --ui-action-foreground: var(--color-white);
+  --ui-action-light-foreground: var(--color-black);
+  --ui-page-text: var(--color-gray-dark);
+  --ui-text-muted: var(--color-gray-medium);
+  --ui-text-description-fallback: var(--color-gray-medium-dark);
+  --ui-text-description-dark: var(--color-gray-light-medium);
+  --ui-text-error: var(--color-red);
+  --ui-text-success: var(--color-green);
+  --ui-focus-ring: var(--color-black);
+  --ui-select-border-expanded: var(--color-blue);
+  --ui-dialog-backdrop: color-mix(in srgb, var(--color-black) 40%, transparent);
+  --ui-shadow-popover: 0 8px 32px color-mix(in srgb, var(--color-black) 10%, transparent);
+  --ui-shadow-dialog: 0 20px 80px color-mix(in srgb, var(--color-black) 16%, transparent);
+}
+
+/* Keep the existing scoped text inheritance contract, including nested surfaces. */
+:root,
+[data-ui-surface='light'] {
+  --ui-text-primary: var(--color-gray-dark);
+  --ui-text-description: var(--color-gray-medium-dark);
+}
+[data-ui-surface='dark'] {
+  --ui-text-primary: var(--color-white);
+  --ui-text-description: var(--ui-text-description-dark);
+}
+/* Customer template identity: explicitly excluded from the dashboard palette. */
+:root {
+  --customer-globals-public-logo-border: #e2e6eb;
+  --customer-menu-templates-menu-template-option-is-selected-border: #171815;
+  --customer-menu-templates-menu-template-sample-cover-background: #e8ece8;
+  --customer-menu-templates-menu-template-sample-row-i-background: #a3aaa1;
+  --customer-menu-templates-menu-template-sample-row-span-background: #b1b6b0;
+  --customer-menu-templates-menu-template-sample-row-b-background: #72786e;
+  --customer-menu-templates-menu-template-sample--bahce-menu-template-sample-cover-: #f0eee7;
+  --customer-menu-templates-menu-template-sample--bahce-menu-template-sample-title-: #fefe02;
+  --customer-bahce-cyan: #00f5ff;
+  --customer-bahce-muted: #686963;
+  --customer-menu-templates-bahce-cover--photo-after-background: #17181599;
+  --customer-menu-templates-bahce-language-button-focus-visible-outline: #ff00a8;
+  --customer-menu-templates-public-template--bahce-public-product-summary-p-color: #b9bab3;
+  --customer-menu-templates-public-template--bahce-bahce-category-nth-of-type-even-: #575951;
+  --customer-menu-templates-public-product-dialog-public-template--bahce-public-opt: #3b3d37;
+}
+
+:root {
+  --ui-auth-image-overlay: color-mix(in srgb, var(--color-toast) 24%, transparent);
+  --ui-image-grid-line: color-mix(in srgb, var(--color-white) 43.9216%, transparent);
+}
+
+/* User-supplied menu artwork identities: .assets/pro-menus, 16 October 2026.
+   These are customer-template colors, never an administration UI palette. */
+:root {
+  --customer-editorial-paper: #fffcf5;
+  --customer-editorial-ink: #333333;
+  --customer-editorial-muted: #888888;
+  --customer-editorial-rule: #bebbb4;
+  --customer-bistro-paper: #ece0c9;
+  --customer-bistro-ink: #7e5547;
+  --customer-bistro-rule: #6e5d47;
+  --customer-garden-paper: #eeece4;
+  --customer-garden-ink: #181818;
+  --customer-garden-muted: #b8b9b1;
+  --customer-garden-paper-muted: #696965;
+  --customer-garden-yellow: #fefe02;
+  --customer-garden-pink: #ff00a8;
+  --customer-free-pastel: color-mix(in srgb, var(--color-green) 18%, var(--color-white));
+  --customer-free-ledger: color-mix(
+    in srgb,
+    var(--color-gray-light) 70%,
+    var(--customer-garden-paper)
+  );
+}
+
+/* Shared action button geometry: user specification, 19 October 2026. */
+[data-ui-button-size='small'] {
+  --ui-button-height: 32px;
+  --ui-button-padding-x: 12px;
+  --ui-button-padding-y: 7px;
+  --ui-button-radius: 8px;
+  --ui-button-font-size: 12px;
+  --ui-button-line-height: 20px;
+  --ui-button-icon-size: 14px;
+  --ui-button-gap: 6px;
+}
+[data-ui-button-size='medium'] {
+  --ui-button-height: 40px;
+  --ui-button-padding-x: 16px;
+  --ui-button-padding-y: 10px;
+  --ui-button-radius: var(--ui-control-radius);
+  --ui-button-font-size: var(--ui-control-font-size);
+  --ui-button-line-height: 22px;
+  --ui-button-icon-size: 16px;
+  --ui-button-gap: 8px;
+}
+[data-ui-button-size='large'] {
+  --ui-button-height: 48px;
+  --ui-button-padding-x: 20px;
+  --ui-button-padding-y: 12px;
+  --ui-button-radius: 14px;
+  --ui-button-font-size: 16px;
+  --ui-button-line-height: 22px;
+  --ui-button-icon-size: 20px;
+  --ui-button-gap: 8px;
+}
+[data-ui-button-size='xlarge'] {
+  --ui-button-height: 56px;
+  --ui-button-padding-x: 24px;
+  --ui-button-padding-y: 16px;
+  --ui-button-radius: 16px;
+  --ui-button-font-size: 18px;
+  --ui-button-line-height: 22px;
+  --ui-button-icon-size: 20px;
+  --ui-button-gap: 10px;
+}
+
+/* SVG button interaction states; palette variants remain separate. */
+:root {
+  --ui-button-primary-pressed: var(--color-gray-6-dark);
+  --ui-button-light-pressed: var(--color-gray-3-light);
+  --color-red-pressed: #db0227;
+  --color-orange-pressed: #db7200;
+  --color-yellow-pressed: #dbad00;
+  --color-green-pressed: #00ae3e;
+  --color-mint-pressed: #00af9a;
+  --color-teal-pressed: #00abb5;
+  --color-cyan-pressed: #00a9cb;
+  --color-blue-pressed: #0078db;
+  --color-indigo-pressed: #5548da;
+  --color-purple-pressed: #be0fc8;
+  --color-pink-pressed: #db0044;
+  --color-brown-pressed: #9b6c4c;
+  --ui-button-red-pressed: var(--color-red-pressed);
+  --ui-button-orange-pressed: var(--color-orange-pressed);
+  --ui-button-yellow-pressed: var(--color-yellow-pressed);
+  --ui-button-green-pressed: var(--color-green-pressed);
+  --ui-button-mint-pressed: var(--color-mint-pressed);
+  --ui-button-teal-pressed: var(--color-teal-pressed);
+  --ui-button-cyan-pressed: var(--color-cyan-pressed);
+  --ui-button-blue-pressed: var(--color-blue-pressed);
+  --ui-button-indigo-pressed: var(--color-indigo-pressed);
+  --ui-button-purple-pressed: var(--color-purple-pressed);
+  --ui-button-pink-pressed: var(--color-pink-pressed);
+  --ui-button-brown-pressed: var(--color-brown-pressed);
+  --ui-button-red-hover: var(--color-red-contrast-light);
+  --ui-button-orange-hover: var(--color-orange-contrast-light);
+  --ui-button-yellow-hover: var(--color-yellow-contrast-light);
+  --ui-button-green-hover: var(--color-green-contrast-light);
+  --ui-button-mint-hover: var(--color-mint-contrast-light);
+  --ui-button-teal-hover: var(--color-teal-contrast-light);
+  --ui-button-cyan-hover: var(--color-cyan-contrast-light);
+  --ui-button-blue-hover: var(--color-blue-contrast-light);
+  --ui-button-indigo-hover: var(--color-indigo-contrast-light);
+  --ui-button-purple-hover: var(--color-purple-contrast-light);
+  --ui-button-pink-hover: var(--color-pink-contrast-light);
+  --ui-button-brown-hover: var(--color-brown-contrast-light);
+  --ui-action-primary-hover: var(--color-gray-5-dark);
+  --ui-action-light: var(--color-gray-5-light);
+  --ui-action-light-hover: var(--color-gray-4-light);
+}

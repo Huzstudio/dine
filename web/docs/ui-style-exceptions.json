@@ -1,0 +1,10 @@
+[
+  {
+    "file": "app/dashboard-design.css",
+    "selector": ".domain-summary .menus-status-badge",
+    "conditions": [],
+    "declarations": ["font-size:14px", "padding:4px 20px"],
+    "reason": "D4: Stage 4 discovered this legacy alias-based domain appearance rule. Paid custom-domain flow remains inaccessible; preserve exact source pending real acceptance. Not a new approved variant.",
+    "reviewWhen": "Verify in an authorized Pro/custom-domain fixture. Move approved appearance into the component or remove the redundant rule; do not broaden this entry."
+  }
+]

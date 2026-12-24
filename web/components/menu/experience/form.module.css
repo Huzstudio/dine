@@ -1,0 +1,20 @@
+.saveBar {
+  position: sticky;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: 16px;
+  background: var(--ui-surface-default);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-black) 5%, transparent);
+  z-index: 2;
+}
+@media (max-width: 700px) {
+  .saveBar {
+    position: static;
+  }
+}

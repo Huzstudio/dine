@@ -1,0 +1,116 @@
+.sidebar {
+  width: 64px;
+  padding: 20px 12px;
+  background: var(--color-sidebar);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  transition: width 240ms ease;
+}
+.sidebar[data-expanded='true'] {
+  width: 188px;
+}
+.brand {
+  height: 36px;
+  padding-inline: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  width: 104px;
+  height: 32px;
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: left;
+}
+.navigation {
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+}
+.item,
+.toggle {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.sidebar[data-expanded='true'] .item,
+.sidebar[data-expanded='true'] .toggle {
+  justify-content: flex-start;
+}
+.item svg,
+.toggle svg {
+  flex-shrink: 0;
+}
+.label {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  font-size: inherit;
+  transition: opacity 160ms ease;
+}
+.sidebar[data-expanded='true'] .label {
+  width: auto;
+  opacity: 1;
+}
+.footer {
+  display: flex;
+  align-items: baseline;
+  margin-top: auto;
+  padding: 8px 9px;
+  font-size: 20px;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .sidebar,
+  .sidebar[data-expanded='true'] {
+    width: 100%;
+    padding: 12px;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand {
+    width: 36px;
+  }
+  .toggle {
+    width: 40px;
+    margin-left: auto;
+  }
+  .navigation {
+    width: auto;
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+    order: 1;
+  }
+  .item {
+    width: 40px;
+  }
+  .sidebar[data-expanded='true'] .navigation {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .sidebar[data-expanded='true'] .item {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .item,
+  .toggle,
+  .label {
+    transition: none;
+  }
+}

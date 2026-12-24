@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+image=${1:?Pass the Dine image to verify}
+project="dine-image-smoke-$$"
+database="$project-db"
+application="$project-app"
+
+cleanup() {
+    local status=$?
+    if [[ "$status" -ne 0 ]]; then
+        docker logs "$application" 2>&1 || true
+    fi
+    docker rm -f -v "$application" "$database" >/dev/null 2>&1 || true
+    docker network rm "$project" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+docker network create --internal "$project" >/dev/null
+docker run -d --name "$database" --network "$project" --network-alias postgres \
+    -e POSTGRES_DB=dine_smoke -e POSTGRES_PASSWORD=dine-smoke-only postgres:18-bookworm >/dev/null
+
+for attempt in {1..40}; do
+    if docker exec "$database" pg_isready -h 127.0.0.1 -U postgres -d dine_smoke >/dev/null; then
+        break
+    fi
+    sleep 1
+done
+docker exec "$database" pg_isready -h 127.0.0.1 -U postgres -d dine_smoke >/dev/null
+
+docker run -d --name "$application" --network "$project" --read-only \
+    --tmpfs /tmp:size=128m,noexec,nosuid \
+    --tmpfs /app/web/.next/cache:size=64m,nosuid,uid=10001,gid=10001,mode=0700 \
+    --cap-drop ALL --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges \
+    -e DOTNET_ENVIRONMENT=Development \
+    -e 'Dine__RuntimeConnectionString=Host=postgres;Database=dine_smoke;Username=postgres;Password=dine-smoke-only' \
+    -e Dine__IntrospectionSecret=local-smoke-introspection-secret-0000 \
+    -e ProductAccess__DineServiceKey=local-smoke-product-access-secret-0000 \
+    -e DINE_LOCAL_DEVELOPMENT=true \
+    -e DINE_SESSION_PASSWORD=local-smoke-session-secret-00000000 "$image" >/dev/null
+docker exec --user 10001 "$application" node -e '
+async function check() {
+  const checks = {
+    web: ["http://127.0.0.1:3003/", (response) => response.ok],
+    api: ["http://127.0.0.1:8080/health/ready", (response) => response.ok],
+  };
+  for (let attempt = 0; attempt < 40; attempt++) {
+    for (const [name, [url, accept]] of Object.entries(checks)) {
+      try {
+        const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(1200) });
+        if (accept(response)) {
+          console.log(name, response.status);
+          delete checks[name];
+        }
+      } catch {}
+    }
+    if (!Object.keys(checks).length) return;
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+  throw new Error("Failed readiness: " + Object.keys(checks).join(", "));
+}
+check().catch((error) => { console.error(error.message); process.exitCode = 1; });
+'

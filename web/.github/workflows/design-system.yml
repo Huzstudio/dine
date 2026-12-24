@@ -1,0 +1,65 @@
+name: Design System quality
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: design-system-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    name: Static contracts and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_SITE_URL: https://dine.huzstudio.com
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ci-public-placeholder-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run style:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run format:check
+      - run: npm run verify:deployment
+        env:
+          NODE_ENV: production
+          DINE_LOCAL_DEVELOPMENT: 'false'
+          DINE_APP_ORIGIN: https://dine.huzstudio.com
+          DINE_AUTH_ORIGIN: https://auth.huzstudio.com
+          DINE_ACCOUNT_ORIGIN: https://account.huzstudio.com
+          DINE_ISSUER: https://api.huzstudio.com/
+          DINE_BACKEND_ORIGIN: https://api.huzstudio.com
+          DINE_PUBLIC_PLATFORM_DOMAIN: preview-dine.huzstudio.com
+          DINE_SESSION_PASSWORD: ci-only-independent-session-secret-not-for-deployment
+          QR_PUBLIC_ORIGIN: https://dine.huzstudio.com
+      - run: npm run build
+      - run: git diff --check
+  isolated-visual:
+    name: Isolated component visual contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:design-system
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-system-browser-evidence
+          path: test-results/
+          retention-days: 7

@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+is_web_setting() {
+    case "$1" in
+        DINE_[A-Z]*|NEXT_PUBLIC_*|SITE_VISITS_*|QR_PUBLIC_ORIGIN|PLATFORM_PUBLIC_ORIGIN|NODE_EXTRA_CA_CERTS)
+            return 0
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
+api_pid=
+web_pid=
+stop_children() {
+    trap - TERM INT
+    local pid
+    for pid in "$api_pid" "$web_pid"; do
+        if [[ -n "$pid" ]]; then
+            kill -TERM "$pid" 2>/dev/null || true
+        fi
+    done
+    wait || true
+}
+trap 'stop_children; exit 0' TERM INT
+
+(
+    while IFS= read -r name; do
+        if is_web_setting "$name"; then
+            unset "$name"
+        fi
+    done < <(compgen -e)
+    cd /app/api
+    exec setpriv --reuid=1654 --regid=1654 --clear-groups --no-new-privs \
+        /usr/share/dotnet/dotnet Huzstudio.Dine.Api.dll
+) &
+api_pid=$!
+(
+    while IFS= read -r name; do
+        if ! is_web_setting "$name" && [[ "$name" != PATH ]]; then
+            unset "$name"
+        fi
+    done < <(compgen -e)
+    export PATH=/usr/local/bin:/usr/bin:/bin NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+    export HOSTNAME=0.0.0.0 PORT=3003 HOME=/tmp
+    cd /app/web
+    exec setpriv --reuid=10001 --regid=10001 --clear-groups --no-new-privs \
+        /usr/local/bin/node server.js
+) &
+web_pid=$!
+
+status=0
+wait -n "$api_pid" "$web_pid" || status=$?
+stop_children
+if [[ "$status" -eq 0 ]]; then
+    status=1
+fi
+exit "$status"

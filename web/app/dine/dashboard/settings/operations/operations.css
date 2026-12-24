@@ -1,0 +1,182 @@
+/* Menu operations share the settings index and menu list surfaces. */
+.dashboard-page-layout > main.operations-import-page {
+  max-width: 720px;
+}
+.operations-import-page .experience-section {
+  border-bottom: 0;
+}
+.operations-import-page .experience-section > .menu-form-actions {
+  display: none;
+}
+.operations-import-page > .operations-import-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 24px;
+}
+.operations-import-page > .operations-import-heading > .operation-heading-copy {
+  display: contents;
+}
+.operations-import-page > .operations-import-heading > .operation-heading-copy > :first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+.operations-import-page > .operations-import-heading > .operation-heading-copy > :last-child {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.operations-import-page > .operations-import-heading > .operation-heading-actions {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+}
+.operations-import-page .operations-import-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.operations-import-page .operations-import-actions > .menu-link-button {
+  flex: 0 0 auto;
+  width: auto;
+}
+.operations-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 20px 0;
+}
+.operations-toolbar .menus-list-filters {
+  flex: 1;
+  max-width: 604px;
+}
+.operations-selection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+.operations-menu-table th:first-child,
+.operations-menu-table td:first-child {
+  width: 56px;
+  padding-left: 20px;
+}
+.operations-menu-table th:nth-child(2) {
+  width: 44%;
+}
+.operations-menu-table th:nth-child(3) {
+  width: 20%;
+  text-align: left;
+  padding-right: 16px;
+}
+.operations-menu-table th:last-child {
+  width: 28%;
+  text-align: right;
+}
+.operations-menu-table input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-blue);
+  cursor: pointer;
+}
+.operations-menu-table tr[data-selected='true'] {
+  background: var(--color-gray-light);
+}
+.asset-note {
+  margin: 16px 20px;
+  font-size: var(--text-label-size);
+  color: var(--color-gray-medium-dark);
+  line-height: var(--text-label-line-height);
+}
+@media (max-width: 650px) {
+  .operations-import-page > .operations-import-heading {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .operations-import-page > .operations-import-heading > .operation-heading-copy > :last-child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .operations-import-page > .operations-import-heading > .operation-heading-actions {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .operations-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .operations-toolbar .menus-list-filters {
+    max-width: none;
+    width: 100%;
+  }
+  .operations-selection .menu-form-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .operations-menu-table {
+    min-width: 0;
+  }
+  .operations-menu-table th,
+  .operations-menu-table td {
+    padding-inline: 4px;
+  }
+  .operations-menu-table th:first-child,
+  .operations-menu-table td:first-child {
+    width: 28px;
+    padding-left: 4px;
+  }
+  .operations-menu-table th:nth-child(2) {
+    width: auto;
+  }
+  .operations-menu-table th:nth-child(3) {
+    width: 48px;
+    padding-right: 4px;
+  }
+  .operations-menu-table th:last-child,
+  .operations-menu-table td:last-child {
+    display: none;
+  }
+}
+.operations-recovery-table th:first-child {
+  width: 38%;
+}
+.operations-recovery-table th:nth-child(2) {
+  width: 25%;
+}
+.operations-recovery-table th:nth-child(3) {
+  width: 23%;
+}
+.operations-recovery-table th:last-child {
+  width: 14%;
+  text-align: right;
+}
+.operations-recovery-table td:last-child {
+  text-align: right;
+}
+@media (max-width: 650px) {
+  .operations-recovery-table {
+    min-width: 0;
+  }
+  .operations-recovery-table th,
+  .operations-recovery-table td {
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+  .operations-recovery-table th:first-child,
+  .operations-recovery-table td:first-child {
+    width: auto;
+    padding-left: 4px;
+  }
+  .operations-recovery-table th:nth-child(2) {
+    width: 100px;
+  }
+  .operations-recovery-table th:nth-child(3),
+  .operations-recovery-table td:nth-child(3) {
+    display: none;
+  }
+  .operations-recovery-table th:last-child {
+    width: 112px;
+  }
+}

@@ -1,0 +1,59 @@
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9999px;
+  padding: 12px 20px;
+  font-size: 12px;
+  line-height: 16px;
+  background: var(--ui-surface-subtle);
+  color: var(--color-black);
+}
+.ui-badge--black {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+.ui-badge--red {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+.ui-badge--green {
+  background: var(--color-green);
+  color: var(--color-white);
+}
+.ui-badge--blue {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+@media (max-width: 1000px) {
+  .ui-badge--mobile-dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    padding: 0;
+    gap: 0;
+    background: var(--color-gray-medium-dark);
+  }
+  .ui-badge--mobile-dot.ui-badge--green {
+    background: var(--color-green);
+  }
+  .ui-badge--mobile-dot.ui-badge--red {
+    background: var(--color-red);
+  }
+  .ui-badge--mobile-dot.ui-badge--blue {
+    background: var(--color-blue);
+  }
+  .ui-badge--mobile-dot.ui-badge--black {
+    background: var(--color-black);
+  }
+  .ui-badge--mobile-dot .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

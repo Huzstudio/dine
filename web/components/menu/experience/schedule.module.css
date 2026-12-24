@@ -1,0 +1,249 @@
+.workspace {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ui-border-default);
+  border-radius: 20px;
+  padding: 24px 0;
+  background: var(--ui-surface-default);
+}
+.overviewItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 28px;
+  min-width: 0;
+}
+.overviewItem + .overviewItem {
+  border-inline-start: 1px solid var(--ui-border-default);
+}
+.overviewCopy,
+.headingCopy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.symbol,
+.emptySymbol {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-blue) 9%, var(--ui-surface-default));
+  color: var(--color-blue-contrast-light);
+}
+.symbol[data-tone='neutral'] {
+  background: var(--ui-surface-subtle);
+  color: var(--ui-text-description);
+}
+.symbol[data-tone='campaign'],
+.emptySymbol {
+  background: color-mix(in srgb, var(--color-orange) 10%, var(--ui-surface-default));
+  color: var(--color-orange-contrast-light);
+}
+.statSuffix {
+  font-size: var(--text-label-size);
+  font-weight: 400;
+  color: var(--ui-text-description);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 24px;
+}
+.panel {
+  min-width: 0;
+  border: 1px solid var(--ui-border-default);
+  border-radius: 20px;
+  background: var(--ui-surface-default);
+}
+.panelHeader,
+.campaignHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.panelHeader {
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--ui-border-default);
+}
+.panelHeader > :last-child {
+  flex-shrink: 0;
+  color: var(--ui-text-description);
+}
+.timezone {
+  padding: 24px 28px 20px;
+}
+.week {
+  padding: 0 28px;
+}
+.day {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ui-border-default);
+}
+.day:last-child {
+  border-bottom: 0;
+}
+.dayHeader,
+.dayName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dayHeader {
+  justify-content: space-between;
+}
+.dayName {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.dayDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui-border-default);
+  flex-shrink: 0;
+}
+.dayDot[data-open='true'] {
+  background: var(--color-green-contrast-light);
+}
+.dayStatus {
+  color: var(--ui-text-description);
+}
+.range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 12px;
+  padding-bottom: 8px;
+}
+.timePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.overnight {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ui-text-description);
+}
+.panelFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--ui-border-default);
+}
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--ui-border-default);
+  color: var(--ui-text-description);
+}
+.note > :first-child {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.campaignBody {
+  display: grid;
+  gap: 24px;
+  padding: 24px 28px;
+}
+.productPicker {
+  display: grid;
+  gap: 16px;
+}
+.pickerFields,
+.campaignFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  min-width: 0;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.campaignList {
+  display: grid;
+  gap: 20px;
+}
+.campaignList:empty {
+  display: none;
+}
+.campaign {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--ui-border-default);
+  border-radius: 16px;
+}
+@media (max-width: 1200px) {
+  .overviewItem {
+    padding-inline: 20px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 20px;
+  }
+  .overviewItem {
+    padding: 20px 0;
+  }
+  .overviewItem + .overviewItem {
+    border-inline-start: 0;
+    border-top: 1px solid var(--ui-border-default);
+  }
+}
+@media (max-width: 600px) {
+  .panelHeader,
+  .timezone,
+  .campaignBody,
+  .panelFooter,
+  .note {
+    padding: 20px;
+  }
+  .week {
+    padding-inline: 20px;
+  }
+  .pickerFields,
+  .campaignFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .campaign {
+    padding: 20px 16px;
+  }
+  .timePair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dayStatus {
+    flex-basis: 100%;
+    margin-inline-start: 16px;
+  }
+}

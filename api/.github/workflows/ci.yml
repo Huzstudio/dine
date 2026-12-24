@@ -1,0 +1,73 @@
+name: Dine backend
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dine-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      DOTNET_NOLOGO: 'true'
+      DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          global-json-file: global.json
+      - run: python3 scripts/verify-feed.py
+      - run: python3 scripts/scan-secrets.py
+      - run: dotnet restore Huzstudio.Dine.sln --locked-mode
+      - run: dotnet build Huzstudio.Dine.sln -c Release --no-restore
+      - run: dotnet format Huzstudio.Dine.sln --verify-no-changes --no-restore
+      - run: dotnet test Huzstudio.Dine.sln -c Release --no-build --no-restore --filter 'TestCategory!=PostgreSQL'
+      - run: python3 scripts/verify-postgres.py
+
+  deploy:
+    name: Deploy Dine API to Hetzner
+    needs: checks
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.HETZNER_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
+      DEPLOY_PRIVATE_KEY: ${{ secrets.HETZNER_DEPLOY_PRIVATE_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.HETZNER_DEPLOY_KNOWN_HOSTS }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare restricted SSH identity
+        run: |
+          set -euo pipefail
+          key_file="$RUNNER_TEMP/huzstudio-deploy-key"
+          known_hosts_file="$RUNNER_TEMP/huzstudio-known-hosts"
+          printf '%s\n' "$DEPLOY_PRIVATE_KEY" > "$key_file"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts_file"
+          chmod 0600 "$key_file" "$known_hosts_file"
+          echo "HUZ_DEPLOY_KEY_FILE=$key_file" >> "$GITHUB_ENV"
+          echo "HUZ_KNOWN_HOSTS_FILE=$known_hosts_file" >> "$GITHUB_ENV"
+      - name: Build, transfer and health-check Dine API
+        run: |
+          set -euo pipefail
+          image="huzstudio/dine:$GITHUB_SHA"
+          archive="$RUNNER_TEMP/dine-image.tar.gz"
+          docker build --platform linux/amd64 -f Dockerfile \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --tag "$image" .
+          docker save "$image" | gzip -1 > "$archive"
+          ssh -i "$HUZ_DEPLOY_KEY_FILE" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o UserKnownHostsFile="$HUZ_KNOWN_HOSTS_FILE" \
+            "$DEPLOY_USER@$DEPLOY_HOST" "deploy-image dine $GITHUB_SHA" < "$archive"
+          rm -f "$archive"

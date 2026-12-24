@@ -1,0 +1,13 @@
+.menu-empty {
+  padding: 48px 24px;
+  border: 1px dashed var(--color-gray-light-medium);
+  border-radius: 20px;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+  background: var(--color-white);
+}
+.menu-empty--compact {
+  padding: 28px 20px;
+}

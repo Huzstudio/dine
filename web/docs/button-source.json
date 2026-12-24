@@ -1,0 +1,79 @@
+{
+  "source": "04 - Buttons.svg",
+  "sha256": "07d1b5c5cee919246c0c759fa02af177a894c1b89dc37f5e97aa43e2ca688479",
+  "review": "User text takes precedence for size and 56px icon-only XL; SVG supplies exact light normal/hover/pressed colors and 150ms hover / 80ms pressed timing.",
+  "sizes": {
+    "small": {
+      "height": 32,
+      "paddingX": 12,
+      "paddingY": 7,
+      "radius": 8,
+      "fontSize": 12,
+      "lineHeight": 20,
+      "iconSize": 14,
+      "gap": 6
+    },
+    "medium": {
+      "height": 40,
+      "paddingX": 16,
+      "paddingY": 10,
+      "radius": 12,
+      "fontSize": 14,
+      "lineHeight": 22,
+      "iconSize": 16,
+      "gap": 8
+    },
+    "large": {
+      "height": 48,
+      "paddingX": 20,
+      "paddingY": 12,
+      "radius": 14,
+      "fontSize": 16,
+      "lineHeight": 22,
+      "iconSize": 20,
+      "gap": 8
+    },
+    "xlarge": {
+      "height": 56,
+      "paddingX": 24,
+      "paddingY": 16,
+      "radius": 16,
+      "fontSize": 18,
+      "lineHeight": 22,
+      "iconSize": 20,
+      "gap": 10
+    }
+  },
+  "hover": {
+    "primary": "#2c2c2e",
+    "light": "#d1d1d5",
+    "red": "#ff001d",
+    "orange": "#d54900",
+    "yellow": "#aa6700",
+    "green": "#008c21",
+    "mint": "#008875",
+    "teal": "#00839b",
+    "cyan": "#0080b3",
+    "blue": "#0070fc",
+    "indigo": "#5849e6",
+    "purple": "#c01cc9",
+    "pink": "#fc0048",
+    "brown": "#9c6b4c"
+  },
+  "pressed": {
+    "primary": "#1c1c1e",
+    "light": "#c7c7cb",
+    "red": "#db0227",
+    "orange": "#db7200",
+    "yellow": "#dbad00",
+    "green": "#00ae3e",
+    "mint": "#00af9a",
+    "teal": "#00abb5",
+    "cyan": "#00a9cb",
+    "blue": "#0078db",
+    "indigo": "#5548da",
+    "purple": "#be0fc8",
+    "pink": "#db0044",
+    "brown": "#9b6c4c"
+  }
+}

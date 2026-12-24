@@ -1,0 +1,34 @@
+.product-flags-dropdown {
+  position: relative;
+}
+.product-flags-dropdown > :global(.ui-button) {
+  width: 100%;
+}
+.product-flags-dropdown > :global(.ui-button) :global(.ui-button-label) {
+  width: 100%;
+}
+.product-flags-popover {
+  position: fixed;
+  inset: auto;
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  max-height: 360px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  z-index: 5;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-gray-light-medium);
+  border-radius: 16px;
+  background: var(--color-white);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--color-black) 12%, transparent);
+}
+.product-flags-popover[hidden] {
+  display: none;
+}
+
+.product-flags-popover:not(:popover-open) {
+  display: none;
+}

@@ -1,0 +1,6 @@
+@import './tokens.css';
+@import '../app/globals.css';
+@import '../app/design-system.css';
+@import '../app/dashboard-design.css';
+@import '../app/dashboard-polish.css';
+@import '../app/menu-templates.css';

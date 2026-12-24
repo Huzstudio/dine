@@ -1,0 +1,12 @@
+# Dine single-container cutover
+
+PostgreSQL, identities, organization access, entitlements, payments, and media keep their existing state. The Dine container uses the existing database network and runtime role with TLS verification.
+
+1. Record the running web and API image revisions and every configured customer route. Compare the candidate's EF migrations with the production migration ledger. The API source imported into this repo was the upstream default branch. For the topology switch, use a revision verified against the live schema.
+2. Record the previous ingress settings and images. Verify a fresh Dine backup by restoring it in an isolated PostgreSQL instance. Exercise the candidate's migrations and product flows there.
+3. Build an immutable Linux amd64 image with the existing public Turnstile site key. On the backend host, start the candidate using [the Compose template](../deploy/compose.yaml) and unused loopback ports. Supply the existing Dine API and web runtime settings through separate operator-owned env files and mount the existing API TLS and private configuration. Pass the runtime database credential only. The template makes the private directory read-only; verify required writes and use an explicit writable mount if needed.
+4. Verify API readiness, an authorized test account's login, a session issued before the switch, account redirects, tenant isolation, existing customer menus and QR links, media, and the webhook route. Preserve the session secret, issuer, OIDC client and callback, customer hostnames, and provider settings. Use staging or fixtures for writes and payments.
+5. Keep the current frontend host as HTTPS ingress and move its Dine upstream to the new web process over an authenticated private connection. Preserve Host and forwarded scheme. Route the existing Dine API prefix to the candidate API with the existing upstream TLS identity and trust. Validate and reload ingress, then repeat the live checks. Keep DNS, customer certificates, and browser-facing URLs in use.
+6. Keep both prior images and deployment definitions available during the observation period. Restore their routes if customer or API checks regress. Use the existing database for application rollback and handle data recovery as a separate operation.
+
+The backend operator needs permission to run Docker on the existing networks, read the existing runtime configuration and TLS files, verify a database backup, and reload ingress. The `huzdb` account provides a database SSH tunnel. The new CI jobs only verify code and packages.

@@ -1,0 +1,9 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-self: start;
+  padding: 4px;
+  border-radius: calc(var(--ui-button-radius) + 4px);
+  background: var(--ui-surface-subtle);
+}

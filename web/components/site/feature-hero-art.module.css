@@ -1,0 +1,134 @@
+.art {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 560 / 520;
+  margin-inline: auto;
+  isolation: isolate;
+  color: var(--ui-text-primary);
+  pointer-events: none;
+}
+.paper {
+  position: absolute;
+  inset: 35px 12px 55px 20px;
+  border-radius: 43% 48% 40% 46% / 44% 39% 53% 47%;
+  background: color-mix(in srgb, var(--color-orange) 6%, var(--ui-surface-default));
+  transform: rotate(-8deg);
+  z-index: -1;
+}
+.edition {
+  position: absolute;
+  top: 22px;
+  left: 38px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ui-text-description);
+  transform: rotate(-5deg);
+}
+.sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.outline {
+  stroke: var(--color-orange);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+  opacity: 0.3;
+}
+.arrow,
+.spark {
+  stroke: var(--ui-text-primary);
+  stroke-width: 1.5;
+}
+.underline {
+  stroke: var(--color-blue-hover);
+  stroke-width: 1.7;
+}
+.menu {
+  position: absolute;
+  width: 83%;
+  height: auto;
+  left: 3%;
+  top: 4%;
+  transform: rotate(8deg);
+}
+.note {
+  position: absolute;
+  top: 41px;
+  right: 15px;
+  font-family: var(--text-editorial-family);
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.2;
+  font-style: italic;
+  transform: rotate(8deg);
+}
+.scan {
+  position: absolute;
+  right: 5px;
+  bottom: 67px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transform: rotate(-7deg);
+}
+.scan img {
+  width: clamp(62px, 7vw, 96px);
+  height: auto;
+}
+.scan > span {
+  font-size: 10px;
+  line-height: 1.7;
+}
+.scan strong {
+  font-weight: 600;
+}
+.caption {
+  position: absolute;
+  left: 38px;
+  bottom: 24px;
+  display: grid;
+  gap: 7px;
+  transform: rotate(-4deg);
+}
+.caption > span:first-child {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--ui-text-description);
+}
+.caption > span:last-child {
+  font-family: var(--text-editorial-family);
+  font-size: 26px;
+  font-style: italic;
+}
+@media (max-width: 600px) {
+  .edition {
+    top: 8px;
+    left: 18px;
+    font-size: 7px;
+  }
+  .note {
+    top: 20px;
+    right: 4px;
+    font-size: 20px;
+  }
+  .scan {
+    right: 0;
+    bottom: 40px;
+  }
+  .scan > span {
+    font-size: 8px;
+  }
+  .caption {
+    left: 18px;
+    bottom: 4px;
+    gap: 4px;
+  }
+  .caption > span:last-child {
+    font-size: 22px;
+  }
+}
