@@ -12,6 +12,7 @@ services:
       - '127.0.0.1:${DINE_HOST_API_PORT:-18445}:8443'
     volumes:
       - '${DINE_API_PRIVATE_DIR:?Set the backend TLS and private configuration directory}:/private:ro'
+      - '${DINE_BILLING_KEYS_DIR:?Set the existing billing key directory}:/private/keys/polar:rw'
     networks:
       - database
       - services
@@ -23,6 +24,7 @@ services:
     cap_add: [SETUID, SETGID]
     security_opt: [no-new-privileges:true]
     pids_limit: 256
+    mem_limit: 1280m
     stop_grace_period: 25s
     restart: unless-stopped
 networks:

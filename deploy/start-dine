@@ -3,7 +3,7 @@ set -euo pipefail
 
 is_web_setting() {
     case "$1" in
-        DINE_[A-Z]*|NEXT_PUBLIC_*|SITE_VISITS_*|QR_PUBLIC_ORIGIN|PLATFORM_PUBLIC_ORIGIN|NODE_EXTRA_CA_CERTS)
+        DINE_[A-Z]*|NEXT_PUBLIC_*|SITE_VISITS_*|QR_PUBLIC_ORIGIN|PLATFORM_PUBLIC_ORIGIN|NODE_EXTRA_CA_CERTS|NODE_OPTIONS)
             return 0
             ;;
         *)
